@@ -150,6 +150,11 @@ user the work is ready, including a "first draft".
    `references/layout-rules.md`. Do not show it your checklist or receipt. Ask it for named
    defects ranked by severity. Fix every material defect, rescreenshot, and record the review and
    what you fixed in the receipt under Visual review. If you cannot start a reviewer, say so there.
+4b. The checklist is long (500 to 650 lines). Do not fill it alone in one pass. Build and screenshot the page
+   first, then split DESIGN_CHECKLIST.md by rule file into 3 to 5 parallel helper subagents. Each fills
+   only its own sections, checking the real page and screenshots, and replaces lines in place. A page
+   built without this step is not delivered. Giving up on the checklist because it is long is a failure,
+   not an honest exception.
 5. Quality review (required, beauty bar). After the visual review, spawn a fresh subagent that sees ONLY
    screenshots at 1280 and 390 and the scoring anchors in `references/ambition-rules.md` section 10.
    It scores hierarchy, impact, polish, memorability and appropriateness 1 to 5 and lists at least 3
