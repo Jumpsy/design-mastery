@@ -189,6 +189,35 @@ def main():
                 else:
                     if int(a.group(1)) < 20: fail("Claim audit must cover at least 20 claims")
                     if int(c.group(1)) > 0: fail(f"the final claim audit still has {c.group(1)} contradicted claims: fix the page (or the claim if the rule truly holds), rerun --sample for a NEW sample, have a fresh reviewer check it, and record that clean result (earlier rounds can be described in prose)")
+        qm = re.search(r"## quality review[^\n]*\n(.*?)(?=\n## |\Z)", receipt, flags=re.I | re.S)
+        if not qm: fail("receipt has no '## Quality review' section (independent 'client would pay for this' scoring, see references/ambition-rules.md section 10)")
+        else:
+            qb = qm.group(1)
+            sc = {}
+            for k in ("hierarchy", "impact", "polish", "memorability", "appropriateness"):
+                m = re.search(k + r"\s*:\s*([1-5])\b", qb, re.I)
+                if not m: fail(f"Quality review is missing the score line '{k}: N' (1 to 5)")
+                else: sc[k] = int(m.group(1))
+            if len(sc) == 5:
+                low_ = [k for k, v in sc.items() if v < 4]
+                if low_: fail("Quality review scores below 4 for: " + ", ".join(low_) + ". Improve the page, then rescore with a fresh reviewer")
+                if sum(sc.values()) < 20: fail("Quality review total is under 20 of 25")
+                defects = [l for l in qb.split("\n") if re.match(r"^\s*[-*]\s+\S", l) and len(l.split()) >= 5]
+                if len(defects) < 3: fail("Quality review must list at least 3 specific defects the reviewer found (bullets of 5+ words), even on a strong page")
+                if all(v == 5 for v in sc.values()): fail("all-5 scores are not credible; score strictly")
+            if not re.search(r"independent|fresh reviewer|subagent", qb, re.I): fail("Quality review must say it was scored by an independent reviewer (a fresh subagent), not by you")
+        rm = re.search(r"## recipes used[^\n]*\n(.*?)(?=\n## |\Z)", receipt, flags=re.I | re.S)
+        if not rm: fail("receipt has no '## Recipes used' section (name at least 4 recipes from references/recipes.md and where each is used)")
+        else:
+            nums = set(re.findall(r"recipe\s*(\d{1,2})\b", rm.group(1), re.I))
+            nums = {n for n in nums if 1 <= int(n) <= 17}
+            if len(nums) < 4: fail(f"Recipes used must name at least 4 distinct recipes by number ('recipe 3: ...'); found {len(nums)}")
+        im = re.search(r"## impact moments[^\n]*\n(.*?)(?=\n## |\Z)", receipt, flags=re.I | re.S)
+        if not im: fail("receipt has no '## Impact moments' section")
+        else:
+            ib = im.group(1).lower()
+            for k, label in (("full-bleed", "full-bleed or edge-to-edge image"), ("oversized", "oversized type moment"), ("contrast", "color-contrast section change"), ("interaction", "interaction"), ("signature", "signature detail that only fits this business")):
+                if k not in ib: fail(f"Impact moments must name the {label} (the word '{k}' is missing)")
         em = re.search(r"## exceptions[^\n]*\n(.*)", receipt, flags=re.I | re.S)
         if em:
             body_ex = em.group(1).strip()

@@ -22,6 +22,8 @@ say, in 8 or more words, what you did on THIS page because of that file.
 - polish-rules: <code> | applied: ...
 - copy-rules: <code> | applied: ...
 - color-and-ui-physiology: <code> | applied: ...
+- ambition-rules: <code> | applied: ...
+- recipes: <code> | applied: ...
 - imagery-rules: <code> | applied: ...   (if the page has any image, illustration or icon art)
 - motion-rules: <code> | applied: ...    (if anything moves; paste the motion brief below)
 - interaction-bug-patterns: <code> | applied: ...   (if there is any form, menu, toggle or control)
@@ -67,6 +69,34 @@ Include the independent reviewer's named defects (or why none could be started) 
 
 Squint test, 3-second test and grayscale test results from the polish rules, what you fixed,
 and that you re-screenshotted once after fixing.
+
+## Recipes used
+
+At least 4 distinct recipes from `references/recipes.md`, by number, with where each is used:
+
+- recipe 1: <where on the page and how you adapted it, 6+ words>
+- recipe 4: ...
+
+## Impact moments
+
+Name each: the full-bleed or edge-to-edge image, the oversized type moment, the color-contrast
+section change, the interaction, and the signature detail that only fits this business.
+
+## Quality review
+
+Scored by an independent reviewer (a fresh subagent that saw only screenshots at 1280 and 390),
+using the anchors in `references/ambition-rules.md` section 10. Every score must be 4 or 5.
+
+hierarchy: N
+impact: N
+polish: N
+memorability: N
+appropriateness: N
+
+Defects the reviewer found (at least 3, even if the page is strong, and what you fixed):
+- <defect, 5+ words>
+- <defect>
+- <defect>
 
 ## Claim audit
 

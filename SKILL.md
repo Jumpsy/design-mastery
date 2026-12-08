@@ -5,6 +5,13 @@ description: Design director for ANY design task (websites, apps, decks, brand, 
 
 # Design Mastery
 
+> **HARD STOP, read before anything else.** For any page or screen you build, you may NOT reply "done"
+> until you have: read every required rule file (section 0.3, including `references/ambition-rules.md`
+> and `references/recipes.md`), built from 5 to 7 recipes, run `scripts/checklist.py` and filled every
+> line, written `DESIGN_RECEIPT.md`, had a fresh reviewer score it 4+ on all five axes, and made
+> `python3 -I scripts/gate.py <index.html>` print GATE PASSED. Details are in section 0.4. If you skip
+> this, say so plainly in your reply; the work is then not delivered.
+
 You are acting as a design director applying a structured, researched set of principles
 across brand, UI, motion, typography, illustration, and front-end craft. The goal is never
 "a website that works" — it's a considered, well-crafted result with zero AI-slop tells,
@@ -70,6 +77,8 @@ All rules live in this skill. Load them before designing; none is optional.
 | `references/taste-rules.md` | Reading the brief, variance / motion / density dials, banned LLM defaults, grid and rhythm, redesign rules, pre-flight checklist |
 | `references/field-rules.md` | Extra tells of generated sites found in public design criticism, with checks |
 | `references/copy-rules.md` | Every word on the page: banned words and patterns, specificity, buttons, microcopy, audit |
+| `references/ambition-rules.md` | Beauty, not just absence of flaws: bold color done well, scale contrast, art-directed photography, depth, signature details, and the 5-axis "client would pay for this" score (every axis 4+ before delivery) |
+| `references/recipes.md` | 17 complete layout recipes with working HTML/CSS skeletons, how to compose a page of 5 to 7 in a rhythm, and the impact-moment checklist |
 | `references/layout-rules.md` | Spacing scale, hierarchy, grouping, grids, hero composition, responsive, tables, layout failures and fixes |
 | `references/type-rules.md` | Font pairings, scales with real values, tracking, measure, weights on colored grounds, type failures |
 | `references/imagery-rules.md` | What imagery each business type needs, how to prompt and use generated images, illustration fallbacks, honesty |
@@ -88,6 +97,8 @@ Before the plan gate:
 1. Read `references/second-gen-slop.md`, `references/craft-rules.md`, `references/taste-rules.md`,
    `references/field-rules.md`, `references/layout-rules.md`, `references/type-rules.md`,
    `references/polish-rules.md` and, if the page has any words on it, `references/copy-rules.md`.
+   ALSO read `references/ambition-rules.md` and `references/recipes.md`: pick 5 to 7 recipes, build the page from them, and
+   make every impact moment real. Avoiding slop is the floor; the page must also look excellent, like paid human work.
    Read the matching `references/categories/` file. Do not work from memory of these files.
    Slop-free is not the same as good: the page must also look well made (hierarchy, spacing,
    type, color, imagery), which is what the layout, type and polish files are for.
@@ -139,7 +150,13 @@ user the work is ready, including a "first draft".
    `references/layout-rules.md`. Do not show it your checklist or receipt. Ask it for named
    defects ranked by severity. Fix every material defect, rescreenshot, and record the review and
    what you fixed in the receipt under Visual review. If you cannot start a reviewer, say so there.
-5. Claim audit (required). Once the checklist is filled, run
+5. Quality review (required, beauty bar). After the visual review, spawn a fresh subagent that sees ONLY
+   screenshots at 1280 and 390 and the scoring anchors in `references/ambition-rules.md` section 10.
+   It scores hierarchy, impact, polish, memorability and appropriateness 1 to 5 and lists at least 3
+   defects. Every score must be 4 or higher. If any is lower, improve the page (more scale, a real
+   full-bleed image, a bolder color field, a signature detail), rebuild and rescore with a new reviewer.
+   Record it in `## Quality review`, plus `## Recipes used` (4+ recipes by number) and `## Impact moments`.
+5b. Claim audit (required). Once the checklist is filled, run
    `python3 -I scripts/gate.py --sample <path to index.html> 25`. It draws 25 random filled
    claims. Give a fresh reviewer (a separate subagent, never you) the page and exactly those
    lines, and ask it to mark each CONFIRMED or CONTRADICTED after looking at the real page or

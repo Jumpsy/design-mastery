@@ -6,7 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REF = os.path.join(ROOT, "references")
 
 CORE = ["second-gen-slop", "craft-rules", "taste-rules", "field-rules", "layout-rules",
-        "type-rules", "polish-rules", "copy-rules", "color-and-ui-physiology"]
+        "type-rules", "polish-rules", "copy-rules", "color-and-ui-physiology", "ambition-rules", "recipes"]
 
 def required_for(low):
     """low = lower-cased page source. Returns the rule files this page must satisfy."""
