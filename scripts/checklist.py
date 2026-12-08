@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Generate DESIGN_CHECKLIST.md: one line per individual rule the page must satisfy.
+
+Usage: python3 -I scripts/checklist.py <path/to/index.html>
+
+Fill every line. Format of a finished line:
+  - craft-rules:B12 :: <rule text> :: STATUS=PASS ; EVIDENCE=`.hero{padding:96px}` header spacing uses the 8px scale
+Statuses:
+  PASS   the rule holds. Evidence must quote, in backticks, a snippet that really exists in the page
+         (CSS, HTML or JS) OR start with 'seen:' and describe what you saw in a screenshot at a named width.
+  FIXED  the page broke the rule and you fixed it. Evidence says what changed.
+  NA     the rule does not apply to this page. Evidence is the reason, at least 4 words.
+Rerun this script after changing the page's features (adding images, motion, forms): it keeps
+your filled lines and adds new rules, so nothing is lost.
+"""
+import os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _items import required_for, items_of
+
+def main():
+    if len(sys.argv) < 2:
+        print(__doc__); sys.exit(2)
+    target = sys.argv[1]
+    if os.path.isdir(target): target = os.path.join(target, "index.html")
+    if not os.path.exists(target):
+        print("no such file", target); sys.exit(1)
+    folder = os.path.dirname(os.path.abspath(target))
+    low = open(target, encoding="utf-8", errors="replace").read().lower()
+    out = os.path.join(folder, "DESIGN_CHECKLIST.md")
+    old = {}
+    if os.path.exists(out):
+        for l in open(out, errors="replace"):
+            m = re.match(r"^- (\S+) ::", l)
+            if m and "STATUS=" in l and re.search(r"STATUS=(PASS|FIXED|NA)\b", l):
+                old[m.group(1)] = l.rstrip("\n")
+    lines = ["# DESIGN_CHECKLIST.md", "",
+             "One line per rule. Replace STATUS= and EVIDENCE= on every line. See the top of scripts/checklist.py for the format.",
+             "Do not delete lines or rule text. The gate checks every id.", ""]
+    total = 0
+    for name in required_for(low):
+        its = items_of(name)
+        if not its: continue
+        lines += [f"## {name}", ""]
+        for iid, text in its:
+            total += 1
+            lines.append(old.get(iid) or f"- {iid} :: {text[:140]} :: STATUS= ; EVIDENCE=")
+        lines.append("")
+    open(out, "w").write("\n".join(lines))
+    print(f"wrote {out} with {total} rules ({len(old)} already filled)")
+
+main()
