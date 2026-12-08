@@ -235,3 +235,7 @@ specifically, check that project's own component directory first (`src/component
 each) before introducing new UI patterns — consistent with how `local-ui-libraries.md`
 already recommends checking a project's real `package.json`/`node_modules` rather than
 assuming a stack.
+
+---
+Receipt code: quill-4952
+(Copy this exact code into DESIGN_RECEIPT.md next to this file's name. It proves the file was read to the end.)

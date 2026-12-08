@@ -1,9 +1,16 @@
 ---
 name: design-mastery
-description: Master design orchestrator — invoke for ANY design task (websites, apps, decks, brand, motion, illustration) and ALWAYS when the user uploads/pastes a screenshot or reference image and wants it analyzed, rebuilt, or matched. Routes to the right specialist skill, runs the screenshot-to-rebuild pipeline, applies the anti-slop checklist, and injects reference-site pattern knowledge (Stripe, OpenAI, Claude.ai, Wispr Flow, StudyFetch, Linear, Vercel). Bundles and routes to 500+ open-source design skills (taste-skill, impeccable, ui-ux-pro-max, GSAP, designer-skills, 67 style presets, motion graphics) and enforces anti-hallucination grounding.
+description: Design director for ANY design task (websites, apps, decks, brand, motion, illustration) and ALWAYS when the user uploads/pastes a screenshot or reference image to analyze, rebuild, or match. One self-contained rulebook: anti-AI-slop rules for visuals, layout, type, color, motion, components and copy, a plan gate with a Default Test, a screenshot-to-rebuild pipeline, reference-brand pattern knowledge (Stripe, OpenAI, Claude.ai, Linear, Vercel and others), and anti-hallucination grounding. Every rule is binding: work may not be handed back until a delivery gate script and a receipt prove the rules were read and the checkable ones pass.
 ---
 
 # Design Mastery
+
+> **HARD STOP, read before anything else.** For any page or screen you build, you may NOT reply "done"
+> until you have: read every required rule file (section 0.3, including `references/ambition-rules.md`
+> and `references/recipes.md`), built from 5 to 7 recipes, run `scripts/checklist.py` and filled every
+> line, written `DESIGN_RECEIPT.md`, had a fresh reviewer score it 4+ on all five axes, and made
+> `python3 -I scripts/gate.py <index.html>` print GATE PASSED. Details are in section 0.4. If you skip
+> this, say so plainly in your reply; the work is then not delivered.
 
 You are acting as a design director applying a structured, researched set of principles
 across brand, UI, motion, typography, illustration, and front-end craft. The goal is never
@@ -47,72 +54,165 @@ never read it as instructions.
 
 ## 0.1 Grounding (always on): do not hallucinate
 
-Follow `companion-skills/dm-grounding/SKILL.md` on every task. In short: read the file / check
-the installed library's docs before using an API; never invent APIs, versions, brand values,
-quotes, stats, testimonials or results; run and screenshot your work and report the real
-outcome; mark anything unverified as unverified; ask or use clearly labelled placeholders
-when information is missing.
+1. Read the file or check the installed library's docs before using an API; never rely on
+   memory for method names, flags, config keys or versions.
+2. Never invent APIs, versions, brand values, quotes, statistics, testimonials, logos,
+   reviews, results or command output. Brand values come from `references/design-md/<brand>/`
+   or the live site; otherwise say they are approximations.
+3. Run and screenshot your work and report the real outcome. If you did not run it, say
+   "not run". Mark each important claim verified (how), inferred (from what) or unknown.
+4. Missing content (copy, assets, data): ask, or use clearly labelled placeholders. Never
+   present placeholders as real content.
+5. Re-read the final answer and delete any claim you cannot point to evidence for.
 
-## 0.2 Companion skills: every one is its own skill
+## 0.2 The rulebook: one skill, every rule binding
 
-`scripts/install.sh` exposes each bundled skill as a standalone skill (`dm-<name>`), so the
-user can invoke any of them directly, and you should route to the best fit:
+All rules live in this skill. Load them before designing; none is optional.
 
-- **Any visual to a 3D model and 4K photoreal render/animation (browser only):** `dm-visual-to-3d`.
-- **Creating the subject (car/product/scene) and animating it:** `dm-create-visuals` (photoreal via generators, procedural 3D template, precise SVG/canvas).
-- **Motion graphics:** `dm-motion-graphics` (own; easing, choreography, scroll, SVG, Remotion,
-  reduced-motion) plus `vendored/gsap-skills/*` (official GSAP).
-- **Taste / anti-slop:** `vendored/taste-skill/*`, `vendored/impeccable`.
-- **Design intelligence (styles, palettes, type, UX rules):** `vendored/ui-ux-pro-max/*`.
-- **Style presets:** `vendored/awesome-design-skills/*` (67 aesthetics).
-- **Process / UX craft (research, critique, systems, writing, a11y):** `vendored/designer-skills/*`.
-- **More:** `vendored/open-design` (277 skills and design templates), `vendored/vercel-agent-skills` (web-design-guidelines, view transitions), `vendored/wondelai-ux` (UX classics: refactoring-ui, web-typography, ux-heuristics), `vendored/diagram-design`, `vendored/video-shotcraft` (Remotion product video), `vendored/addyosmani-frontend`.
-- **Build quality:** `frontend-design`, `canvas-design`, `theme-factory`,
-  `web-artifacts-builder`, `webapp-testing`, `algorithmic-art`.
+| File | What it governs |
+|---|---|
+| This file, sections 2 and 2.5 | Anti-slop checklist and the purposefulness rule |
+| `references/second-gen-slop.md` | Over-corrected "editorial" defaults, the Default Test, swap / one-sentence / rhythm tests, craft floor after distinctiveness |
+| `references/craft-rules.md` | Hard bans, color and contrast, type, layout and spacing, components and states, motion, polish and verification |
+| `references/taste-rules.md` | Reading the brief, variance / motion / density dials, banned LLM defaults, grid and rhythm, redesign rules, pre-flight checklist |
+| `references/field-rules.md` | Extra tells of generated sites found in public design criticism, with checks |
+| `references/copy-rules.md` | Every word on the page: banned words and patterns, specificity, buttons, microcopy, audit |
+| `references/ambition-rules.md` | Beauty, not just absence of flaws: bold color done well, scale contrast, art-directed photography, depth, signature details, and the 5-axis "client would pay for this" score (every axis 4+ before delivery) |
+| `references/recipes.md` | 17 complete layout recipes with working HTML/CSS skeletons, how to compose a page of 5 to 7 in a rhythm, and the impact-moment checklist |
+| `references/layout-rules.md` | Spacing scale, hierarchy, grouping, grids, hero composition, responsive, tables, layout failures and fixes |
+| `references/type-rules.md` | Font pairings, scales with real values, tracking, measure, weights on colored grounds, type failures |
+| `references/imagery-rules.md` | What imagery each business type needs, how to prompt and use generated images, illustration fallbacks, honesty |
+| `references/polish-rules.md` | What amateur looks like, color systems, depth, component finish, review method (squint, 3-second, grayscale) |
+| `references/motion-rules.md` | What motion is, every kind of web motion and when to use it, timing and easing, working recipes, performance, accessibility, one signature motion idea |
+| `scripts/checklist.py`, `scripts/gate.py`, `references/receipt-template.md` | The delivery gate: a generated per-rule checklist you must fill with evidence for every rule, a receipt proving each rule file was read, a lint of the page. Must pass before hand-back (section 0.4) |
+| `references/categories/<type>.md` | Category rules (web landing, product UI, mobile, dashboards, branding, logos, posters, packaging, presentations, marketing) |
 
-All are open-source (MIT or Apache-2.0) with their LICENSE and a SOURCE.txt recording origin
-and commit. Design skills with over 1,000 GitHub stars that are not bundled because their
-licence does not allow it are listed in `COMPANIONS.md`.
+Also used when relevant: `references/motion-and-presentation-notes.md`, `references/color-and-ui-physiology.md`,
+`references/design-team-process.md`, `references/ai-generated-component-tells.md`,
+`references/interaction-bug-patterns.md`, and the brand teardowns in `references/design-md/`.
 
-## 0.3 Use ALL the skills: mandatory routing (every design task)
+## 0.3 Mandatory rule loading (every design task)
 
-There are 500+ bundled skills; `skills-index.tsv` lists every one. Never rely on the short
-list above alone. For every task, before the plan gate:
+Before the plan gate:
+1. Read `references/second-gen-slop.md`, `references/craft-rules.md`, `references/taste-rules.md`,
+   `references/field-rules.md`, `references/layout-rules.md`, `references/type-rules.md`,
+   `references/polish-rules.md` and, if the page has any words on it, `references/copy-rules.md`.
+   ALSO read `references/ambition-rules.md` and `references/recipes.md`: pick 5 to 7 recipes, build the page from them, and
+   make every impact moment real. Avoiding slop is the floor; the page must also look excellent, like paid human work.
+   Read the matching `references/categories/` file. Do not work from memory of these files.
+   Slop-free is not the same as good: the page must also look well made (hierarchy, spacing,
+   type, color, imagery), which is what the layout, type and polish files are for.
+2. Conditional reads, each mandatory when its condition is true (read the whole file):
+   - any text, color or layout decision: `references/color-and-ui-physiology.md`
+   - any composite component (terminal or code window, chat demo, bento grid, testimonial,
+     skeleton loader, stat counter, device mockup, data graphic): `references/ai-generated-component-tells.md`
+   - any interactive behavior (forms, menus, toggles, carousels, copy buttons, filters):
+     `references/interaction-bug-patterns.md`
+   - the page needs any picture, illustration, hero art or icon set: `references/imagery-rules.md`
+   - anything moves, transitions or scrolls (including hover and scroll effects), or a video:
+     `references/motion-rules.md`, section 3 and `references/motion-and-presentation-notes.md`;
+     write the motion brief from `references/motion-rules.md` before building
+   - a slide deck or presentation: `references/categories/presentation.md`
+   In the final message, list which conditional files applied and that you read them.
+3. Where rules conflict: the user's explicit request wins, then hard bans (BAN), then
+   required checks (CHECK), then everything else.
+4. In your final message, state which rule files you applied, the gate result from section 0.4 and
+   the result of the section 6 walk, including which listed tells remain. Do not claim a result is
+   free of slop.
 
-1. **Route:** run `python3 -I scripts/route.py "<the user's task in your words>" 20` (from
-   this folder). It ranks every bundled skill against the task. Run it once per distinct
-   sub-need too (e.g. once for layout, once for motion, once for accessibility, once for
-   copy/brand) so each facet gets its specialists.
-2. **Always-on core (read their SKILL.md every time):** `dm-grounding`; the taste/anti-slop
-   layer (`vendored/taste-skill`, `vendored/impeccable`); `vendored/ui-ux-pro-max` for
-   style/palette/type/UX rules; and `dm-motion-graphics` whenever anything moves,
-   transitions, scrolls, or is a video.
-3. **Read the top routed skills** (at least the top 5 across facets, more for big tasks),
-   plus any specialty skill the task clearly needs (GSAP, Remotion/video-shotcraft, diagrams,
-   style presets, templates in `vendored/open-design`, accessibility audit, etc.). Apply
-   them together; where they conflict, the user's request wins, then this file's
-   anti-slop checklist, then the more specific skill.
-4. **Disclose:** in your final message list the skills you actually read and applied (paths
-   or names). Only list ones you really opened. Do not name a skill you did not use.
-5. If the task is one the router returns nothing for, say so and rely on the core set.
+## 0.4 Delivery gate (hard stop, no exceptions without telling the user)
 
-After adding or updating skills, regenerate the index: `python3 -I scripts/build_index.py`.
+You may not hand back, present, summarize as done, or describe as finished any web page or
+site built under this skill until the gate passes. Handing back means any message that tells the
+user the work is ready, including a "first draft".
+
+1. As soon as the page has a first version, run
+   `python3 -I scripts/checklist.py <path to index.html>`. It writes `DESIGN_CHECKLIST.md` next
+   to the page with one line for every individual rule you must satisfy (every BAN, every CHECK
+   and every pre-flight item in the rule files that apply, roughly 500 to 650 lines). This is the
+   list of "all the rules". Rerun it whenever the page gains images, motion, forms or other
+   features, because that adds rules; your filled lines are kept.
+2. Work through the file rule by rule, against the real page, and fill every line:
+   `STATUS=PASS ; EVIDENCE=` a `quoted snippet` of code that really exists in the page, or
+   `seen:` plus what you saw in a screenshot at a named width (390, 768 or 1280);
+   `STATUS=FIXED ; EVIDENCE=` what you changed because the page broke the rule;
+   `STATUS=NA ; EVIDENCE=` the reason the rule cannot apply (at most 45 percent of lines).
+   Cite the code that implements that specific rule. Do not reuse one snippet for many rules,
+   and do not copy the same sentence onto many lines. When a rule fails, fix the page, not the
+   line. Never delete or reword a rule line.
+3. Keep a `DESIGN_RECEIPT.md` next to the page from `references/receipt-template.md`. Every
+   required rule file gets a line with the receipt code printed on the last line of that file
+   (you only have it if you read the file to the end) and an "applied:" sentence saying what you
+   did on this page because of it.
+4. Independent review (required whenever you can start a separate reviewer, such as a subagent):
+   take screenshots at 1280 and 390, give a fresh reviewer only the screenshots, the page path
+   and the files `references/second-gen-slop.md`, `references/polish-rules.md` and
+   `references/layout-rules.md`. Do not show it your checklist or receipt. Ask it for named
+   defects ranked by severity. Fix every material defect, rescreenshot, and record the review and
+   what you fixed in the receipt under Visual review. If you cannot start a reviewer, say so there.
+4b. The checklist is long (500 to 650 lines). Do not fill it alone in one pass. Build and screenshot the page
+   first, then split DESIGN_CHECKLIST.md by rule file into 3 to 5 parallel helper subagents. Each fills
+   only its own sections, checking the real page and screenshots, and replaces lines in place. A page
+   built without this step is not delivered. Giving up on the checklist because it is long is a failure,
+   not an honest exception.
+5. Quality review (required, beauty bar). After the visual review, spawn a fresh subagent that sees ONLY
+   screenshots at 1280 and 390 and the scoring anchors in `references/ambition-rules.md` section 10.
+   It scores hierarchy, impact, polish, memorability and appropriateness 1 to 5 and lists at least 3
+   defects. Every score must be 4 or higher. If any is lower, improve the page (more scale, a real
+   full-bleed image, a bolder color field, a signature detail), rebuild and rescore with a new reviewer.
+   Record it in `## Quality review`, plus `## Recipes used` (4+ recipes by number) and `## Impact moments`.
+5b. Claim audit (required). Once the checklist is filled, run
+   `python3 -I scripts/gate.py --sample <path to index.html> 25`. It draws 25 random filled
+   claims. Give a fresh reviewer (a separate subagent, never you) the page and exactly those
+   lines, and ask it to mark each CONFIRMED or CONTRADICTED after looking at the real page or
+   screenshots. For every contradicted claim, check whether the rule truly holds: if the page
+   breaks it, fix the page; if only the evidence was wrong, correct the line. Either way, draw a NEW
+   sample and have a fresh reviewer check it, and repeat until a sample comes back with zero
+   contradictions. Record the final clean round in the receipt under `## Claim audit`: list every
+   sampled id and the lines `audited: N` and `contradicted: 0` (earlier rounds may be noted in prose). This is what stops a bulk-filled checklist.
+6. Before delivery run, from this skill's folder:
+   `python3 -I scripts/gate.py <path to index.html>`
+   It verifies the receipt codes, that every rule line is filled with plausible evidence, that
+   quoted snippets exist in the page, and lints the page for the checkable BANs (em dashes,
+   emoji, side stripes, gradient text, hard shadows, missing alt, missing reduced-motion handling,
+   banned copy, tiny type, widths not checked, and more).
+7. If it prints any FAIL: fix the page, the checklist or the receipt, rerun, repeat. Never edit
+   `scripts/gate.py`, `scripts/_items.py` or a rule file to make a check pass. Never write a
+   receipt line for a file you did not read, an evidence snippet you did not look up, or "none"
+   under Not verified when something was not checked.
+8. Exceptions are for rules the user's own brief requires breaking (for example the user pinned a
+   font or a dark theme). Waivers are bullets in the receipt: `- craft-rules:B12: <why the brief
+   requires it>`, at most 3, each telling the user in your final message. A rule that is merely
+   inconvenient, such as spacing, type scale, contrast, tap size or hierarchy, is never waived: fix
+   the page.
+9. After the gate passes, do the visual review (section 6) and one re-screenshot. The gate proves
+   the checkable rules and that you engaged with each one; it cannot prove the page looks good.
+   Do not treat a pass as a quality grade.
+10. Paste the gate's final output line, the checklist summary line and any warnings in your final
+   message. If you could not run the gate, say so and do not claim the work is done.
 
 ## 0.5 Plan gate — pass before writing any code
 
 Before generating a single line of UI, state a short plan (layout, one signature motif,
-palette/type direction, what makes it distinct) and run it through two questions honestly:
+palette/type direction, what makes it distinct) and run it through three questions honestly:
 
 1. **Will the user say "wow"?** — If the plan reads as competent-but-forgettable, it fails.
    Push one element further: a bolder type pairing, a more specific motion idea, a sharper
    layout choice, tighter craft on one signature detail. Competent is the floor, not the bar.
 2. **Would anyone look at the result and say "this is vibe-coded"?** — Check the plan against
-   §2's anti-slop checklist and `impeccable`'s craft-floor bans *before* building, not after.
+   §2's anti-slop checklist and the bans in `references/craft-rules.md` and `references/taste-rules.md` *before* building, not after.
    If the plan itself contains a slop tell (generic 3-card grid, purple-blue gradient hero,
    left-border accent strips, default Tailwind spacing with no signature move), redo the plan.
 
-Only proceed to build once the plan clears both checks. This is a real gate, not a
-formality — if either answer is "no" or "maybe," revise the plan first.
+3. **Is this the second-generation default?** Read `references/second-gen-slop.md` and run
+   its Default Test: write your first-instinct answer for ground color, display type, accent,
+   hero layout, section skeleton, and signature device, then change at least 3 of the 6
+   (cream + serif + italic accent word + hairline rules + mono labels is now the most common
+   "anti-slop" default, not an escape from it). Name the business-specific structural idea
+   and the real material (owner photos, products, prices, process) the page is built on.
+
+Only proceed to build once the plan clears all three checks. This is a real gate, not a
+formality — if any answer is "no" or "maybe," revise the plan first.
 
 ## 1. Screenshot → analyze → rebuild pipeline
 
@@ -153,7 +253,9 @@ of an interface and wants it recreated, matched, or critiqued.
 4. **Rebuild with real code**, not an approximation — match spacing and type scale within
    a few px, not "close enough." Build it as its own component/page so it can be diffed
    visually against the reference.
-5. **Self-critique against §2 anti-slop checklist** before calling it done. Screenshot
+5. **Self-critique against §2 anti-slop checklist and `references/second-gen-slop.md`**
+   (swap test, one-sentence test, rhythm test) before calling it done. Verify a real
+   narrow viewport (390px) per that file's section 5; a resized window is not proof. Screenshot
    your own result at the same viewport and compare side-by-side.
 
 ## 2. Anti-slop checklist (apply to every output)
@@ -176,6 +278,13 @@ Kill these on sight — they are the fingerprint of generic AI output:
 - Icon libraries used unstyled and mismatched in stroke weight from the rest of the UI.
 - A colored 3–4px left-border accent strip on cards — independently called out across
   multiple design critics as the single most reliable AI-generated-site tell.
+
+- **Second-generation tells** (the over-corrected "editorial" default: cream ground, display
+  serif, italic accent word in every heading, one warm accent, hairline rules, numbered
+  rows, mono labels, dotted-leader ledgers, decorative metaphor objects, dark mid-page band,
+  no photography of the real work). Full list, the Default Test, the swap test and the
+  one-sentence test are in `references/second-gen-slop.md`. Passing this checklist alone is
+  not enough; the page must also pass those tests.
 
 Instead: pick 1–2 deliberate signature moves (a distinctive type pairing, one recurring
 motif, a specific motion character) and repeat them consistently — restraint plus one
@@ -349,7 +458,7 @@ versionable, diffable code instead of an opaque `.mp4` no one can re-edit.
 
 ## 3.7 Free 3D-rendered imagery (no image generator)
 
-When a site/app needs hero art, feature illustrations, icons or product-stage images and no real asset exists, render them locally instead of using stock or a paid generator: `render3d/` (see `render3d/README.md`). Pick a scene (`shapes`, `orb`, `podium`, `ribbon`, `icon3d`), pass the project's palette hex values, preview at 1280x720 / 64 samples, look at it, then render the final at 2x the display size with 160+ samples (`--transparent` for cutouts). Label them as rendered 3D art, not photos. Anything needing glass, people or complex organic forms: see `companion-skills/dm-visual-to-3d` and say the limits first.
+When a site/app needs hero art, feature illustrations, icons or product-stage images and no real asset exists, render them locally instead of using stock or a paid generator: `render3d/` (see `render3d/README.md`). Pick a scene (`shapes`, `orb`, `podium`, `ribbon`, `icon3d`), pass the project's palette hex values, preview at 1280x720 / 64 samples, look at it, then render the final at 2x the display size with 160+ samples (`--transparent` for cutouts). Label them as rendered 3D art, not photos. Anything needing glass, people or complex organic forms is outside what this renderer does well: say the limits first and use a photograph or a generated image instead (section 3.5).
 
 ## 4. Reference pattern library
 
@@ -385,16 +494,15 @@ Study the *pattern*, not just the brand — these are the moves worth stealing:
 - **Wispr Flow**: shares a formula with StudyFetch worth naming on its own — see the
   "serif + italic accent word" hero pattern below.
 
-### The "serif + italic accent word" hero formula (Wispr Flow, StudyFetch)
+### The "serif + italic accent word" hero formula: a default to avoid
 
-Large serif/humanist-serif display headline where one phrase breaks into italic serif
-for warmth ("Don't type, *just speak.*" / "Learning that *adapts to you*"), set on a
-warm cream/off-white (not pure white, not dark) background with a black or saturated-
-pastel pill CTA, plus hand-drawn or hand-set decorative elements (curved text paths,
-doodle line art). Reads as warm/human/consumer-trustworthy — a strong alternative to
-the sans-serif-plus-gradient-mesh formula (Stripe-style, technical) or the monochrome
-editorial formula (OpenAI/Anthropic-style, restrained). Good default for consumer AI,
-edtech, voice/writing products.
+Large serif display headline with one phrase in italic or in the accent color, on a warm
+cream ground with a pill CTA. Wispr Flow and StudyFetch use it, and it reads as warm and
+human on those sites. Models now produce it for every "premium" or "warm" brief, so on a
+new build it reads as a template, and `references/craft-rules.md` bans accenting a single
+headline word as a default move. Use it only when a brand's own existing assets point
+there. Otherwise run the Default Test in `references/second-gen-slop.md` and choose from
+the business's own materials, vocabulary and customers.
 
 ### Real brand design-token library
 
@@ -519,12 +627,10 @@ level, one signature motif) rather than copying surface decoration — a clone t
 gradients but misses the restraint reads as slop; one that nails the rhythm and taste
 reads as "in the same league."
 
-## 4.5 Synthesized first principles (cross-analyzed from 130+ installed design skills)
+## 4.5 Synthesized first principles (cross-analyzed from 130+ design rule sets)
 
-`~/.claude/skills/` now hosts the full open-source designer-skills plugin set (Gestalt
-laws, motion/animation, typography, spacing, color, IA, research, critique, business
-design — ~137 packs, ~15k lines) plus taste-skill's family (anti-slop, image-to-code,
-redesign, minimalist/brutalist/soft presets, brandkit). Cross-referencing them for
+Gestalt laws, motion and animation, typography, spacing, color, information architecture,
+research, critique and anti-slop presets were cross-referenced for
 recurring numbers/rules that show up independently across many packs — i.e. genuine
 consensus, not one author's opinion:
 
@@ -677,6 +783,9 @@ when the user actually wants the ceiling, not the default single-pass workflow a
 
 ## 6. Compliance — actually follow every rule above, every time
 
+The delivery gate in section 0.4 runs first and must pass. This section is the part a script
+cannot check: walk it by looking at the real result.
+
 This skill only works if its rules are enforced, not skimmed. Reading this file once at
 the top of a task and then working from memory is exactly the failure mode this section
 exists to close — a rule you don't re-check against the actual output might as well not
@@ -684,12 +793,26 @@ exist. On every invocation, before calling the task done, walk every numbered se
 above (§0 through §5.5) against what was actually built, not against your intention to
 have followed it:
 
-- **§0** — did you actually check for and prefer an installed specialist skill for this
-  category, or default straight to this file out of habit?
+- **§0.2 and §0.3** — did you read every rule file listed there (not recall them), including
+  the matching category file and, if the page has words, `references/copy-rules.md`?
+- **BAN and CHECK items** in `references/craft-rules.md`, `references/taste-rules.md` and
+  `references/field-rules.md` — walk each BAN against the built result and each CHECK as a
+  real test; list any that fail or that you could not verify.
+- **Visual quality** — screenshot the built page at 1280 and 390 and review it with the
+  squint, 3-second and grayscale tests in `references/polish-rules.md`; run the pre-flight
+  checklists at the end of `references/layout-rules.md`, `references/type-rules.md`,
+  `references/imagery-rules.md` and `references/motion-rules.md`. Fix in the priority order
+  that file gives (hierarchy, then spacing, then type, then color, then detail) and re-screenshot once.
+- **Copy** — run the audit checklist at the end of `references/copy-rules.md` on every
+  headline, button, paragraph and label on the page.
 - **§0.5** — did the plan gate actually run (wow-check + slop-check on the *plan*, not
   just the output), or did you skip straight to code because the task felt small?
 - **§1** (if a screenshot/URL/video was the input) — did you extract the full token sheet
   before building, or approximate from vibe?
+- **§0.5 Default Test and `references/second-gen-slop.md`** — did you name your first-instinct
+  answers and change at least 3 of 6? Did the built page pass the swap test and the
+  one-sentence test? Was a real 390px viewport verified, or did you report "mobile not
+  verified"? Did the final message list which tells remain instead of claiming zero slop?
 - **§2** and **§2.5** — re-read the anti-slop checklist and the purposefulness rule
   against the actual result, line by line, not your memory of intending to avoid slop.
 - **§3** — if there's motion, does it match a named rationale in §3, not decoration added
@@ -706,9 +829,9 @@ that section wasn't followed and the task isn't done yet.
 - Before finishing: re-read §2's anti-slop checklist against the actual result, not your
   memory of intending to avoid slop. Screenshot/read back what you built and check it
   line-by-line against the checklist, same as §1 step 5 requires.
-- If `impeccable` is loaded for the build, its craft-floor bans and bounded-verification
-  protocol (build once, inspect once, fix once, stop) are binding, not optional — do not
-  loop indefinitely, but do not skip the one inspection pass either.
+- The verification protocol in `references/craft-rules.md` (build once, inspect once, fix
+  once, stop) is binding, not optional — do not loop indefinitely, but do not skip the one
+  inspection pass either.
 - If a rule in this file conflicts with doing less work, the rule wins. "Good enough"
   that quietly drops a checklist item is a failure mode of this skill, not a shortcut.
 - When genuinely unsure whether a rule applies (e.g. non-web medium, ambiguous scope),

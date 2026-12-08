@@ -88,3 +88,7 @@ a fix in one round can introduce a new defect in a category that was fine before
 `restoreFromSnapshot()` feature introduced two of the patterns above in the same round
 it was added). Always re-run the full 8-category rubric on every round, not just the
 categories that previously had findings.
+
+---
+Receipt code: willow-9287
+(Copy this exact code into DESIGN_RECEIPT.md next to this file's name. It proves the file was read to the end.)

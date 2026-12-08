@@ -170,3 +170,7 @@ this same tell).
   reel analyzed this session) names a specific component-level tell not yet
   captured here, rather than only the visual/token-level tells SKILL.md §2 already
   covers.
+
+---
+Receipt code: moss-1757
+(Copy this exact code into DESIGN_RECEIPT.md next to this file's name. It proves the file was read to the end.)
