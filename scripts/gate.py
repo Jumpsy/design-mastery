@@ -11,7 +11,7 @@ checkable rules hold and the receipt is complete. Visual review is still require
 """
 import os, re, sys, html, hashlib, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _items import CHECKLIST_LINE, code_of, required_for, items_of
+from _items import CHECKLIST_LINE, local_styles, code_of, required_for, items_of
 
 fails, warns = [], []
 def fail(m): fails.append(m)
@@ -55,13 +55,7 @@ def main():
     src = open(target, encoding="utf-8", errors="replace").read()
     low = src.lower()
 
-    # extra local css files
-    css_extra = ""
-    for href in re.findall(r'<link[^>]+href=["\']([^"\']+\.css)["\']', src, flags=re.I):
-        if not href.startswith(("http", "//")):
-            p = os.path.join(folder, href)
-            if os.path.exists(p):
-                css_extra += open(p, errors="replace").read()
+    css_extra = local_styles(src, folder)
     css = " ".join(re.findall(r"<style[^>]*>(.*?)</style>", src, flags=re.S | re.I)) + css_extra
     js = " ".join(re.findall(r"<script(?![^>]*src)[^>]*>(.*?)</script>", src, flags=re.S | re.I))
     body = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", src, flags=re.S | re.I)
@@ -69,7 +63,8 @@ def main():
     text = re.sub(r"\s+", " ", text)
 
     # ---------- required reads by condition ----------
-    required = required_for(low)
+    source_and_styles = (src + "\n" + css_extra).lower()
+    required = required_for(source_and_styles)
 
     # ---------- per-rule checklist ----------
     cp = os.path.join(folder, "DESIGN_CHECKLIST.md")
@@ -271,8 +266,8 @@ def main():
     elif sizes and min(sizes) < 14: warn(f"smallest font-size is {min(sizes)}px (keep body copy at 16px+, labels at 14px+)")
 
     # motion
-    animated = re.search(r"@keyframes|animation\s*:|transition\s*:|gsap|animation-timeline", low)
-    if animated and "prefers-reduced-motion" not in low: fail("motion present but no prefers-reduced-motion handling")
+    animated = re.search(r"@keyframes|animation\s*:|transition\s*:|gsap|animation-timeline", source_and_styles)
+    if animated and "prefers-reduced-motion" not in source_and_styles: fail("motion present but no prefers-reduced-motion handling")
     if re.search(r"animation[^;]*infinite", cl) and not re.search(r"(pause|stop)", low):
         warn("an infinite animation exists with no pause control (needed if it runs over 5 seconds)")
     for sel in ("scroll-behavior:smooth",):

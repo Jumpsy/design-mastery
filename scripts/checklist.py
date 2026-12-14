@@ -15,7 +15,7 @@ evidence for unchanged rules. Changed rules need new evidence.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _items import CHECKLIST_LINE, required_for, items_of
+from _items import CHECKLIST_LINE, local_styles, required_for, items_of
 
 def main():
     if len(sys.argv) < 2:
@@ -25,7 +25,9 @@ def main():
     if not os.path.exists(target):
         print("no such file", target); sys.exit(1)
     folder = os.path.dirname(os.path.abspath(target))
-    low = open(target, encoding="utf-8", errors="replace").read().lower()
+    with open(target, encoding="utf-8", errors="replace") as f:
+        source = f.read()
+    low = (source + "\n" + local_styles(source, folder)).lower()
     out = os.path.join(folder, "DESIGN_CHECKLIST.md")
     old = {}
     if os.path.exists(out):

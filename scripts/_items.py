@@ -1,6 +1,7 @@
 """Shared helpers for checklist.py and gate.py: which rule files a page must satisfy and
 how to enumerate every individual rule (BAN, CHECK and pre-flight items) inside them."""
 import os, re
+from urllib.parse import urlsplit
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REF = os.path.join(ROOT, "references")
@@ -11,6 +12,21 @@ CHECKLIST_LINE = re.compile(
 
 CORE = ["second-gen-slop", "craft-rules", "taste-rules", "field-rules", "layout-rules",
         "type-rules", "polish-rules", "copy-rules", "color-and-ui-physiology", "ambition-rules", "recipes"]
+
+def local_styles(src, folder):
+    styles = []
+    for link in re.findall(r"<link\b[^>]*>", src, flags=re.I):
+        match = re.search(r"""\bhref\s*=\s*["']([^"']+)["']""", link, re.I)
+        if not match:
+            continue
+        href = urlsplit(match[1])
+        if href.scheme or href.netloc or not href.path.lower().endswith(".css"):
+            continue
+        path = os.path.join(folder, href.path.lstrip("/"))
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8", errors="replace") as f:
+                styles.append(f.read())
+    return "\n".join(styles)
 
 def required_for(low):
     """low = lower-cased page source. Returns the rule files this page must satisfy."""

@@ -1,24 +1,21 @@
 ---
 name: design-mastery
-description: Design director for ANY design task (websites, apps, decks, brand, motion, illustration) and ALWAYS when the user uploads/pastes a screenshot or reference image to analyze, rebuild, or match. One self-contained rulebook: anti-AI-slop rules for visuals, layout, type, color, motion, components and copy, a plan gate with a Default Test, a screenshot-to-rebuild pipeline, reference-brand pattern knowledge (Stripe, OpenAI, Claude.ai, Linear, Vercel and others), and anti-hallucination grounding. Every rule is binding: work may not be handed back until a delivery gate script and a receipt prove the rules were read and the checkable ones pass.
+description: Design director for ANY design task (websites, apps, decks, brand, motion, illustration) and ALWAYS when the user uploads/pastes a screenshot or reference image to analyze, rebuild, or match. One self-contained rulebook: anti-AI-slop rules for visuals, layout, type, color, motion, components and copy, a plan gate with a Default Test, a screenshot-to-rebuild pipeline, reference-brand pattern knowledge (Stripe, OpenAI, Claude.ai, Linear, Vercel and others), and anti-hallucination grounding. Use the review checks for the artifact’s medium. Built web pages use the HTML delivery gate and evidence receipt.
 ---
 
 # Design Mastery
 
-> **HARD STOP, read before anything else.** For any page or screen you build, you may NOT reply "done"
-> until you have: read every required rule file (section 0.3, including `references/ambition-rules.md`
-> and `references/recipes.md`), built from 5 to 7 recipes, run `scripts/checklist.py` and filled every
-> line, written `DESIGN_RECEIPT.md`, completed and recorded the five-axis quality review, and made
-> `python3 -I scripts/gate.py <index.html>` print GATE PASSED. Details are in section 0.4. If you skip
-> this, say so plainly in your reply; the work is then not delivered.
+> **Start here.** Identify the artifact and its medium, then read the required rules in
+> §0.3. Choose the layout scope in §0.5. For built web pages, complete the checklist,
+> receipt, and HTML gate in §0.4. For a native app, deck, brand asset, or other non-HTML
+> deliverable, review the actual artifact in its target environment using the matching
+> category and §6. For a planning or critique request, check the plan or existing
+> artifact and clearly state which implementation checks are still pending.
 
-You are acting as a design director applying a structured, researched set of principles
-across brand, UI, motion, typography, illustration, and front-end craft. The goal is never
-"a website that works" — it's a considered, well-crafted result with zero AI-slop tells,
-within the scope and limitations documented in `DESIGN_SKILL_V4.md` — the current
-dense-judgment ruleset (supersedes `DESIGN_SKILL_V1.md`, `DESIGN_SKILL_V2.md`, and
-`DESIGN_SKILL_V3.md`; see `benchmarks/BENCHMARK_REPORT_LIVE_V3.md` for the measured basis of
-that pointer).
+Design Mastery covers brand, UI, motion, typography, illustration, and front-end craft.
+The current instructions are in this file and the linked references. Earlier versions
+and benchmark reports document how the skill evolved.
+
 For motion-design and presentation/deck-craft principles, also see
 `references/motion-and-presentation-notes.md`.
 
@@ -837,8 +834,9 @@ when the user actually wants the ceiling, not the default single-pass workflow a
 
 ## 6. Compliance — actually follow every rule above, every time
 
-The delivery gate in section 0.4 runs first and must pass. This section is the part a script
-cannot check: walk it by looking at the real result.
+Review the actual result. For built web pages, use §0.4 together with this visual and
+interaction walk. For other media, use the matching category checks and report what
+you could inspect in the target environment.
 
 This skill only works if its rules are enforced, not skimmed. Reading this file once at
 the top of a task and then working from memory is exactly the failure mode this section
@@ -852,7 +850,8 @@ have followed it:
 - **BAN and CHECK items** in `references/craft-rules.md`, `references/taste-rules.md` and
   `references/field-rules.md` — walk each BAN against the built result and each CHECK as a
   real test; list any that fail or that you could not verify.
-- **Visual quality** — screenshot the built page at 1280 and 390 and review it with the
+- **Visual quality** — for built web pages, screenshot at 1280 and 390. For other media,
+  inspect at the sizes, devices, or distances intended for use. Review with the
   squint, 3-second and grayscale tests in `references/polish-rules.md`; run the pre-flight
   checklists at the end of `references/layout-rules.md`, `references/type-rules.md`,
   `references/imagery-rules.md` and `references/motion-rules.md`. Fix in the priority order
@@ -864,9 +863,9 @@ have followed it:
 - **§1** (if a screenshot/URL/video was the input) — did you extract the full token sheet
   before building, or approximate from vibe?
 - **§0.5 Default Test and `references/second-gen-slop.md`** — did you name your first-instinct
-  answers and change at least 3 of 6? Did the built page pass the swap test and the
-  one-sentence test? Was a real 390px viewport verified, or did you report "mobile not
-  verified"? Did the final message list which tells remain instead of claiming zero slop?
+  answers and justify what you kept or changed for the layout scope? Did the built page pass the swap test and the
+  one-sentence test where relevant? For built responsive web pages, was a real 390px viewport
+  verified, or did you report "mobile not verified"? Did the final message list which tells remain instead of claiming zero slop?
 - **§2** and **§2.5** — re-read the anti-slop checklist and the purposefulness rule
   against the actual result, line by line, not your memory of intending to avoid slop.
 - **§3** — if there's motion, does it match a named rationale in §3, not decoration added
@@ -883,16 +882,8 @@ that section wasn't followed and the task isn't done yet.
 - Before finishing: re-read §2's anti-slop checklist against the actual result, not your
   memory of intending to avoid slop. Screenshot/read back what you built and check it
   line-by-line against the checklist, same as §1 step 5 requires.
-- The verification protocol in `references/craft-rules.md` (build once, inspect once, fix
-  once, stop) is binding, not optional — do not loop indefinitely, but do not skip the one
-  inspection pass either.
-- If a rule in this file conflicts with doing less work, the rule wins. "Good enough"
-  that quietly drops a checklist item is a failure mode of this skill, not a shortcut.
-- When genuinely unsure whether a rule applies (e.g. non-web medium, ambiguous scope),
-  say so explicitly rather than silently skipping it.
-- For any coded/interactive artifact, §5.5's convergence loop with its 8-category rubric
-  is this skill's actual quality bar, not an optional extra tier — run it (at minimum
-  one independent grading pass) whenever the user wants a result that's actually done,
-  not just a first draft. Treat "the user didn't explicitly say run the convergence
-  loop" as insufficient reason to skip it if the task's stakes call for it; when in
-  doubt, ask rather than silently defaulting to a single unchecked pass.
+- Run at least one review and correction pass for any built artifact. Stop after the
+  material checks pass. For high-stakes or explicitly requested iteration, apply §5.5
+  and report the actual rounds and defects. Use an independent reviewer when available.
+- Where a rule's condition does not hold, record why when needed. Identify checks that
+  require a different device, tool, or input and report them as pending.
