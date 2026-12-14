@@ -1,6 +1,6 @@
 # Design Mastery
 
-**A design rulebook and review workflow for Claude Code.** Use it to plan a visual direction, build an interface, and check the result against explicit rules for layout, typography, accessibility, and motion.
+**A design rulebook and review workflow for Codex, Claude Code, and other coding agents.** Use it to plan a visual direction, build an interface, and check the result against explicit rules for layout, typography, accessibility, and motion.
 
 [Install](#install) · [See the work](#showcase) · [Read the rules](SKILL.md) · [Contribute](#contribute)
 
@@ -8,18 +8,31 @@
 
 ## Install
 
-With Git, Python 3, and Claude Code available, clone the skill into your Claude Code skills directory.
+Install with Git. The web delivery checks use Python 3.
+
+**Codex**
+
+```sh
+mkdir -p ~/.agents/skills
+git clone https://github.com/Jumpsy/design-mastery.git ~/.agents/skills/design-mastery
+```
+
+Start a new Codex session and ask: “Use `$design-mastery` to review this dashboard. Check keyboard navigation, empty states, and visual hierarchy. Show me the issues before editing.”
+
+**Claude Code**
 
 ```sh
 mkdir -p ~/.claude/skills
 git clone https://github.com/Jumpsy/design-mastery.git ~/.claude/skills/design-mastery
 ```
 
-Start a new Claude Code session and try this with a screenshot or an existing project.
+Start a new Claude Code session and ask: “Use `/design-mastery` to plan an iOS settings screen. Check the Apple platform guidance, Dynamic Type, and VoiceOver before proposing the layout.”
 
-> Use design-mastery to review this dashboard. Check keyboard navigation, empty states, and visual hierarchy. Show me the issues and propose a design direction before editing.
+**Other assistants**
 
-You can also download the ZIP from GitHub and unpack it so `SKILL.md` sits directly inside `~/.claude/skills/design-mastery/`. For Git installs, update with `git -C ~/.claude/skills/design-mastery pull --ff-only`. To expose the bundled companions as standalone Claude Code skills, see the [companion guide](COMPANIONS.md).
+Clone the repository or download its ZIP. Point an assistant with file access at [SKILL.md](SKILL.md) and ask it to read the reference files that match your task. In a chat with file uploads, attach the rulebook and the relevant category files. Run the local review scripts yourself if the assistant cannot execute tools. Results depend on the assistant's file access, tools, and ability to follow the workflow.
+
+For a Git install, run `git -C /path/to/design-mastery pull --ff-only` to update. See the [companion guide](COMPANIONS.md) for standalone Claude Code skills.
 
 ## How it works
 

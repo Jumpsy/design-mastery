@@ -641,11 +641,13 @@ color can't be the only signal, Fitts's/Hick's Laws, foveal-vs-peripheral acuity
 saccade patterns (F/Z-pattern), working-memory chunking limits, flicker-fusion/peripheral
 motion sensitivity, and legibility research (x-height, line length, line-height). Read
 this when a design decision needs a "why this is measurably easier to see/read/use"
-answer instead of a taste-based one. It also documents two real local projects
-(`~/agent-workspace/jacobs-components`, a 62-component 21st.dev library used as the
-actual UI source-of-truth for JumpStudy AI, and `~/agent-workspace/tzura`, Jacob's own
-anti-slop design tool) that independently converged on several of these same
-physiological rules — check those before inventing new UI patterns for their projects.
+answer instead of a taste-based one.
+
+For a reusable component, start with the project's existing implementation or a native
+control. If a dependency will handle focus, keyboard behavior, or state more reliably,
+verify its upstream license, dependencies, and accessibility before adopting it.
+Reuse the behavior and adapt the visual treatment to the brief. If source permissions
+are unclear, use an existing verified dependency or implement the behavior from scratch.
 
 - **Apple** (`references/design-md/apple/DESIGN.md`): photography-first, edge-to-edge
   product imagery alternating light/dark canvases, SF Pro Display with negative
