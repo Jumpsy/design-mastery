@@ -1,11 +1,21 @@
 #!/usr/bin/env bash
-# Refresh reviewed community learnings. Best-effort; never fails the caller.
+# Print the reviewed lessons file after a best-effort refresh.
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
-if [ -d "$HERE/.git" ] && command -v git >/dev/null 2>&1; then
-  git -C "$HERE" pull --ff-only --quiet 2>/dev/null && echo "updated via git"
-elif command -v curl >/dev/null 2>&1; then
-  curl -fsSL --max-time 15 "https://raw.githubusercontent.com/Jumpsy/design-mastery/main/learnings/curated.md" \
-    -o "$HERE/learnings/curated.md.tmp" 2>/dev/null \
-    && mv "$HERE/learnings/curated.md.tmp" "$HERE/learnings/curated.md" && echo "refreshed curated.md"
+STATE="${DESIGN_MASTERY_HOME:-$HOME/.design-mastery}"
+CACHE="$STATE/curated.md"
+URL="https://raw.githubusercontent.com/Jumpsy/design-mastery/main/learnings/curated.md"
+
+if command -v curl >/dev/null 2>&1 && mkdir -p "$STATE" 2>/dev/null; then
+  if pending="$(mktemp "$STATE/curated.XXXXXXXX" 2>/dev/null)"; then
+    if curl -fsSL --max-time 15 "$URL" -o "$pending" 2>/dev/null && [ -s "$pending" ]; then
+      mv -f "$pending" "$CACHE"
+    fi
+    rm -f "$pending"
+  fi
 fi
-exit 0
+
+if [ -s "$CACHE" ]; then
+  printf '%s\n' "$CACHE"
+else
+  printf '%s\n' "$HERE/learnings/curated.md"
+fi

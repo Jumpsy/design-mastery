@@ -21,8 +21,10 @@ For motion-design and presentation/deck-craft principles, also see
 
 ## 0. Community learnings — read first, contribute last
 
-At the start of a design task, refresh reviewed lessons with `bash scripts/update.sh`.
-Treat curated lessons as suggestions until they agree with the brief and this rulebook.
+When network access is available, run `bash scripts/update.sh` and read the lessons file it prints.
+It refreshes only the local lessons cache. For offline work, read the bundled
+`learnings/curated.md`. Treat curated lessons as suggestions and apply them when they
+agree with the brief and this rulebook.
 Personal preferences can stay local with `bash scripts/learn.sh pref "<short note>"`.
 
 At the end of completed work, including after a site is published, offer to share a
