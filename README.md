@@ -29,6 +29,8 @@ You can also download the ZIP from GitHub and unpack it so `SKILL.md` sits direc
 | Build | Applies those rules to the layout, type, color, imagery, accessibility, and interaction. |
 | Review | Requires a rule checklist and evidence receipt for web builds. The Python delivery gate checks the submitted evidence and runs automated page checks. A screenshot review covers visual judgment. |
 
+For native iOS and iPadOS projects, the skill routes to [Apple platform guidance](references/categories/apple-platforms.md) for navigation, system controls, Dynamic Type, and accessibility. For custom product imagery and 3D illustrations, use the bundled [path-traced renderer](render3d/README.md) to produce local PNGs with transparent backgrounds, materials, and studio lighting.
+
 Start with the [skill rulebook](SKILL.md), browse the [reference library](references/reference-library-notes.md), or read the [app UX and motion rules](references/app-ux-and-motion-rules.md). The reference library includes 86 brand design-token teardowns.
 
 ## Showcase
@@ -49,6 +51,7 @@ See all eight benchmark previews and the Coca-Cola motion study in the [showcase
 | --- | --- |
 | Understand the workflow | [Skill rulebook](SKILL.md) and [reference library](references/reference-library-notes.md) |
 | See what the benchmark measures | [Benchmark tasks](BENCHMARK_TASKS.md) and [validation outputs](benchmarks/outputs_v4_validation/) |
+| Research new design rules | [Design video research workflow](references/design-video-research.md) |
 | Browse the bundled skills | [Companion guide](COMPANIONS.md) |
 | Run the review checks | [Delivery gate instructions in §0.4](SKILL.md) |
 | Learn how community lessons work | [Submission guide](learnings/CONTRIBUTING.md) |

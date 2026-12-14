@@ -93,6 +93,12 @@ Also used when relevant: `references/motion-and-presentation-notes.md`, `referen
 
 ## 0.3 Mandatory rule loading (every design task)
 
+Use this rulebook as the source for design decisions. Treat familiar model defaults
+as unchecked suggestions. Keep a suggestion only when you can tie it to a rule in this
+skill, the explicit brief, verified platform guidance, or observed task evidence.
+Never invert a design convention just to be different. When the rulebook has a gap,
+consult the relevant primary source and record the decision.
+
 Before the plan gate:
 1. Read `references/second-gen-slop.md`, `references/craft-rules.md`, `references/taste-rules.md`,
    `references/field-rules.md`, `references/layout-rules.md`, `references/type-rules.md`,
@@ -116,6 +122,12 @@ Before the plan gate:
      interactive UI, or app motion: `references/app-ux-and-motion-rules.md` (46 BAN and CHECK rules on
      buttons, forms, loading and unavailable states, scrolling, sliders, dark mode, corners, optical
      alignment, motion timing and ethics for minors; apply it together with motion-rules)
+   - an Apple-platform app: `references/categories/apple-platforms.md` and the official
+     guidance for the selected platform and component. For iOS or iPadOS, also read
+     `references/categories/mobile-ui.md`. Native guidance resolves platform-specific choices
+     such as control roles, system navigation and text scaling.
+   - an illustration that benefits from geometry, materials, or fixed camera and lighting:
+     `render3d/README.md` and §3.7; run a small preview before choosing the final render.
    - a slide deck or presentation: `references/categories/presentation.md`
    In the final message, list which conditional files applied and that you read them.
 3. Resolve conflicts in this order:
@@ -491,7 +503,20 @@ versionable, diffable code instead of an opaque `.mp4` no one can re-edit.
 
 ## 3.7 Free 3D-rendered imagery (no image generator)
 
-When a site/app needs hero art, feature illustrations, icons or product-stage images and no real asset exists, render them locally instead of using stock or a paid generator: `render3d/` (see `render3d/README.md`). Pick a scene (`shapes`, `orb`, `podium`, `ribbon`, `icon3d`), pass the project's palette hex values, preview at 1280x720 / 64 samples, look at it, then render the final at 2x the display size with 160+ samples (`--transparent` for cutouts). Label them as rendered 3D art, not photos. Anything needing glass, people or complex organic forms is outside what this renderer does well: say the limits first and use a photograph or a generated image instead (section 3.5).
+The bundled [local 3D renderer](render3d/README.md) produces path-traced PNGs
+with soft shadows, reflections, material controls, and optional transparency.
+Use it when shape, lighting, and material contribute to the design: a product-stage
+concept, physical explainer, 3D icon variant, or custom editorial illustration.
+
+- If the brief calls for a real product, person, or place, use supplied imagery or an
+  accurate, clearly labeled rendering. A generic podium scene cannot substitute for the product.
+- If a small icon communicates the action, use the platform glyph or a simple vector.
+  Use rendered 3D in a larger, expressive area where lighting and form remain legible.
+- If the scene fits, choose `shapes`, `orb`, `podium`, `ribbon`, or `icon3d`, or author
+  a scene with the existing kit. Preview small, inspect the PNG, and increase samples
+  only if noise or transparency needs work. Check the asset in its actual crop and background.
+- If complex glass, people, or organic geometry fail in the renderer, choose an appropriate
+  photo, diagram, or specialist 3D workflow. Keep a static image fallback for motion.
 
 ## 4. Reference pattern library
 
