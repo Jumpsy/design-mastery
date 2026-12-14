@@ -2,6 +2,12 @@
 
 Type is most of a web page. Choose faces from the subject and the personality, set them with numbers, then check the result. BAN: means never do it. CHECK: means verify before delivery.
 
+Before styling text, write down the first item the reader should notice and the next
+action or piece of information. If a short editorial title needs its own voice, use
+a display face and test line breaks. If users must scan labels or compare values, use
+a consistent face and scale within each role. Add emphasis through grouping, position,
+or weight where it helps the reading order. [Video research pilot](design-video-research.md#transcript-only-pilot)
+
 ## 1. Choose a display face by personality and subject
 
 Process (do it in this order):

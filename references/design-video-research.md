@@ -39,3 +39,18 @@ out of the rulebook unless the source licenses republication. Prefer corroborati
 independent sources or current platform guidance. Record contrary examples and narrow
 the rule to the conditions both sources support. Exercise each new rule against one
 brief where it should apply and one where it should be skipped before merging it.
+
+## Transcript-only pilot
+
+Twelve topic searches returned 1,200 entries and 1,165 unique video IDs after
+deduplication. Those are discovery counts. Three public caption tracks were retrieved
+and reviewed for this pilot. No video or caption files are included in the repository.
+
+| Source | Transcript observation | Rule to try |
+| --- | --- | --- |
+| [Beginning Graphic Design: Typography](https://www.youtube.com/watch?v=sByzHoiYFX0), 1:31–2:56 | A display face can carry a short title. A family with useful size and weight contrast can do the rest. | When an expressive heading needs a display face, keep it to short text and test wrapping. For forms and documentation, try weight and spacing in the existing family first. |
+| [Hierarchy in design](https://www.youtube.com/watch?v=0O7wh92y32Y), 1:09–2:42 | Decide the first, next, and final items before choosing which elements to make larger or bolder. | Write the intended reading order before styling an editorial page. For a task screen, name the first decision and next action. Use placement, spacing, size, or weight to make that order clear. |
+| [Hierarchy in Design: Typography, Scale & Layout Explained](https://www.youtube.com/watch?v=H6VTzP2rq94), 0:22–1:38 | Relative size directs attention and needs to reflect what the designer wants noticed first. | Use a scale jump when one element should dominate. If items need equal attention for comparison, use a consistent scale and align labels and values. |
+
+These notes support decisions about verbalized principles. A caption track alone
+cannot verify whether the video demonstrates the stated result visually.
