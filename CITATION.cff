@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-title: "Design Mastery: an open-source design skill for AI coding agents"
+title: "Slopless: an open-source design skill for AI coding agents"
 message: "If you use this, please cite it."
 type: software
 authors:
   - family-names: Hurvitz
     given-names: Jacob
-repository-code: "https://github.com/Jumpsy/design-mastery"
+repository-code: "https://github.com/Jumpsy/slopless"
 license: MIT
 keywords: [design, claude-code, codex, agent-skills, ui-design, accessibility]

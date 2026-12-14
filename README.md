@@ -1,4 +1,4 @@
-# Design Mastery
+# Slopless
 
 **An open-source UI design skill for Codex and Claude Code.** Use it to plan, build, and review websites, dashboards, and native apps with rules for typography, interaction, accessibility, and motion.
 
@@ -16,7 +16,7 @@ Install with Git. The web delivery checks use Python 3.
 
 ```sh
 mkdir -p ~/.agents/skills
-git clone https://github.com/Jumpsy/design-mastery.git ~/.agents/skills/design-mastery
+git clone https://github.com/Jumpsy/slopless.git ~/.agents/skills/design-mastery
 ```
 
 Start a new Codex session and ask: “Use `$design-mastery` to review this dashboard. Check keyboard navigation, empty states, and visual hierarchy. Show me the issues before editing.”
@@ -25,7 +25,7 @@ Start a new Codex session and ask: “Use `$design-mastery` to review this dashb
 
 ```sh
 mkdir -p ~/.claude/skills
-git clone https://github.com/Jumpsy/design-mastery.git ~/.claude/skills/design-mastery
+git clone https://github.com/Jumpsy/slopless.git ~/.claude/skills/design-mastery
 ```
 
 Start a new Claude Code session and ask: “Use `/design-mastery` to plan an iOS settings screen. Check the Apple platform guidance, Dynamic Type, and VoiceOver before proposing the layout.”
@@ -73,7 +73,7 @@ For more examples, see the [showcase gallery](showcase/README.md).
 
 ## FAQ
 
-**What is Design Mastery?** A free, MIT-licensed design skill for Claude Code and Codex. It gives an AI coding agent a design rulebook, a plan gate, a screenshot review loop and a delivery check, so the UI it builds looks less generic.
+**What is Slopless?** A free, MIT-licensed design skill for Claude Code and Codex. It gives an AI coding agent a design rulebook, a plan gate, a screenshot review loop and a delivery check, so the UI it builds looks less generic.
 
 **Is it the best AI design skill?** Not proven. I benchmark it blind against plain Claude and publish the results, including losses, in [benchmarks](benchmarks/). It helps most on app and dashboard screens; it is weaker on bold brand and poster work, and it uses more tokens.
 
@@ -85,7 +85,7 @@ For more examples, see the [showcase gallery](showcase/README.md).
 
 ## Contribute
 
-If a rule misses a real defect or a check flags good output, [open an issue](https://github.com/Jumpsy/design-mastery/issues/new) with the rule or surface involved, a minimal example, and what you expected.
+If a rule misses a real defect or a check flags good output, [open an issue](https://github.com/Jumpsy/slopless/issues/new) with the rule or surface involved, a minimal example, and what you expected.
 
 The skill can ask to share one general lesson after a task. It shows the exact text and waits for approval before opening a public PR from your GitHub account. The lesson excludes your project and feedback quotes. GitHub displays the submitting account. [How lessons are handled](learnings/CONTRIBUTING.md)
 
