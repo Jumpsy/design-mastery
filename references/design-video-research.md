@@ -54,3 +54,21 @@ and reviewed for this pilot. No video or caption files are included in the repos
 
 These notes support decisions about verbalized principles. A caption track alone
 cannot verify whether the video demonstrates the stated result visually.
+
+## Second captions-only batch
+
+Of 24 candidates across 12 topics, 20 returned usable English caption tracks.
+The two observations below were checked against their caption passages.
+
+- **Native text in a settings screen.** Apple explains how system text styles express
+  hierarchy across screen conditions. Use the platform's title, body, and caption
+  roles when controls and settings need to read consistently. Reserve custom type
+  for branded content and verify the reading order and wrapping at accessibility
+  sizes. In an iOS notification screen, a large system title and readable group
+  labels carry the hierarchy without a decorative display font. [Apple WWDC25, 14:04–15:15](https://www.youtube.com/watch?v=dGcqqA3Sl-o&t=844s)
+- **Edge lighting in a product render.** The speaker describes using a rim light
+  to separate the subject edge and discusses light size when shaping a reflection.
+  If the silhouette disappears against the ground, preview an edge light or adjust
+  the background before applying a glow. Check the exported asset at its intended
+  size on the actual page ground. If the product already separates naturally,
+  keep its existing lighting. [Blender product lighting tutorial, 2:04–2:46 and 6:04–6:14](https://www.youtube.com/watch?v=ZYk3OOf-gBk&t=124s)
