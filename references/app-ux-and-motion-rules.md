@@ -15,8 +15,9 @@ platform guideline says otherwise, the platform wins.
    happens: Create account, Save draft, Discard draft, Post privately.
 3. CHECK: size for a thumb. Primary buttons 48 pt (px) tall or more; any tappable icon at least
    44 pt with a hit area larger than the glyph.
-4. CHECK: every button has four designed states: normal, pressed, loading (label and width kept,
-   spinner in place), disabled (with a reason when it matters).
+4. CHECK: every button has a normal, pressed, and keyboard focus state where supported.
+   If the action waits on an asynchronous result, show progress without losing the label or
+   shifting layout. If the action can be unavailable, explain how it becomes available.
 5. CHECK: a pair of choices has at least 16 pt between them, and the destructive one is not where
    the thumb naturally lands. Destructive and irreversible actions ask once or offer Undo; the
    worst ones use hold to confirm.
@@ -88,14 +89,16 @@ platform guideline says otherwise, the platform wins.
     for rare moments only (reward, launch) and is skippable.
 31. BAN: ease-in on entrances and exits (use ease-out); moves on screen use ease-in-out; never linear.
 32. BAN: an entrance that starts at scale 0 or from nowhere. Start near full size (0.95) with opacity 0.
-33. CHECK: buttons scale to about 0.97 while pressed. Menus and popovers grow from the control that opened them.
+33. CHECK: press feedback is immediate. A subtle scale can suit a touch control when motion is enabled.
+    For keyboard input or reduced motion, use a visible fill, border, or other static state change.
+    Anchor popovers to the invoking control and preserve focus behavior.
 34. CHECK: things used all day (tab bar, like, record) barely animate; rare moments get the full show.
 35. CHECK: groups of items stagger (about 70 ms each) instead of animating as one block; swapping an element
     happens in place; crossfades that still look off get about 2 pt of blur.
-36. CHECK: motion has weight: squash on contact, stretch in motion, anticipation before a big move,
-    follow-through when it stops, arcs instead of straight lines, scale and shadow while lifted.
-37. CHECK: numbers that change roll like an odometer; fixes for shaky animation: animate transform and
-    opacity only, keep layers on the GPU.
+36. CHECK: use weight or follow-through only when motion explains an object, gesture, or transition.
+    For ordinary controls, use the shortest feedback that makes the state clear.
+37. CHECK: state changes expose the final number immediately. If an optional odometer animation
+    helps a rare milestone, keep it out of routine comparisons and suppress it in reduced motion.
 38. CHECK: one thing gets the spotlight at a time; one idle loop per screen; a Reduce Motion version of every
     animation; no flashes faster than 3 per second.
 39. CHECK: tooltips and walkthrough bubbles: once one is open, the next appears without delay or animation.
@@ -118,3 +121,6 @@ platform guideline says otherwise, the platform wins.
     example Hick, Fitts, Miller, Jakob, Doherty, Tesler, Von Restorff, peak-end, default effect) and confirm
     rule 40.
 46. CHECK: review with a tired one-thumb user in mind: one thing, one big action, the rest behind one menu.
+
+---
+Receipt code: focus-8516

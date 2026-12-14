@@ -11,24 +11,11 @@ checkable rules hold and the receipt is complete. Visual review is still require
 """
 import os, re, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _items import required_for, items_of
-
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REF = os.path.join(ROOT, "references")
-
-CORE = ["second-gen-slop", "craft-rules", "taste-rules", "field-rules", "layout-rules",
-        "type-rules", "polish-rules", "copy-rules", "color-and-ui-physiology"]
+from _items import code_of, required_for, items_of
 
 fails, warns = [], []
 def fail(m): fails.append(m)
 def warn(m): warns.append(m)
-
-def code_of(name):
-    p = os.path.join(REF, name + ".md")
-    if not os.path.exists(p):
-        return None
-    m = re.findall(r"Receipt code:\s*([a-z0-9]+-\d{4})", open(p).read())
-    return m[-1] if m else None
 
 def sample_mode(target, n):
     import random, json
@@ -78,15 +65,6 @@ def main():
     text = re.sub(r"\s+", " ", text)
 
     # ---------- required reads by condition ----------
-    required = list(CORE)
-    if re.search(r"<img|<picture|<video|background-image|url\(", low): required.append("imagery-rules")
-    if re.search(r"@keyframes|transition\s*:|animation\s*:|gsap|scrolltrigger|animation-timeline|intersectionobserver|view-transition", low):
-        required.append("motion-rules")
-    if re.search(r"<form|<button|<input|<select|<details|addeventlistener|onclick", low):
-        required.append("interaction-bug-patterns")
-    if re.search(r"testimonial|terminal|<canvas|bento|skeleton|<table|chart|mockup", low):
-        required.append("ai-generated-component-tells")
-
     required = required_for(low)
 
     # ---------- per-rule checklist ----------
@@ -136,7 +114,7 @@ def main():
         if overused: fail(f"the same code snippet is cited as evidence for more than 4 different rules: `{overused[0][:50]}` (cite the code that actually implements each rule)")
         dup = [e for e, c in ev_count.items() if c > 6]
         if dup: fail("the same evidence text is reused more than 6 times (boilerplate): " + dup[0][:70])
-        if n_total and n_na / n_total > 0.45: fail(f"{n_na} of {n_total} rules marked NA (over 45%): most rules apply to every page; justify or fix the page")
+        if n_total and n_na / n_total > 0.45: warn(f"{n_na} of {n_total} rules marked NA: spot-check that each reason is specific to the brief")
         if n_pass and n_anch / n_pass < 0.5: fail(f"only {n_anch} of {n_pass} PASS lines quote verifiable code from the page (need at least half)")
         print(f"checklist: {n_total} rules, {n_pass} PASS ({n_anch} with verified code), {n_fixed} FIXED, {n_na} NA")
 

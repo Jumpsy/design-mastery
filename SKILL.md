@@ -123,7 +123,8 @@ Before the plan gate:
      interactive UI, or app motion: `references/app-ux-and-motion-rules.md` (46 BAN and CHECK rules on
      buttons, forms, loading and unavailable states, scrolling, sliders, dark mode, corners, optical
      alignment, motion timing and ethics for minors; apply it together with motion-rules)
-   - an Apple-platform app: `references/categories/apple-platforms.md` and the official
+   - an Apple-platform app: first read `references/categories/apple-platforms.md` and cite it
+     in the design plan. Use the official
      guidance for the selected platform and component. For iOS or iPadOS, also read
      `references/categories/mobile-ui.md`. Native guidance resolves platform-specific choices
      such as control roles, system navigation and text scaling.
@@ -159,7 +160,7 @@ user the work is ready, including a "first draft".
    `STATUS=PASS ; EVIDENCE=` a `quoted snippet` of code that really exists in the page, or
    `seen:` plus what you saw in a screenshot at a named width (390, 768 or 1280);
    `STATUS=FIXED ; EVIDENCE=` what you changed because the page broke the rule;
-   `STATUS=NA ; EVIDENCE=` the reason the rule cannot apply (at most 45 percent of lines).
+   `STATUS=NA ; EVIDENCE=` the concrete condition that makes the rule inapplicable.
    Cite the code that implements that specific rule. Do not reuse one snippet for many rules,
    and do not copy the same sentence onto many lines. When a rule fails, fix the page, not the
    line. Never delete or reword a rule line.

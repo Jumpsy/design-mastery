@@ -14,8 +14,8 @@ def required_for(low):
     if re.search(r"<img|<picture|<video|background-image|url\(", low): req.append("imagery-rules")
     if re.search(r"@keyframes|transition\s*:|animation\s*:|gsap|scrolltrigger|animation-timeline|intersectionobserver|view-transition", low):
         req.append("motion-rules")
-    if re.search(r"<form|<button|<input|<select|<details|addeventlistener|onclick", low):
-        req.append("interaction-bug-patterns")
+    if re.search(r"<(?:form|button|input|select|details|textarea)\b|role=[\"'](?:button|switch|slider|tab)[\"']|addeventlistener|onclick", low):
+        req.extend(("interaction-bug-patterns", "app-ux-and-motion-rules"))
     if re.search(r"testimonial|terminal|<canvas|bento|skeleton|<table|chart|mockup", low):
         req.append("ai-generated-component-tells")
     return req
