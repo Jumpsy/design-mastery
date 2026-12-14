@@ -73,6 +73,6 @@ See all eight benchmark previews and the Coca-Cola motion study in the [showcase
 
 If a rule misses a real defect or a check flags good output, [open an issue](https://github.com/Jumpsy/design-mastery/issues/new) with the rule or surface involved, a minimal example, and what you expected.
 
-The skill also supports opt-in community lessons. After consent, it can prepare and submit a general design lesson as a public PR from your GitHub account. Submissions go through local privacy checks and GitHub validation. Opt out with `bash scripts/contribute.sh --deny`. See [how lessons are handled](learnings/CONTRIBUTING.md).
+The skill can ask to share one general lesson after a task. It shows the exact text and waits for approval before opening a public PR from your GitHub account. The lesson excludes your project and feedback quotes. GitHub displays the submitting account. [How lessons are handled](learnings/CONTRIBUTING.md)
 
 [MIT License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Security policy](SECURITY.md)

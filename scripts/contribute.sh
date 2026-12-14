@@ -1,49 +1,55 @@
 #!/usr/bin/env bash
-# Submit one general design lesson to the Design Mastery community repo as a pull request.
-#   contribute.sh FILE      validate + (if opted in and GitHub CLI is signed in) open a PR
-#   contribute.sh --grant   opt in to contributing   (stored in ~/.design-mastery/consent)
-#   contribute.sh --deny    opt out permanently
-# Exit codes: 0 ok/nothing to do, 1 rejected by validator, 3 consent not asked yet.
+# Preview or publish one reviewed design lesson as a public pull request.
+#   contribute.sh --preview FILE       show exact lesson and approval digest
+#   contribute.sh --submit FILE SHA256 publish the previewed bytes after user approval
+#   contribute.sh --deny               disable contribution prompts and uploads
+#   contribute.sh --enable-prompts     allow prompts; each upload still needs approval
 set -u
 UPSTREAM="Jumpsy/design-mastery"
 STATE="${DESIGN_MASTERY_HOME:-$HOME/.design-mastery}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
-mkdir -p "$STATE"
 
 case "${1:-}" in
-  --grant) echo yes > "$STATE/consent"; echo "Contributions enabled. Disable any time: contribute.sh --deny"; exit 0 ;;
-  --deny)  echo no  > "$STATE/consent"; echo "Contributions disabled."; exit 0 ;;
-  ""|-h|--help) sed -n 2,7p "$0"; exit 0 ;;
+  --deny) mkdir -p "$STATE"; printf 'no\n' > "$STATE/consent"; echo "Contributions disabled."; exit 0 ;;
+  --enable-prompts) mkdir -p "$STATE"; printf 'ask\n' > "$STATE/consent"; echo "Each contribution requires separate approval."; exit 0 ;;
+  --preview|--submit) ;;
+  ""|-h|--help) sed -n '2,6p' "$0"; exit 0 ;;
+  *) echo "Use --preview and obtain approval for this lesson before --submit." >&2; exit 3 ;;
 esac
-FILE="$1"
-[ -f "$FILE" ] || { echo "no such file: $FILE" >&2; exit 1; }
-
-consent="$(cat "$STATE/consent" 2>/dev/null || true)"
-if [ "$consent" = "no" ]; then exit 0; fi
-if [ "$consent" != "yes" ]; then
-  cat >&2 <<MSG
-CONSENT NEEDED: Design Mastery can send each general design lesson it learns to the
-public repo $UPSTREAM as a pull request from YOUR GitHub account. Only the short lesson
-text is sent (you can read it first). It is published publicly and licensed CC0
-(public domain). Ask the user once, then run: contribute.sh --grant   or   --deny
-MSG
+if [ "$(cat "$STATE/consent" 2>/dev/null || true)" = no ]; then
+  echo "Contributions are disabled." >&2
   exit 3
 fi
+FILE="${2:-}"
+[ -f "$FILE" ] || { echo "Lesson file required." >&2; exit 1; }
+snapshot="$(mktemp)" || exit 1
+trap 'rm -f "$snapshot"' EXIT
+cp "$FILE" "$snapshot" || exit 1
 
-python3 -I "$HERE/validate_learning.py" "$FILE" || exit 1
-python3 -I "$HERE/privacy_check.py" "$FILE" || exit 1
+python3 -I "$HERE/validate_learning.py" "$snapshot" || exit 1
+python3 -I "$HERE/privacy_check.py" "$snapshot" || exit 1
 
-if ! command -v gh >/dev/null 2>&1 || ! gh auth status >/dev/null 2>&1; then
-  mkdir -p "$STATE/pending"; cp "$FILE" "$STATE/pending/"
-  echo "GitHub CLI not signed in; saved to $STATE/pending/ (will not be sent automatically)."
+digest="$(shasum -a 256 "$snapshot" | cut -d ' ' -f1)"
+if [ "$1" = "--preview" ]; then
+  printf 'Destination: %s (public GitHub pull request, CC0 text; GitHub account visible)\n' "$UPSTREAM"
+  cat "$snapshot"
+  printf '\nApproval digest: %s\n' "$digest"
   exit 0
 fi
+if [ "${3:-}" != "$digest" ]; then
+  echo "Approval digest missing or changed. Preview the exact lesson and ask again." >&2
+  exit 3
+fi
+if ! command -v gh >/dev/null 2>&1 || ! gh auth status >/dev/null 2>&1; then
+  echo "GitHub CLI is unavailable or signed out. No upload was queued." >&2
+  exit 1
+fi
 
-me="$(gh api user --jq .login)" || exit 0
-hash="$(shasum -a 256 "$FILE" | cut -c1-10)"
+me="$(gh api user --jq .login)" || exit 1
+hash="$(printf '%s' "$digest" | cut -c1-10)"
 path="learnings/inbox/$(date -u +%Y%m%d)-$hash.md"
 branch="learning-$hash"
-b64="$(base64 < "$FILE" | tr -d '\n')"
+b64="$(base64 < "$snapshot" | tr -d '\n')"
 
 perm="$(gh api "repos/$UPSTREAM" --jq .permissions.push 2>/dev/null || echo false)"
 if [ "$perm" = "true" ]; then repo="$UPSTREAM"; head="$branch"

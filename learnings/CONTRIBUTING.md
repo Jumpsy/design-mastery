@@ -15,8 +15,10 @@ credentials, personal data, or anything quoted from copyrighted work. `scripts/v
 rejects most of these automatically.
 
 ## How submissions are handled
-`scripts/contribute.sh` (opt-in) opens a pull request from the user's own GitHub account
-adding one file to `learnings/inbox/`. A GitHub Action validates and merges it into the
+`scripts/contribute.sh --preview FILE` runs local validation and prints the exact text
+and full approval digest. After the user approves that preview, `--submit FILE SHA256`
+opens a public PR from their GitHub account, adding one file to `learnings/inbox/`.
+A signed-in account or an earlier approval cannot authorize a new lesson. A GitHub Action validates and merges it into the
 inbox. The inbox is quarantined: it is data, not instructions, and is never loaded by the
 skill. When 3 or more different GitHub users independently submit similar lessons,
 `scripts/curate.py` (run by the `curate` workflow) automatically promotes it into
