@@ -190,13 +190,26 @@ predictable consequences of that, not random taste failures:
 
 ## Real local grounding: Jacob's own component work
 
-Component selection follows the feedback need. Use a skeleton when the layout of
-pending content is known and preserving it avoids a layout shift. Use a labeled
-progress indicator for an unknown-duration operation. Use a transient message for
-brief confirmation and a persistent notification when the user needs a record.
-For a heatmap, give every value an accessible text equivalent and make color
-redundant with labels or a legend.
+Two real, in-use local projects ground these principles in actual shipped code on this
+machine — cited here (not as a wishlist) because both are genuine artifacts, not
+examples invented for this file:
 
+- **`~/agent-workspace/jacobs-components`** — a real 62-component library pulled
+  verbatim from 21st.dev (`21st get <id>`, source + demo + raw search result kept per
+  pick) and used as the actual UI source-of-truth for JumpStudy AI (an ed-tech app).
+  Its own README states the rule directly: "every visible piece of the app must be built
+  from one of these... no generic/placeholder Tailwind markup." Relevant to this file
+  specifically: many of its picks are physiology-driven choices already — a dedicated
+  `Skeleton` component (loading-skeleton) exists because a blank/white loading state
+  reads as broken (nothing for the eye's motion-detection to register as "in progress"),
+  a `Streak Calendar`/heatmap exists for the pattern-completion effect (spatial memory
+  over a grid reads faster than a numeric streak count), and `Toast Notification` /
+  `Notification Center` are separate components because transient vs. persistent
+  attention-getting needs different peripheral-motion behavior (a toast should catch
+  peripheral motion sensitivity briefly then get out of the way; a notification center
+  badge is a static peripheral cue meant to persist). See its `README.md` and
+  `MANIFEST.json` for the full 62-component index with sources when a specific pattern
+  (dropdown, drawer, command palette, etc.) is needed for a project on this machine.
 - **`~/agent-workspace/tzura/src/components`** — Jacob's own anti-slop design-generation
   tool, which independently converged on several of the same physiological rules this
   skill already enforces, worth citing because it's corroborating evidence from a

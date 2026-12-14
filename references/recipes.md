@@ -1,6 +1,6 @@
 # Layout recipes
 
-Purpose: the rulebook says what to avoid. This file says what to build when a page must look expensive. Each recipe is a section you can paste, then adapt to the business. For long editorial pages, consider 5 to 7 when each supports real content. For task pages, use only recipes that help the user finish the task.
+Purpose: the rulebook says what to avoid. This file says what to build when a page must look expensive. Each recipe is a section you can paste, then adapt to the business. Pick 5 to 7 and compose them (see the last part).
 
 Shared base. Every skeleton assumes this and does not repeat it.
 ```css
@@ -540,8 +540,8 @@ document.getElementById('until').textContent=o?`Open until ${h[1]-12}pm`:'Closed
 
 # Composing a page from recipes
 
-## Set the rhythm for a multi-section editorial page
-Pattern: dense, airy, dense. Dense means many elements, small type, hairlines (recipes 6, 8, 9, 10, 14). Airy means one image or one sentence with 100vh of room (recipes 1, 2, 4, 11, 15). Alternate density when it improves pacing. Keep adjacent sections visually consistent when readers need to compare them. A good default order:
+## Choose 5 to 7 and set a rhythm
+Pattern: dense, airy, dense. Dense means many elements, small type, hairlines (recipes 6, 8, 9, 10, 14). Airy means one image or one sentence with 100vh of room (recipes 1, 2, 4, 11, 15). Never place two dense sections or two airy sections next to each other. A good default order:
 1. Opener (airy, loud): recipe 1, 2, or 3.
 2. Orientation (dense): recipe 8 or 9, enough detail that a visitor knows what you sell.
 3. Pause (airy): recipe 11 or 17 as a breath.
@@ -551,9 +551,9 @@ Pattern: dense, airy, dense. Dense means many elements, small type, hairlines (r
 7. Close (airy, loud): recipe 13.
 Add recipe 12 only if the page has 5 or more chapters. Use recipe 7 only when you have 6 or more strong photos.
 
-## Editorial section variation
+## Vary three things on every section change
 - **Background:** alternate paper, saturated color, ink, image. No two neighbors share a ground. Plan the sequence before building (for example paper, ink, orange, paper, deep green).
-- **Scale:** alternate the largest type: 12vw, then 5vw, then 9vw. Body text size never changes. Increase the scale contrast only if the hierarchy remains legible at narrow widths.
+- **Scale:** alternate the largest type: 12vw, then 5vw, then 9vw. Body text size never changes. The ratio between biggest and smallest text on the page should be at least 20:1.
 - **Image presence:** cycle full-bleed, none, small, framed, cutout. No more than two photo-led sections in a row, and no section with image and text at equal weight.
 
 ## Spacing and grid rules for the whole page
@@ -562,11 +562,7 @@ Add recipe 12 only if the page has 5 or more chapters. Use recipe 7 only when yo
 - Alignments repeat: if headings start on column 1 in one section and column 7 in another, use only those two starts.
 - Use at most two typefaces, one display and one text, plus an optional mono for labels. Use one radius value across the page.
 
-## Optional treatments for editorial pages
-
-Select treatments when they help the audience understand, remember, or act on the content.
-For a compact product screen or utility page, prioritize task clarity. Record the reason
-for skipping a treatment in the receipt when a reader might otherwise expect it.
+## Impact-moment checklist (every page needs all of these)
 - [ ] One full-bleed or edge-to-edge image (recipe 1, 11, or a 12-column bleed).
 - [ ] One oversized type moment, at least 10vw or 120px on desktop, that fills a screen.
 - [ ] One strong color-contrast section change (dark to light, or paper to saturated), seen from the thumbnail zoom-out.

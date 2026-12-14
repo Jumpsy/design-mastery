@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design taste: this or that</title>
+<meta name="claude:search" content="A 20-question this-or-that quiz about visual taste. Each question shows two small website mockups that differ in one way, such as type, color, density or corner shape, and you click the one you like more. At the end it writes a short design taste profile you copy and paste back to Claude. Also called a style quiz or design preference test.">
+<style>
+:root{--ink:#17140f;--mute:#6b665c;--line:#e3ded2;--bg:#f7f4ec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+h1{font:600 26px/1.2 ui-serif,Georgia,serif;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 22px}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin:0 0 6px}
+.bar i{display:block;height:100%;background:var(--ink);width:0;transition:width .25s}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-bottom:16px}
+.q{font:600 19px/1.3 ui-serif,Georgia,serif;margin:0 0 14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.pair{grid-template-columns:1fr}}
+.opt{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color .12s,transform .12s}
+.opt:hover,.opt:focus-visible{border-color:var(--ink);outline:none}
+.opt:active{transform:scale(.995)}
+.opt .lab{font-size:12px;color:var(--mute);margin:8px 2px 0;letter-spacing:.04em;text-transform:uppercase}
+.mock{height:330px;overflow:hidden;border-radius:8px;border:1px solid rgba(0,0,0,.08);position:relative}
+.skip{margin-top:14px;display:flex;gap:10px;align-items:center;color:var(--mute);font-size:14px}
+.skip button{font:inherit;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--ink)}
+.skip button:hover{border-color:var(--ink)}
+pre{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,Menlo,monospace}
+.cta{display:inline-block;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:12px 20px;font:600 15px inherit;cursor:pointer;margin:6px 8px 14px 0}
+.cta.ghost{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.chips span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ---------- mini mockup builder: one standard page, one variable changed per question ---------- */
+const BASE={font:'sans',bg:'#ffffff',fg:'#15171a',acc:'#2f5bea',rad:10,shadow:0,border:0,gap:16,align:'left',h1:30,pill:0,grain:0,grad:0,icon:'line',tone:'plain',img:'none',broken:0,mono:1,filled:0,dark:0,nav:'top',pad:18};
+function esc(s){return s}
+function mock(o){
+  o=Object.assign({},BASE,o);
+  const ff=o.font=='serif'?'Georgia,"Times New Roman",serif':o.font=='mono'?'ui-monospace,Menlo,monospace':'ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif';
+  const bg=o.dark?'#101114':o.bg, fg=o.dark?'#f2f2ee':o.fg;
+  const card=o.filled?`background:${o.dark?'#1b1d22':'#eceae3'};`:`background:transparent;border:1px solid ${o.dark?'#2c2f36':'#d9d6cc'};`;
+  const sh=o.shadow?'box-shadow:0 8px 22px rgba(0,0,0,.16);':'';
+  const btnbg=o.grad?`linear-gradient(135deg,${o.acc},#c13bd8)`:o.acc;
+  const btn=`background:${btnbg};color:#fff;padding:9px 16px;border-radius:${o.pill?999:o.rad}px;font-weight:600;font-size:13px;display:inline-block;${o.broken?'border-radius:0;':''}`;
+  const tone={plain:['Ship webhooks in minutes','Reliable delivery, retries and logs for your API.','Start free'],playful:['Webhooks, but not a headache','We catch them. You sip coffee. ☕','Let\'s go!']}[o.tone];
+  const ico=(t)=>o.icon=='line'?`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><${t}/></svg>`:`<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><${t}/></svg>`;
+  const icons=['path d="M4 12l5 5L20 6"','circle cx="12" cy="12" r="8"','path d="M5 19L12 5l7 14z"'];
+  const imgBox=o.img=='photo'?`<div style="flex:1;border-radius:${o.rad}px;min-height:64px;background:linear-gradient(160deg,#6b7f5e 0%,#c9b48a 55%,#e8d9b8 100%);position:relative;overflow:hidden"><div style="position:absolute;left:12%;bottom:-20%;width:60%;height:80%;border-radius:50%;background:rgba(40,52,38,.55)"></div></div>`
+   :o.img=='illus'?`<div style="flex:1;border-radius:${o.rad}px;min-height:64px;background:#ffe9a8;position:relative;overflow:hidden"><div style="position:absolute;left:18%;top:20%;width:46px;height:46px;border-radius:50%;background:#ff6b57"></div><div style="position:absolute;right:14%;bottom:14%;width:70px;height:34px;border-radius:8px;background:#2f5bea;transform:rotate(-8deg)"></div><div style="position:absolute;left:44%;top:46%;width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;border-bottom:44px solid #1d9a6c"></div></div>`:'';
+  const tiles=[0,1,2].map(i=>`<div style="${card}${sh}border-radius:${o.broken?0:o.rad}px;padding:10px;flex:1;font-size:11px;${o.broken?`transform:translateY(${i*7-7}px) rotate(${(i-1)*1.4}deg);`:''}"><div style="color:${o.acc}">${ico(icons[i])}</div><div style="font-weight:600;margin-top:5px">${['Retries','Logs','Signing'][i]}</div></div>`).join('');
+  const grain=o.grain?`<div style="position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22><filter id=%22n%22><feTurbulence baseFrequency=%220.9%22 numOctaves=%222%22/></filter><rect width=%22120%22 height=%22120%22 filter=%22url(%23n)%22 opacity=%220.5%22/></svg>')"></div>`:'';
+  const navi=o.nav=='side'?`<div style="width:62px;border-right:1px solid ${o.dark?'#2c2f36':'#d9d6cc'};padding:12px 8px;font-size:10px;display:flex;flex-direction:column;gap:9px;color:${fg}"><b>◆</b><span>Home</span><span>Logs</span><span>Keys</span><span>Team</span></div>`:'';
+  const topnav=o.nav=='top'?`<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:${o.gap}px"><b>hooklane</b><span style="opacity:.6">Docs · Pricing · Sign in</span></div>`:'';
+  const al=o.align=='center'?'center':'left';
+  const h1=`font-size:${o.h1}px;line-height:1.05;margin:0 0 8px;font-weight:${o.font=='serif'?500:700};letter-spacing:${o.h1>34?'-.03em':'-.01em'}`;
+  const body=`<div style="flex:1;padding:${o.pad}px;display:flex;flex-direction:column;gap:${o.gap}px;text-align:${al};align-items:${al=='center'?'center':'stretch'}">${topnav}
+    <div><h3 style="${h1}">${tone[0]}</h3><p style="margin:0 0 ${o.gap*.7}px;font-size:12.5px;opacity:.72;max-width:300px;${al=='center'?'margin-left:auto;margin-right:auto;':''}">${tone[1]}</p><span style="${btn}">${tone[2]}</span></div>
+    ${imgBox?`<div style="display:flex">${imgBox}</div>`:''}
+    <div style="display:flex;gap:${Math.max(6,o.gap*.6)}px">${tiles}</div></div>`;
+  return `<div style="position:relative;height:100%;background:${bg};color:${fg};font-family:${ff};display:flex">${navi}${body}${grain}</div>`;
+}
+/* ---------- 20 pairs. each: axis key, question, A and B (value = what it says about the person) ---------- */
+const P=[
+ ['density','Which feels better to use?',{v:'spacious',l:'Roomy',o:{gap:22,pad:24}},{v:'dense',l:'Tight and compact',o:{gap:7,pad:10,h1:24}}],
+ ['type','Which voice?',{v:'serif',l:'Serif',o:{font:'serif'}},{v:'sans',l:'Sans',o:{font:'sans'}}],
+ ['temp','Which background?',{v:'warm',l:'Warm paper',o:{bg:'#f6f0e2',fg:'#2b2418'}},{v:'cool',l:'Cool white',o:{bg:'#f4f7fb',fg:'#101826'}}],
+ ['mode','Which mode?',{v:'light',l:'Light',o:{}},{v:'dark',l:'Dark',o:{dark:1}}],
+ ['corners','Which corners?',{v:'sharp',l:'Sharp',o:{rad:0}},{v:'round',l:'Rounded',o:{rad:16}}],
+ ['depth','Which depth?',{v:'flat',l:'Flat',o:{shadow:0}},{v:'layered',l:'Shadows and depth',o:{shadow:1,filled:1}}],
+ ['palette','Which palette?',{v:'restrained',l:'Neutral with one accent',o:{acc:'#d6471f'}},{v:'colorful',l:'Many colors',o:{acc:'#7a3cff',img:'illus'}}],
+ ['layout','Which hero layout?',{v:'centered',l:'Centered',o:{align:'center'}},{v:'left',l:'Left-aligned',o:{align:'left'}}],
+ ['imagery','Which imagery?',{v:'photo',l:'Photography',o:{img:'photo'}},{v:'illustration',l:'Illustration',o:{img:'illus'}}],
+ ['scale','Which headline size?',{v:'oversized',l:'Huge headline',o:{h1:44}},{v:'modest',l:'Modest headline',o:{h1:24}}],
+ ['edges','Which card style?',{v:'outlined',l:'Hairline outlines',o:{filled:0}},{v:'filled',l:'Filled blocks',o:{filled:1}}],
+ ['grid','Which structure?',{v:'strict',l:'Strict grid',o:{broken:0}},{v:'loose',l:'Loose and offset',o:{broken:1}}],
+ ['buttons','Which buttons?',{v:'pill',l:'Pill',o:{pill:1}},{v:'rect',l:'Rectangular',o:{pill:0,rad:4}}],
+ ['texture','Which finish?',{v:'textured',l:'Paper and grain',o:{grain:1,bg:'#f1ead8',fg:'#2b2418',font:'serif'}},{v:'clean',l:'Clean digital',o:{grain:0}}],
+ ['nav','Which navigation?',{v:'minimal',l:'Simple top bar',o:{nav:'top'}},{v:'rich',l:'Sidebar',o:{nav:'side',pad:12}}],
+ ['tone','Which voice in the copy?',{v:'plain',l:'Plain and direct',o:{tone:'plain'}},{v:'playful',l:'Playful',o:{tone:'playful'}}],
+ ['gradient','Which fill?',{v:'solid',l:'Solid color',o:{grad:0}},{v:'gradient',l:'Gradients',o:{grad:1}}],
+ ['icons','Which icons?',{v:'line',l:'Line icons',o:{icon:'line'}},{v:'filled',l:'Solid icons',o:{icon:'solid'}}],
+ ['mono','Which type feel?',{v:'technical',l:'Monospace accents',o:{font:'mono',h1:26}},{v:'humanist',l:'Humanist',o:{font:'sans'}}],
+ ['finish','Which overall attitude?',{v:'raw',l:'Raw and bold',o:{rad:0,filled:1,h1:40,bg:'#ffe14d',fg:'#111',acc:'#111',gap:12}},{v:'refined',l:'Refined and calm',o:{h1:28,gap:20,bg:'#faf9f6'}}]
+];
+/* ---------- app ---------- */
+const app=document.getElementById('app');let i=Math.max(0,(parseInt(location.hash.slice(1))||1)-1);const ans=[];
+function head(){return `<h1>Design taste: this or that</h1><p class="sub">20 quick picks. Click the one you like more. There are no right answers, and it takes about two minutes.</p>`}
+function render(){
+  if(i>=P.length)return done();
+  const [ax,q,a,b]=P[i];
+  app.innerHTML=head()+`<div class="bar"><i style="width:${i/P.length*100}%"></i></div><div class="meta"><span>${i+1} of ${P.length}</span><span>keys: ← / →</span></div>
+  <p class="q">${q}</p><div class="pair">${[a,b].map((o,k)=>`<button class="opt" data-k="${k}" aria-label="${o.l}"><div class="mock">${mock(o.o)}</div><div class="lab">${o.l}</div></button>`).join('')}</div>
+  <div class="skip"><button id="both">Both fine</button>${i?'<button id="back">Back</button>':''}</div>`;
+  app.querySelectorAll('.opt').forEach(el=>el.onclick=()=>pick(+el.dataset.k));
+  document.getElementById('both').onclick=()=>pick(-1);
+  const bk=document.getElementById('back');if(bk)bk.onclick=()=>{i--;ans.pop();render()};
+}
+function pick(k){const [ax,q,a,b]=P[i];ans.push({ax,v:k<0?'either':[a,b][k].v,l:k<0?'no strong preference':[a,b][k].l});i++;render()}
+document.addEventListener('keydown',e=>{if(i>=P.length)return;if(e.key=='ArrowLeft')pick(0);if(e.key=='ArrowRight')pick(1)});
+function done(){
+  const prof={};ans.forEach(a=>prof[a.ax]=a.v);
+  const strong=ans.filter(a=>a.v!='either').map(a=>a.l);
+  const md=`# Design taste profile (from the Slopless quiz)\n\nUse this as the user's personal taste when designing. It sets style choices, but never overrides accessibility, contrast, or the anti-slop rules.\n\n${ans.map(a=>`- ${a.ax}: ${a.v}${a.v=='either'?' (open to either)':''}`).join('\n')}\n\nJSON: ${JSON.stringify(prof)}`;
+  app.innerHTML=head()+`<div class="bar"><i style="width:100%"></i></div><p class="q">Your taste, in short</p><div class="chips">${strong.map(s=>`<span>${s}</span>`).join('')}</div>
+  <p class="sub">Copy this and paste it back to Claude. Slopless will save it and design to your taste from now on.</p>
+  <button class="cta" id="copy">Copy my taste profile</button><button class="cta ghost" id="redo">Retake</button><pre id="out"></pre>`;
+  document.getElementById('out').textContent=md;
+  document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(md);document.getElementById('copy').textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.getElementById('copy').textContent='Selected: press copy'}};
+  document.getElementById('redo').onclick=()=>{i=0;ans.length=0;render()};
+}
+render();
+</script>
+</body>
+</html>

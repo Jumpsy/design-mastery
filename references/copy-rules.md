@@ -138,7 +138,7 @@ Replace with the plain word, or better, the specific fact the word was hiding.
 
 ## 5. Punctuation and formatting
 
-1. CHECK: use plain sentence structure in UI copy. If a dash links a label to a fragment or props up a sentence, try a period, comma, or parentheses. Keep conventional ranges and preserve punctuation in exact names and quotations.
+1. BAN: em dashes and en dashes used as connectors. Use a period, comma, colon, or parentheses. This includes spaced hyphens and double hyphens used as dashes.
 2. BAN: emoji as bullets, icons in headings, or decoration in body copy, unless the brand clearly uses them and the owner approves.
 3. BAN: arrows (right-pointing symbols) as decoration inside headings and list items. A functional arrow on a link or button is a design choice, not copy.
 4. BAN: bold labels on every list item ("**Speed:** Speed improved..."). Remove the label when it repeats the sentence, or rewrite the list as a sentence.
@@ -280,7 +280,7 @@ Mark each item PASS or FAIL. Any FAIL must be fixed before the page ships.
 1. PASS/FAIL: No invented testimonials, names, logos, ratings, awards, press mentions, or certifications anywhere.
 2. PASS/FAIL: Every number, price, date, and claim traces to something the owner supplied. Everything else is a visible bracketed placeholder.
 3. PASS/FAIL: A list of all placeholders is included in the handoff.
-4. CHECK: sentence punctuation reads naturally. Emoji only where the brief or established brand voice calls for them. Use real labeled icons for controls.
+4. PASS/FAIL: Zero em dashes, en dashes, or double-hyphen dashes. Zero emoji.
 5. PASS/FAIL: No banned stock words (leverage, seamless, robust, delve, unlock, elevate, empower, game-changing, cutting-edge, and the rest of section 3) used as marketing praise.
 6. PASS/FAIL: No not-X-but-Y contrasts in any form, including split across lines and clipped tails.
 7. PASS/FAIL: No staged openers, rhetorical question openers, or reveal bridges ("The result?").

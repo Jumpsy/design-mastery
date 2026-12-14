@@ -1,0 +1,26 @@
+# Accessibility rules (video-derived)
+
+Format: IF condition THEN do; NEVER avoid (because). [support = independent videos]. Paraphrased; auto-caption sourced, medium confidence. Existing skill BANs and accessibility win on conflict.
+
+- IF checking brand colors THEN run every text/background pair through a contrast checker; use Figma built-in or plugin; NEVER assuming brand colors pass (because low-contrast text appears on about 79 percent of homepages) [support 3]
+- IF status colors (success/error) THEN pair color with icon, label or pattern; NEVER color alone for meaning (because color-blind users miss it) [support 3]
+- IF text on any background THEN hit at least 4.5:1 contrast for normal text and 3:1 for input borders and large UI parts; test every pair in both light and dark mode; NEVER yellow or orange text on white (because WCAG AA minimums) [support 3]
+- IF headings in a page THEN write each heading to describe the section it precedes; do not skip levels (H1 to H2 to H3); NEVER using headings just for visual size or bold (because screen readers navigate by heading) [support 2]
+- IF automated accessibility tools THEN run axe in CI but expect ~30 to 40 percent coverage; manually test keyboard and screen reader; NEVER relying only on automated checks (because tools miss most issues) [support 2]
+- IF error state styling THEN pair red border with icon, readable fix text, aria-invalid and aria-describedby; NEVER red border only (because colorblind and screen reader users need same info) [support 2]
+- IF destructive actions THEN match safeguards to blast radius: specific verb label (Delete production database), require typing resource name for the worst cases; NEVER generic OK buttons (because prevents irreversible mistakes) [support 2]
+- IF accessibility vs inclusive design THEN after removing disability barriers, also test situational ones such as glare, one hand, loud environment; NEVER assuming WCAG pass equals inclusive (because situational constraints affect everyone) [support 2]
+- IF image alt text THEN write alt that conveys content and function, concise, and SEO-relevant for products; NEVER alt like image of or empty on informative images (because serves screen readers and search) [support 2]
+- IF conveying meaning in charts or status THEN add patterns, labels or icons in addition to color; put chart data in text content too; NEVER color alone to encode meaning (because color-blind users (red-green, blue-yellow, none) lose it) [support 2]
+- IF building interactive pages THEN ensure the page is operable with keyboard only, with visible focus states; NEVER mouse-only controls (because keyboard users and assistive tech) [support 2]
+- IF auditing accessibility THEN check the whole journey and run it again over time; do not remove inaccessible content just to boost a score; NEVER one-time audits or gaming the checker (because accessibility is maintained like cleaning) [support 2]
+- IF designing inclusive usability THEN make buttons large enough, visible and consistent; give visible feedback and keyboard/caption support; NEVER too-small hit areas (because visibility principle) [support 2]
+- IF text contrast THEN meet at least 4.5:1 for normal text and 3:1 for large text and verify brand colours with a contrast checker; NEVER very light brand colours as text, text over images without scrim (because low contrast fails many users) [support 2]
+- IF WCAG large-text exemption (3:1) THEN remember large means 18pt = 24px regular (or 14pt bold ~18.66px), not 18px; NEVER treating 18px as large (because px/pt mix-up fails compliance) [support 1]
+- IF 18px text at 3.3:1 contrast THEN raise contrast to 4.5:1 or increase size to true large (because 3:1 only applies above the large threshold) [support 1]
+- IF form with more than 7-8 fields THEN split into steps with a Step 2 of 4 indicator, back button that keeps answers, and draft autosave; NEVER one long form (because reduces abandonment and errors) [support 1]
+- IF sensitive legal/financial forms THEN add review, confirm or undo step (WCAG 3.3.6); NEVER irreversible one-click submits (because prevents irrecoverable mistakes) [support 1]
+- IF icon-only buttons THEN visible label must be contained in accessible name (label-in-name, WCAG 2.5.3); NEVER mismatch between visible text and aria-label (because voice control users fail) [support 1]
+- IF tap targets THEN at least 44px tall; NEVER small hit areas (because mobile touch accuracy) [support 1]
+- IF structuring a page or document THEN one H1 for the title, then ordered H2/H3 headings; use style-based spacing instead of blank Enter presses; NEVER empty paragraphs for spacing or skipped heading levels (because screen readers navigate by heading structure) [support 1]
+- IF size of audience THEN treat accessibility as 20% of the population including affluent older shoppers and build it into brand colours and fonts from the start; NEVER tick-box audit afterwards (because poor sites lose repeat customers) [support 1]

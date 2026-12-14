@@ -1,0 +1,1811 @@
+{
+ "axes": [
+  "density",
+  "type",
+  "temp",
+  "mode",
+  "corners",
+  "depth",
+  "palette",
+  "layout",
+  "imagery",
+  "scale",
+  "edges",
+  "grid",
+  "buttons",
+  "texture",
+  "nav",
+  "tone",
+  "gradient",
+  "icons",
+  "mono",
+  "finish"
+ ],
+ "sites": [
+  {
+   "slug": "stripe",
+   "url": "https://stripe.com",
+   "name": "Stripe",
+   "tags": {
+    "density": "spacious",
+    "type": "sans",
+    "temp": "cool",
+    "mode": "light",
+    "depth": "layered",
+    "palette": "colorful",
+    "layout": "left",
+    "imagery": "abstract",
+    "scale": "modest",
+    "buttons": "rect",
+    "nav": "rich",
+    "tone": "plain",
+    "gradient": "gradient",
+    "finish": "refined",
+    "texture": "clean"
+   }
+  },
+  {
+   "slug": "linear",
+   "url": "https://linear.app",
+   "name": "Linear",
+   "tags": {
+    "density": "spacious",
+    "type": "sans",
+    "temp": "cool",
+    "mode": "dark",
+    "depth": "flat",
+    "palette": "restrained",
+    "layout": "left",
+    "scale": "modest",
+    "buttons": "pill",
+    "nav": "minimal",
+    "tone": "plain",
+    "gradient": "solid",
+    "icons": "line",
+    "finish": "refined",
+    "texture": "clean",
+    "grid": "strict"
+   }
+  },
+  {
+   "slug": "vercel",
+   "url": "https://vercel.com",
+   "name": "Vercel",
+   "tags": {
+    "density": "spacious",
+    "type": "sans",
+    "mode": "light",
+    "depth": "flat",
+    "palette": "restrained",
+    "layout": "left",
+    "imagery": "abstract",
+    "nav": "minimal",
+    "tone": "plain",
+    "gradient": "solid",
+    "icons": "line",
+    "finish": "refined",
+    "texture": "clean",
+    "grid": "strict"
+   }
+  },
+  {
+   "slug": "notion",
+   "url": "https://www.notion.com",
+   "name": "Notion",
+   "tags": {
+    "density": "spacious",
+    "type": "sans",
+    "mode": "light",
+    "corners": "round",
+    "depth": "flat",
+    "palette": "restrained",
+    "layout": "centered",
+    "imagery": "photo",
+    "scale": "oversized",
+    "buttons": "pill",
+    "nav": "minimal",
+    "tone": "plain",
+    "gradient": "solid",
+    "finish": "refined",
+    "texture": "clean"
+   }
+  },
+  {
+   "slug": "figma",
+   "url": "https://www.figma.com",
+   "name": "Figma",
+   "tags": {
+    "type": "sans",
+    "mode": "light",
+    "palette": "colorful",
+    "layout": "centered",
+    "imagery": "illustration",
+    "buttons": "rect",
+    "tone": "playful",
+    "finish": "raw",
+    "texture": "clean",
+    "grid": "loose"
+   }
+  },
+  {
+   "slug": "apple",
+   "url": "https://www.apple.com",
+   "name": "Apple",
+   "tags": {
+    "density": "spacious",
+    "type": "sans",
+    "temp": "cool",
+    "mode": "light",
+    "depth": "flat",
+    "palette": "restrained",
+    "layout": "centered",
+    "imagery": "3d",
+    "scale": "modest",
+    "buttons": "pill",
+    "nav": "minimal",
+    "tone": "plain",
+    "gradient": "solid",
+    "finish": "refined",
+    "texture": "clean",
+    "grid": "strict"
+   }
+  },
+  {
+   "slug": "gumroad",
+   "url": "https://gumroad.com",
+   "name": "Gumroad",
+   "tags": {
+    "temp": "warm",
+    "type": "sans",
+    "mode": "light",
+    "depth": "flat",
+    "palette": "colorful",
+    "layout": "centered",
+    "imagery": "illustration",
+    "scale": "oversized",
+    "buttons": "rect",
+    "edges": "outlined",
+    "tone": "playful",
+    "nav": "minimal",
+    "finish": "raw",
+    "texture": "clean",
+    "grid": "loose",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "basecamp",
+   "url": "https://basecamp.com",
+   "name": "Basecamp",
+   "tags": {
+    "temp": "warm",
+    "type": "sans",
+    "mode": "light",
+    "depth": "layered",
+    "palette": "restrained",
+    "layout": "centered",
+    "scale": "modest",
+    "buttons": "rect",
+    "nav": "minimal",
+    "tone": "playful",
+    "texture": "clean",
+    "finish": "refined",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "arc",
+   "url": "https://arc.net",
+   "name": "Arc",
+   "tags": {
+    "type": "serif",
+    "mode": "dark",
+    "palette": "restrained",
+    "layout": "centered",
+    "depth": "flat",
+    "scale": "modest",
+    "buttons": "pill",
+    "nav": "minimal",
+    "texture": "textured",
+    "finish": "refined",
+    "gradient": "solid",
+    "density": "spacious"
+   }
+  },
+  {
+   "slug": "raycast",
+   "url": "https://www.raycast.com",
+   "name": "Raycast",
+   "tags": {
+    "type": "sans",
+    "temp": "cool",
+    "mode": "dark",
+    "palette": "restrained",
+    "layout": "centered",
+    "buttons": "rect",
+    "depth": "flat",
+    "nav": "minimal",
+    "tone": "plain",
+    "gradient": "solid",
+    "finish": "refined",
+    "texture": "clean",
+    "density": "spacious"
+   }
+  },
+  {
+   "slug": "framer",
+   "url": "https://www.framer.com",
+   "name": "Framer",
+   "tags": {
+    "type": "sans",
+    "temp": "cool",
+    "mode": "dark",
+    "corners": "round",
+    "palette": "restrained",
+    "layout": "left",
+    "depth": "layered",
+    "buttons": "rect",
+    "nav": "minimal",
+    "tone": "plain",
+    "gradient": "gradient",
+    "finish": "refined",
+    "texture": "clean",
+    "density": "spacious"
+   }
+  },
+  {
+   "slug": "dribbble",
+   "url": "https://dribbble.com",
+   "name": "Dribbble",
+   "tags": {
+    "type": "sans",
+    "mode": "light",
+    "corners": "round",
+    "depth": "flat",
+    "palette": "restrained",
+    "layout": "left",
+    "imagery": "photo",
+    "scale": "modest",
+    "buttons": "pill",
+    "nav": "rich",
+    "tone": "plain",
+    "gradient": "solid",
+    "icons": "line",
+    "finish": "refined",
+    "texture": "clean"
+   }
+  },
+  {
+   "slug": "awwwards",
+   "url": "https://www.awwwards.com",
+   "name": "Awwwards",
+   "tags": {
+    "type": "sans",
+    "temp": "cool",
+    "mode": "light",
+    "depth": "flat",
+    "palette": "restrained",
+    "layout": "centered",
+    "scale": "oversized",
+    "nav": "rich",
+    "finish": "raw",
+    "texture": "clean",
+    "density": "spacious",
+    "tone": "plain",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "kinfolk",
+   "url": "https://www.kinfolk.com",
+   "name": "Kinfolk",
+   "tags": {
+    "type": "serif",
+    "mode": "light",
+    "corners": "sharp",
+    "depth": "flat",
+    "palette": "restrained",
+    "layout": "centered",
+    "imagery": "photo",
+    "scale": "modest",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "grid": "strict",
+    "texture": "clean"
+   }
+  },
+  {
+   "slug": "pentagram",
+   "url": "https://www.pentagram.com",
+   "name": "Pentagram",
+   "tags": {
+    "type": "sans",
+    "mode": "light",
+    "corners": "sharp",
+    "depth": "flat",
+    "palette": "restrained",
+    "scale": "modest",
+    "buttons": "rect",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "texture": "clean",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "neocities",
+   "url": "https://neocities.org",
+   "name": "Neocities",
+   "tags": {
+    "type": "serif",
+    "mode": "dark",
+    "corners": "round",
+    "depth": "layered",
+    "palette": "colorful",
+    "layout": "left",
+    "imagery": "illustration",
+    "edges": "filled",
+    "buttons": "rect",
+    "nav": "rich",
+    "tone": "plain",
+    "finish": "raw",
+    "density": "dense",
+    "scale": "modest"
+   }
+  },
+  {
+   "slug": "craigslist",
+   "url": "https://craigslist.org",
+   "name": "Craigslist",
+   "tags": {
+    "type": "sans",
+    "mode": "light",
+    "density": "dense",
+    "corners": "sharp",
+    "depth": "flat",
+    "palette": "restrained",
+    "layout": "left",
+    "scale": "modest",
+    "grid": "strict",
+    "buttons": "rect",
+    "nav": "rich",
+    "tone": "plain",
+    "finish": "raw",
+    "texture": "clean",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "hackernews",
+   "url": "https://news.ycombinator.com",
+   "name": "Hacker News",
+   "tags": {
+    "type": "sans",
+    "temp": "warm",
+    "mode": "light",
+    "density": "dense",
+    "corners": "sharp",
+    "depth": "flat",
+    "palette": "restrained",
+    "layout": "left",
+    "scale": "modest",
+    "grid": "strict",
+    "buttons": "rect",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "raw",
+    "texture": "clean",
+    "gradient": "solid",
+    "mono": "humanist"
+   }
+  },
+  {
+   "slug": "brutalistwebsites",
+   "url": "https://brutalistwebsites.com",
+   "name": "Brutalist Websites",
+   "tags": {
+    "mono": "technical",
+    "mode": "light",
+    "density": "spacious",
+    "corners": "sharp",
+    "depth": "flat",
+    "palette": "colorful",
+    "layout": "left",
+    "scale": "modest",
+    "grid": "strict",
+    "nav": "minimal",
+    "finish": "raw",
+    "texture": "clean",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "wise",
+   "url": "https://wise.com",
+   "name": "Wise",
+   "tags": {
+    "type": "sans",
+    "mode": "light",
+    "palette": "colorful",
+    "layout": "centered",
+    "scale": "oversized",
+    "corners": "round",
+    "buttons": "pill",
+    "depth": "flat",
+    "edges": "filled",
+    "finish": "raw",
+    "nav": "minimal",
+    "tone": "plain",
+    "gradient": "solid",
+    "texture": "clean",
+    "mono": "humanist"
+   }
+  },
+  {
+   "slug": "duolingo",
+   "url": "https://www.duolingo.com",
+   "name": "Duolingo",
+   "tags": {
+    "type": "sans",
+    "mode": "light",
+    "corners": "round",
+    "depth": "flat",
+    "palette": "colorful",
+    "layout": "centered",
+    "imagery": "illustration",
+    "scale": "modest",
+    "buttons": "rect",
+    "edges": "outlined",
+    "nav": "minimal",
+    "tone": "playful",
+    "finish": "raw",
+    "texture": "clean",
+    "gradient": "solid",
+    "density": "spacious",
+    "icons": "filled"
+   }
+  },
+  {
+   "slug": "spotify",
+   "url": "https://www.spotify.com",
+   "name": "Spotify",
+   "tags": {
+    "type": "sans",
+    "mode": "dark",
+    "density": "dense",
+    "corners": "round",
+    "depth": "flat",
+    "palette": "restrained",
+    "layout": "left",
+    "imagery": "photo",
+    "scale": "modest",
+    "buttons": "pill",
+    "nav": "rich",
+    "tone": "plain",
+    "edges": "filled",
+    "grid": "strict",
+    "finish": "refined",
+    "texture": "clean",
+    "gradient": "solid",
+    "icons": "filled"
+   }
+  },
+  {
+   "slug": "glossier",
+   "url": "https://www.glossier.com",
+   "name": "Glossier",
+   "tags": {
+    "type": "sans",
+    "temp": "cool",
+    "mode": "light",
+    "corners": "sharp",
+    "depth": "flat",
+    "palette": "colorful",
+    "layout": "centered",
+    "imagery": "illustration",
+    "scale": "oversized",
+    "buttons": "rect",
+    "nav": "minimal",
+    "tone": "playful",
+    "finish": "raw",
+    "density": "spacious",
+    "texture": "clean",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "allbirds",
+   "url": "https://www.allbirds.com",
+   "name": "Allbirds",
+   "tags": {
+    "type": "sans",
+    "temp": "warm",
+    "mode": "light",
+    "corners": "round",
+    "depth": "flat",
+    "imagery": "photo",
+    "scale": "modest",
+    "buttons": "pill",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "texture": "clean",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "shopify",
+   "url": "https://www.shopify.com",
+   "name": "Shopify",
+   "tags": {
+    "type": "sans",
+    "mode": "dark",
+    "corners": "round",
+    "depth": "flat",
+    "palette": "restrained",
+    "layout": "left",
+    "imagery": "photo",
+    "scale": "oversized",
+    "buttons": "pill",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "texture": "clean",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "addyio",
+   "url": "https://addy.io",
+   "name": "addy.io",
+   "tags": {
+    "type": "sans",
+    "temp": "cool",
+    "mode": "light",
+    "corners": "round",
+    "depth": "layered",
+    "palette": "restrained",
+    "layout": "left",
+    "scale": "modest",
+    "buttons": "rect",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "texture": "clean",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "anthropic",
+   "url": "https://www.anthropic.com",
+   "name": "Anthropic",
+   "tags": {
+    "type": "sans",
+    "temp": "warm",
+    "mode": "light",
+    "depth": "flat",
+    "palette": "restrained",
+    "layout": "left",
+    "scale": "modest",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "texture": "clean",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "are-na",
+   "url": "https://www.are.na",
+   "name": "Are.na",
+   "tags": {
+    "type": "sans",
+    "mode": "light",
+    "corners": "sharp",
+    "depth": "flat",
+    "palette": "restrained",
+    "layout": "left",
+    "scale": "modest",
+    "buttons": "rect",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "texture": "clean",
+    "gradient": "solid",
+    "grid": "strict",
+    "mono": "technical"
+   }
+  },
+  {
+   "slug": "cal",
+   "url": "https://cal.com",
+   "name": "Cal.com",
+   "tags": {
+    "type": "sans",
+    "mode": "light",
+    "corners": "round",
+    "depth": "flat",
+    "palette": "restrained",
+    "layout": "centered",
+    "scale": "oversized",
+    "nav": "minimal",
+    "finish": "refined",
+    "density": "spacious",
+    "texture": "clean",
+    "gradient": "solid",
+    "buttons": "rect",
+    "tone": "plain"
+   }
+  },
+  {
+   "slug": "codingcoach",
+   "url": "https://codingcoach.io/",
+   "name": "Coding Coach",
+   "tags": {
+    "type": "sans",
+    "mode": "light",
+    "corners": "sharp",
+    "depth": "flat",
+    "palette": "restrained",
+    "layout": "left",
+    "imagery": "illustration",
+    "scale": "oversized",
+    "buttons": "rect",
+    "edges": "filled",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "raw",
+    "density": "spacious",
+    "texture": "clean",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "discord",
+   "url": "https://discord.com",
+   "name": "Discord",
+   "tags": {
+    "type": "sans",
+    "mode": "dark",
+    "corners": "round",
+    "palette": "colorful",
+    "layout": "left",
+    "imagery": "illustration",
+    "scale": "oversized",
+    "buttons": "pill",
+    "tone": "playful",
+    "finish": "raw",
+    "gradient": "gradient",
+    "nav": "rich",
+    "density": "spacious",
+    "texture": "clean"
+   }
+  },
+  {
+   "slug": "evantay",
+   "url": "https://evantay.com",
+   "name": "Evan Tay",
+   "tags": {
+    "type": "sans",
+    "mode": "dark",
+    "corners": "sharp",
+    "depth": "flat",
+    "palette": "restrained",
+    "layout": "left",
+    "scale": "modest",
+    "buttons": "rect",
+    "nav": "minimal",
+    "tone": "playful",
+    "finish": "raw",
+    "density": "spacious",
+    "texture": "clean",
+    "gradient": "solid",
+    "icons": "filled",
+    "mono": "technical"
+   }
+  },
+  {
+   "slug": "floatingdots",
+   "url": "https://floatingdots.com",
+   "name": "Floating Dots",
+   "tags": {
+    "type": "sans",
+    "mode": "light",
+    "corners": "sharp",
+    "depth": "flat",
+    "palette": "restrained",
+    "layout": "left",
+    "scale": "modest",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "texture": "clean",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "grapheneos",
+   "url": "https://grapheneos.org/",
+   "name": "GrapheneOS",
+   "tags": {
+    "type": "sans",
+    "mode": "light",
+    "depth": "flat",
+    "palette": "restrained",
+    "layout": "left",
+    "buttons": "rect",
+    "scale": "modest",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "texture": "clean",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "interiorhome",
+   "url": "https://interior-design-website.vercel.app",
+   "name": "Interior Home Design",
+   "tags": {
+    "type": "sans",
+    "temp": "warm",
+    "mode": "light",
+    "imagery": "photo",
+    "corners": "sharp",
+    "depth": "layered",
+    "palette": "restrained",
+    "layout": "left",
+    "buttons": "rect",
+    "edges": "filled",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "texture": "clean",
+    "gradient": "solid",
+    "icons": "line"
+   }
+  },
+  {
+   "slug": "jacobherper",
+   "url": "https://www.jacobherper.com/",
+   "name": "Jacob Herper",
+   "tags": {
+    "type": "sans",
+    "mode": "light",
+    "corners": "sharp",
+    "depth": "flat",
+    "palette": "restrained",
+    "layout": "left",
+    "scale": "modest",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "texture": "clean",
+    "gradient": "solid",
+    "grid": "strict",
+    "mono": "humanist"
+   }
+  },
+  {
+   "slug": "karenying",
+   "url": "https://karenying.com",
+   "name": "Karen Ying",
+   "tags": {
+    "type": "sans",
+    "mode": "dark",
+    "corners": "round",
+    "depth": "layered",
+    "palette": "colorful",
+    "layout": "left",
+    "imagery": "photo",
+    "scale": "modest",
+    "nav": "minimal",
+    "tone": "playful",
+    "finish": "raw",
+    "density": "spacious",
+    "texture": "clean",
+    "icons": "line",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "loom",
+   "url": "https://www.loom.com",
+   "name": "Loom",
+   "tags": {
+    "type": "sans",
+    "mode": "light",
+    "corners": "round",
+    "depth": "layered",
+    "palette": "restrained",
+    "layout": "centered",
+    "imagery": "photo",
+    "scale": "oversized",
+    "buttons": "pill",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "texture": "clean",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "maribelduran",
+   "url": "https://www.maribelduran.com/",
+   "name": "Maribel Duran",
+   "tags": {
+    "type": "serif",
+    "imagery": "photo",
+    "layout": "centered",
+    "scale": "oversized",
+    "nav": "minimal",
+    "tone": "plain",
+    "density": "spacious",
+    "finish": "refined",
+    "texture": "clean",
+    "depth": "flat"
+   }
+  },
+  {
+   "slug": "mitul",
+   "url": "https://mitul.ca",
+   "name": "Mitul Shah",
+   "tags": {
+    "type": "sans",
+    "temp": "cool",
+    "mode": "light",
+    "mono": "technical",
+    "density": "dense",
+    "corners": "sharp",
+    "depth": "flat",
+    "palette": "restrained",
+    "layout": "left",
+    "grid": "strict",
+    "edges": "outlined",
+    "buttons": "rect",
+    "scale": "modest",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "raw",
+    "texture": "clean",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "noma",
+   "url": "https://noma.dk",
+   "name": "Noma",
+   "tags": {
+    "type": "serif",
+    "temp": "warm",
+    "mode": "light",
+    "imagery": "photo",
+    "layout": "left",
+    "buttons": "rect",
+    "corners": "sharp",
+    "edges": "outlined",
+    "scale": "modest",
+    "palette": "restrained",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "depth": "flat",
+    "texture": "clean",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "openfaas",
+   "url": "https://www.openfaas.com",
+   "name": "OpenFaaS",
+   "tags": {
+    "type": "serif",
+    "mode": "light",
+    "density": "dense",
+    "corners": "sharp",
+    "depth": "flat",
+    "palette": "restrained",
+    "layout": "left",
+    "scale": "modest",
+    "buttons": "rect",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "raw",
+    "texture": "clean",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "opensourcedesign",
+   "url": "https://opensourcedesign.net/",
+   "name": "Open Source Design",
+   "tags": {
+    "type": "sans",
+    "mode": "light",
+    "imagery": "photo",
+    "layout": "left",
+    "scale": "modest",
+    "buttons": "rect",
+    "palette": "restrained",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "depth": "flat",
+    "gradient": "solid",
+    "texture": "clean"
+   }
+  },
+  {
+   "slug": "originprotocol",
+   "url": "https://www.originprotocol.com",
+   "name": "Origin Protocol",
+   "tags": {
+    "type": "sans",
+    "temp": "cool",
+    "mode": "dark",
+    "palette": "restrained",
+    "layout": "left",
+    "buttons": "rect",
+    "corners": "sharp",
+    "edges": "outlined",
+    "nav": "rich",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "dense",
+    "scale": "modest",
+    "texture": "clean",
+    "gradient": "solid",
+    "depth": "flat"
+   }
+  },
+  {
+   "slug": "perplexity",
+   "url": "https://www.perplexity.ai",
+   "name": "Perplexity",
+   "tags": {
+    "type": "sans",
+    "temp": "cool",
+    "mode": "light",
+    "corners": "round",
+    "buttons": "pill",
+    "depth": "flat",
+    "palette": "restrained",
+    "layout": "centered",
+    "nav": "rich",
+    "density": "spacious",
+    "scale": "modest",
+    "tone": "plain",
+    "finish": "refined",
+    "edges": "outlined",
+    "texture": "clean",
+    "gradient": "solid",
+    "icons": "line"
+   }
+  },
+  {
+   "slug": "planetscale",
+   "url": "https://planetscale.com",
+   "name": "PlanetScale",
+   "tags": {
+    "mono": "technical",
+    "type": "sans",
+    "mode": "light",
+    "density": "dense",
+    "corners": "sharp",
+    "edges": "outlined",
+    "grid": "strict",
+    "palette": "restrained",
+    "layout": "left",
+    "buttons": "rect",
+    "depth": "flat",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "raw",
+    "texture": "clean",
+    "scale": "modest",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "posthog",
+   "url": "https://posthog.com",
+   "name": "PostHog",
+   "tags": {
+    "type": "sans",
+    "temp": "warm",
+    "mode": "light",
+    "tone": "playful",
+    "imagery": "illustration",
+    "palette": "colorful",
+    "density": "dense",
+    "corners": "round",
+    "depth": "layered",
+    "nav": "rich",
+    "edges": "outlined",
+    "buttons": "rect",
+    "finish": "raw",
+    "layout": "left",
+    "grid": "loose"
+   }
+  },
+  {
+   "slug": "primestudios",
+   "url": "https://primestudios.co/",
+   "name": "Prime Studios",
+   "tags": {
+    "type": "serif",
+    "temp": "warm",
+    "mode": "dark",
+    "layout": "centered",
+    "palette": "restrained",
+    "buttons": "pill",
+    "corners": "round",
+    "depth": "flat",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "scale": "modest",
+    "gradient": "solid",
+    "texture": "clean"
+   }
+  },
+  {
+   "slug": "resend",
+   "url": "https://resend.com",
+   "name": "Resend",
+   "tags": {
+    "type": "serif",
+    "mode": "dark",
+    "layout": "left",
+    "palette": "restrained",
+    "scale": "oversized",
+    "corners": "round",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "depth": "flat",
+    "texture": "clean",
+    "imagery": "3d"
+   }
+  },
+  {
+   "slug": "rorybourdon",
+   "url": "https://www.rorybourdon.com",
+   "name": "Rory Bourdon",
+   "tags": {
+    "type": "sans",
+    "temp": "cool",
+    "mode": "light",
+    "layout": "left",
+    "scale": "oversized",
+    "palette": "restrained",
+    "depth": "flat",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "grid": "loose",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "slack",
+   "url": "https://slack.com",
+   "name": "Slack",
+   "tags": {
+    "type": "sans",
+    "mode": "light",
+    "layout": "centered",
+    "scale": "oversized",
+    "buttons": "rect",
+    "palette": "restrained",
+    "depth": "layered",
+    "nav": "rich",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "texture": "clean",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "squarespace",
+   "url": "https://www.squarespace.com",
+   "name": "Squarespace",
+   "tags": {
+    "type": "sans",
+    "mode": "dark",
+    "layout": "centered",
+    "imagery": "photo",
+    "scale": "modest",
+    "buttons": "rect",
+    "corners": "sharp",
+    "nav": "minimal",
+    "palette": "restrained",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "depth": "flat",
+    "texture": "clean",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "supabase",
+   "url": "https://supabase.com",
+   "name": "Supabase",
+   "tags": {
+    "type": "sans",
+    "temp": "cool",
+    "mode": "light",
+    "layout": "left",
+    "palette": "restrained",
+    "edges": "outlined",
+    "grid": "strict",
+    "density": "dense",
+    "corners": "round",
+    "depth": "flat",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "scale": "modest",
+    "texture": "clean",
+    "gradient": "solid",
+    "icons": "line"
+   }
+  },
+  {
+   "slug": "superhuman",
+   "url": "https://superhuman.com",
+   "name": "Superhuman",
+   "tags": {
+    "type": "sans",
+    "mode": "light",
+    "layout": "centered",
+    "imagery": "photo",
+    "gradient": "gradient",
+    "corners": "round",
+    "depth": "layered",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "scale": "modest",
+    "texture": "clean"
+   }
+  },
+  {
+   "slug": "sweetgreen",
+   "url": "https://www.sweetgreen.com",
+   "name": "Sweetgreen",
+   "tags": {
+    "type": "sans",
+    "temp": "warm",
+    "mode": "light",
+    "imagery": "photo",
+    "scale": "oversized",
+    "layout": "left",
+    "buttons": "pill",
+    "corners": "round",
+    "palette": "restrained",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "depth": "flat",
+    "texture": "clean",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "tailwind",
+   "url": "https://tailwindcss.com",
+   "name": "Tailwind CSS",
+   "tags": {
+    "type": "sans",
+    "temp": "cool",
+    "mode": "light",
+    "layout": "left",
+    "scale": "oversized",
+    "mono": "technical",
+    "buttons": "pill",
+    "corners": "round",
+    "depth": "flat",
+    "palette": "restrained",
+    "grid": "strict",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "texture": "clean",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "tinkerbell",
+   "url": "https://tinkerbell.org",
+   "name": "Tinkerbell",
+   "tags": {
+    "type": "sans",
+    "temp": "cool",
+    "mode": "dark",
+    "layout": "left",
+    "imagery": "illustration",
+    "palette": "restrained",
+    "scale": "modest",
+    "corners": "round",
+    "depth": "flat",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "texture": "clean",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "webflow",
+   "url": "https://webflow.com",
+   "name": "Webflow",
+   "tags": {
+    "type": "sans",
+    "mode": "light",
+    "layout": "left",
+    "scale": "oversized",
+    "buttons": "rect",
+    "corners": "sharp",
+    "palette": "restrained",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "depth": "flat",
+    "texture": "clean",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "ghost",
+   "url": "https://ghost.org",
+   "name": "Ghost",
+   "tags": {
+    "type": "sans",
+    "temp": "cool",
+    "mode": "light",
+    "layout": "centered",
+    "scale": "oversized",
+    "palette": "restrained",
+    "buttons": "rect",
+    "corners": "round",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "depth": "flat",
+    "gradient": "solid",
+    "texture": "clean",
+    "mono": "humanist"
+   }
+  },
+  {
+   "slug": "buttondown",
+   "url": "https://buttondown.com",
+   "name": "Buttondown",
+   "tags": {
+    "type": "sans",
+    "mode": "light",
+    "layout": "centered",
+    "imagery": "illustration",
+    "palette": "colorful",
+    "tone": "playful",
+    "buttons": "pill",
+    "corners": "round",
+    "scale": "oversized",
+    "nav": "minimal",
+    "finish": "raw",
+    "density": "spacious",
+    "depth": "flat",
+    "gradient": "solid",
+    "texture": "clean"
+   }
+  },
+  {
+   "slug": "hey",
+   "url": "https://www.hey.com",
+   "name": "HEY",
+   "tags": {
+    "type": "sans",
+    "mode": "light",
+    "layout": "centered",
+    "palette": "colorful",
+    "gradient": "gradient",
+    "scale": "oversized",
+    "tone": "playful",
+    "buttons": "pill",
+    "corners": "round",
+    "depth": "layered",
+    "nav": "minimal",
+    "finish": "raw",
+    "density": "spacious",
+    "texture": "clean"
+   }
+  },
+  {
+   "slug": "37signals",
+   "url": "https://37signals.com",
+   "name": "37signals",
+   "tags": {
+    "type": "sans",
+    "temp": "cool",
+    "mode": "light",
+    "layout": "left",
+    "scale": "oversized",
+    "palette": "restrained",
+    "density": "spacious",
+    "corners": "sharp",
+    "depth": "flat",
+    "buttons": "rect",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "raw",
+    "texture": "clean",
+    "gradient": "solid",
+    "grid": "strict"
+   }
+  },
+  {
+   "slug": "teenageeng",
+   "url": "https://teenage.engineering",
+   "name": "teenage engineering",
+   "tags": {
+    "type": "sans",
+    "mono": "technical",
+    "layout": "left",
+    "palette": "restrained",
+    "corners": "sharp",
+    "edges": "filled",
+    "grid": "strict",
+    "depth": "flat",
+    "nav": "rich",
+    "tone": "plain",
+    "finish": "raw",
+    "density": "dense",
+    "texture": "textured",
+    "imagery": "photo"
+   }
+  },
+  {
+   "slug": "poolsuite",
+   "url": "https://poolsuite.net",
+   "name": "Poolsuite",
+   "tags": {
+    "temp": "warm",
+    "mode": "light",
+    "texture": "textured",
+    "finish": "raw",
+    "tone": "playful",
+    "corners": "round",
+    "depth": "layered",
+    "layout": "centered",
+    "palette": "restrained",
+    "scale": "modest",
+    "nav": "minimal",
+    "density": "spacious",
+    "buttons": "rect",
+    "icons": "filled",
+    "edges": "outlined",
+    "gradient": "solid"
+   }
+  },
+  {
+   "slug": "mintlify",
+   "url": "https://mintlify.com",
+   "name": "Mintlify",
+   "tags": {
+    "type": "sans",
+    "temp": "cool",
+    "mode": "light",
+    "layout": "left",
+    "palette": "restrained",
+    "buttons": "rect",
+    "corners": "round",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "scale": "modest",
+    "texture": "clean"
+   }
+  },
+  {
+   "slug": "zed",
+   "url": "https://zed.dev",
+   "name": "Zed",
+   "tags": {
+    "type": "serif",
+    "temp": "warm",
+    "mode": "light",
+    "layout": "centered",
+    "palette": "restrained",
+    "corners": "round",
+    "depth": "flat",
+    "scale": "modest",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "texture": "clean",
+    "gradient": "solid",
+    "grid": "strict",
+    "edges": "outlined"
+   }
+  },
+  {
+   "slug": "railway",
+   "url": "https://railway.com",
+   "name": "Railway",
+   "tags": {
+    "type": "sans",
+    "mode": "dark",
+    "imagery": "illustration",
+    "layout": "centered",
+    "palette": "restrained",
+    "buttons": "rect",
+    "corners": "round",
+    "scale": "modest",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "depth": "flat",
+    "gradient": "solid",
+    "texture": "clean"
+   }
+  },
+  {
+   "slug": "readwise",
+   "url": "https://readwise.io",
+   "name": "Readwise",
+   "tags": {
+    "type": "serif",
+    "temp": "warm",
+    "mode": "light",
+    "layout": "centered",
+    "palette": "restrained",
+    "gradient": "gradient",
+    "corners": "round",
+    "buttons": "pill",
+    "depth": "layered",
+    "scale": "modest",
+    "nav": "minimal",
+    "tone": "plain",
+    "finish": "refined",
+    "density": "spacious",
+    "texture": "clean",
+    "icons": "line"
+   }
+  },
+  {
+   "slug": "glitch",
+   "url": "https://glitch.com",
+   "name": "Glitch",
+   "tags": {
+    "type": "sans",
+    "mode": "light",
+    "layout": "left",
+    "imagery": "illustration",
+    "palette": "colorful",
+    "tone": "playful",
+    "corners": "round",
+    "depth": "flat",
+    "nav": "minimal",
+    "finish": "raw",
+    "scale": "modest",
+    "texture": "clean",
+    "edges": "filled",
+    "icons": "filled"
+   }
+  },
+  {
+   "slug": "playdate",
+   "url": "https://play.date",
+   "name": "Playdate",
+   "tags": {
+    "imagery": "3d",
+    "mode": "light",
+    "layout": "centered",
+    "type": "sans",
+    "palette": "colorful",
+    "tone": "playful"
+   }
+  },
+  {
+   "slug": "airpodspro",
+   "url": "https://www.apple.com/airpods-pro/",
+   "name": "Apple AirPods Pro",
+   "tags": {
+    "imagery": "3d",
+    "mode": "light",
+    "layout": "left",
+    "type": "sans",
+    "palette": "restrained"
+   }
+  },
+  {
+   "slug": "oura",
+   "url": "https://ouraring.com",
+   "name": "Oura",
+   "tags": {
+    "imagery": "3d",
+    "mode": "light",
+    "layout": "left",
+    "type": "serif",
+    "palette": "restrained"
+   }
+  },
+  {
+   "slug": "mercury",
+   "url": "https://mercury.com",
+   "name": "Mercury",
+   "tags": {
+    "imagery": "abstract",
+    "mode": "dark",
+    "layout": "centered",
+    "type": "sans",
+    "palette": "restrained"
+   }
+  },
+  {
+   "slug": "dropbox",
+   "url": "https://www.dropbox.com",
+   "name": "Dropbox",
+   "tags": {
+    "imagery": "abstract",
+    "mode": "light",
+    "layout": "centered",
+    "type": "sans",
+    "palette": "colorful"
+   }
+  },
+  {
+   "slug": "elevenlabs",
+   "url": "https://elevenlabs.io",
+   "name": "ElevenLabs",
+   "tags": {
+    "imagery": "abstract",
+    "mode": "light",
+    "layout": "left",
+    "type": "sans",
+    "palette": "restrained"
+   }
+  },
+  {
+   "slug": "family",
+   "url": "https://family.co",
+   "name": "Family",
+   "tags": {
+    "imagery": "illustration",
+    "mode": "light",
+    "layout": "centered",
+    "type": "sans",
+    "palette": "colorful",
+    "tone": "playful"
+   }
+  },
+  {
+   "slug": "runway",
+   "url": "https://runwayml.com",
+   "name": "Runway",
+   "tags": {
+    "imagery": "photo",
+    "mode": "light",
+    "layout": "left",
+    "type": "sans"
+   }
+  },
+  {
+   "slug": "intercom",
+   "url": "https://www.intercom.com",
+   "name": "Intercom",
+   "tags": {
+    "imagery": "photo",
+    "mode": "light",
+    "layout": "centered",
+    "type": "sans"
+   }
+  },
+  {
+   "slug": "visionpro",
+   "url": "https://www.apple.com/apple-vision-pro/",
+   "name": "Apple Vision Pro",
+   "tags": {
+    "imagery": "photo",
+    "mode": "light",
+    "layout": "left",
+    "type": "sans",
+    "palette": "restrained"
+   }
+  }
+ ],
+ "pairs": [
+  {
+   "axes": [
+    "density"
+   ],
+   "a": "are-na",
+   "b": "craigslist"
+  },
+  {
+   "axes": [
+    "type"
+   ],
+   "a": "ghost",
+   "b": "zed"
+  },
+  {
+   "axes": [
+    "temp"
+   ],
+   "a": "anthropic",
+   "b": "mintlify"
+  },
+  {
+   "axes": [
+    "mode"
+   ],
+   "a": "framer",
+   "b": "vercel"
+  },
+  {
+   "axes": [
+    "corners"
+   ],
+   "a": "squarespace",
+   "b": "allbirds"
+  },
+  {
+   "axes": [
+    "depth"
+   ],
+   "a": "loom",
+   "b": "notion"
+  },
+  {
+   "axes": [
+    "palette"
+   ],
+   "a": "cal",
+   "b": "gumroad"
+  },
+  {
+   "axes": [
+    "layout"
+   ],
+   "a": "tinkerbell",
+   "b": "railway"
+  },
+  {
+   "axes": [
+    "imagery"
+   ],
+   "a": "tinkerbell",
+   "b": "opensourcedesign"
+  },
+  {
+   "axes": [
+    "scale"
+   ],
+   "a": "shopify",
+   "b": "linear"
+  },
+  {
+   "axes": [
+    "edges"
+   ],
+   "a": "glitch",
+   "b": "duolingo"
+  },
+  {
+   "axes": [
+    "grid"
+   ],
+   "a": "figma",
+   "b": "supabase"
+  },
+  {
+   "axes": [
+    "buttons"
+   ],
+   "a": "tailwind",
+   "b": "webflow"
+  },
+  {
+   "axes": [
+    "texture"
+   ],
+   "a": "arc",
+   "b": "primestudios"
+  },
+  {
+   "axes": [
+    "nav"
+   ],
+   "a": "perplexity",
+   "b": "apple"
+  },
+  {
+   "axes": [
+    "tone"
+   ],
+   "a": "slack",
+   "b": "buttondown"
+  },
+  {
+   "axes": [
+    "gradient"
+   ],
+   "a": "apple",
+   "b": "superhuman"
+  },
+  {
+   "axes": [
+    "icons"
+   ],
+   "a": "karenying",
+   "b": "evantay"
+  },
+  {
+   "axes": [
+    "mono"
+   ],
+   "a": "planetscale",
+   "b": "hackernews"
+  },
+  {
+   "axes": [
+    "finish"
+   ],
+   "a": "jacobherper",
+   "b": "openfaas"
+  },
+  {
+   "axes": [
+    "imagery"
+   ],
+   "a": "airpodspro",
+   "b": "visionpro"
+  },
+  {
+   "axes": [
+    "imagery"
+   ],
+   "a": "playdate",
+   "b": "family"
+  },
+  {
+   "axes": [
+    "imagery"
+   ],
+   "a": "resend",
+   "b": "mercury"
+  }
+ ]
+}

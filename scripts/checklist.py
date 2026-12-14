@@ -11,11 +11,11 @@ Statuses:
   FIXED  the page broke the rule and you fixed it. Evidence says what changed.
   NA     the rule does not apply to this page. Evidence is the reason, at least 4 words.
 Rerun this script after changing the page's features (adding images, motion, forms): it keeps
-evidence for unchanged rules. Changed rules need new evidence.
+your filled lines and adds new rules, so nothing is lost.
 """
-import os, sys
+import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _items import CHECKLIST_LINE, local_styles, required_for, items_of
+from _items import required_for, items_of
 
 def main():
     if len(sys.argv) < 2:
@@ -25,31 +25,27 @@ def main():
     if not os.path.exists(target):
         print("no such file", target); sys.exit(1)
     folder = os.path.dirname(os.path.abspath(target))
-    with open(target, encoding="utf-8", errors="replace") as f:
-        source = f.read()
-    low = (source + "\n" + local_styles(source, folder)).lower()
+    low = open(target, encoding="utf-8", errors="replace").read().lower()
     out = os.path.join(folder, "DESIGN_CHECKLIST.md")
     old = {}
     if os.path.exists(out):
         for l in open(out, errors="replace"):
-            entry = CHECKLIST_LINE.fullmatch(l.rstrip("\n"))
-            if entry and entry[3] in ("PASS", "FIXED", "NA"):
-                old[(entry[1], entry[2])] = l.rstrip("\n")
+            m = re.match(r"^- (\S+) ::", l)
+            if m and "STATUS=" in l and re.search(r"STATUS=(PASS|FIXED|NA)\b", l):
+                old[m.group(1)] = l.rstrip("\n")
     lines = ["# DESIGN_CHECKLIST.md", "",
              "One line per rule. Replace STATUS= and EVIDENCE= on every line. See the top of scripts/checklist.py for the format.",
              "Do not delete lines or rule text. The gate checks every id.", ""]
-    total = retained = 0
+    total = 0
     for name in required_for(low):
         its = items_of(name)
         if not its: continue
         lines += [f"## {name}", ""]
         for iid, text in its:
             total += 1
-            previous = old.get((iid, text))
-            retained += previous is not None
-            lines.append(previous or f"- {iid} :: {text} :: STATUS= ; EVIDENCE=")
+            lines.append(old.get(iid) or f"- {iid} :: {text[:140]} :: STATUS= ; EVIDENCE=")
         lines.append("")
     open(out, "w").write("\n".join(lines))
-    print(f"wrote {out} with {total} rules ({retained} unchanged claims retained)")
+    print(f"wrote {out} with {total} rules ({len(old)} already filled)")
 
 main()

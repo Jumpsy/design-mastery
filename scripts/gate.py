@@ -9,100 +9,43 @@ read, lints the page for every mechanically checkable BAN, and exits 1 on any FA
 Exit 0 means the gate passed. A pass does not mean the design is good; it means the
 checkable rules hold and the receipt is complete. Visual review is still required.
 """
-import os, re, sys, html, hashlib, json
-from html.parser import HTMLParser
+import os, re, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _items import CHECKLIST_LINE, local_styles, code_of, required_for, items_of
+from _items import required_for, items_of
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REF = os.path.join(ROOT, "references")
+
+CORE = ["second-gen-slop", "craft-rules", "taste-rules", "field-rules", "layout-rules",
+        "type-rules", "polish-rules", "copy-rules", "color-and-ui-physiology"]
 
 fails, warns = [], []
 def fail(m): fails.append(m)
 def warn(m): warns.append(m)
 
-class PageStructure(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.headings = 0
-        self.images = []
-        self.inline_styles = []
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        if attrs.get("style"):
-            self.inline_styles.append(attrs["style"])
-        if tag == "h1":
-            self.headings += 1
-        if tag == "img":
-            self.images.append(attrs)
-
-
-STATIONARY_PROPERTIES = {
-    "none", "opacity", "color", "background-color", "border-color",
-    "border-top-color", "border-right-color", "border-bottom-color", "border-left-color",
-    "outline-color", "text-decoration-color", "fill", "stroke",
-}
-
-
-def stationary_transition(value):
-    """Recognize a transition explicitly limited to paint properties or opacity."""
-    value = re.sub(r"!important\s*$", "", value)
-    value = re.sub(r"(?:cubic-bezier|steps|linear)\([^()]*\)", "linear", value)
-    for entry in value.split(","):
-        properties = [
-            token for token in entry.split()
-            if not re.fullmatch(
-                r"-?(?:\d+(?:\.\d+)?|\.\d+)m?s|"
-                r"ease(?:-in|-out|-in-out)?|linear|step-start|step-end|normal|allow-discrete",
-                token,
-            )
-        ]
-        if len(properties) != 1 or properties[0] not in STATIONARY_PROPERTIES:
-            return False
-    return True
-
-
-def has_motion_with_possible_movement(css, js):
-    if re.search(r"scroll-behavior\s*:\s*smooth\b", css):
-        return True
-    if re.search(
-        r"\bbehavior\s*:\s*['\"]smooth['\"]|\b(?:gsap|scrolltrigger)\s*\.|"
-        r"\.animate\s*\(|\bstartviewtransition\s*\(",
-        js,
-    ):
-        return True
-    declarations = re.findall(
-        r"(?:^|[;{])\s*(?:-webkit-)?(transition(?:-property)?|"
-        r"animation(?:-name|-timeline)?)\s*:\s*([^;}]+)",
-        css,
-    )
-    for property_name, value in declarations:
-        if property_name.startswith("transition"):
-            if not stationary_transition(value):
-                return True
-        elif not re.fullmatch(r"(?:none|auto)\s*(?:!important)?\s*", value):
-            return True
-    return False
-
+def code_of(name):
+    p = os.path.join(REF, name + ".md")
+    if not os.path.exists(p):
+        return None
+    m = re.findall(r"Receipt code:\s*([a-z0-9]+-\d{4})", open(p).read())
+    return m[-1] if m else None
 
 def sample_mode(target, n):
-    import random
+    import random, json
     if os.path.isdir(target): target = os.path.join(target, "index.html")
     folder = os.path.dirname(os.path.abspath(target))
     cp = os.path.join(folder, "DESIGN_CHECKLIST.md")
     if not os.path.exists(cp):
         print("no DESIGN_CHECKLIST.md next to the page; fill it first"); sys.exit(1)
-    with open(cp, "rb") as f:
-        checklist = f.read()
-    rows = {}
-    for line in checklist.decode(errors="replace").splitlines():
-        entry = CHECKLIST_LINE.fullmatch(line)
-        if entry and entry[3] in ("PASS", "FIXED"):
-            rows[entry[1]] = entry.groups()
+    rows = []
+    for l in open(cp, errors="replace"):
+        m = re.match(r"^- (\S+) :: (.*?) :: STATUS=(PASS|FIXED)\s*;\s*EVIDENCE=(.*)$", l.rstrip("\n"))
+        if m: rows.append(m.groups())
     if len(rows) < n:
         print(f"only {len(rows)} filled PASS/FIXED lines; fill the checklist before sampling"); sys.exit(1)
-    pick = random.sample(list(rows.values()), n)
-    with open(os.path.join(folder, ".gate_sample.json"), "w") as f:
-        json.dump({"ids": [r[0] for r in pick], "checklist": hashlib.sha256(checklist).hexdigest()}, f)
-    print(f"CLAIM AUDIT SAMPLE ({n} claims). Review each line against the page, independently if available. Record what confirms or contradicts each claim.\n")
+    pick = random.sample(rows, n)
+    json.dump({"ids": [r[0] for r in pick]}, open(os.path.join(folder, ".gate_sample.json"), "w"))
+    print(f"CLAIM AUDIT SAMPLE ({n} claims). Give a fresh reviewer the page and exactly these lines. For each, it must say CONFIRMED or CONTRADICTED with what it saw.\n")
     for iid, rule, st, ev in pick:
         print(f"- {iid} :: {rule[:150]} :: {st} ; {ev[:220]}")
     print("\nThen add '## Claim audit' to DESIGN_RECEIPT.md listing every id above, with the lines: audited: <n>, contradicted: <m>, fixed: <k>.")
@@ -121,7 +64,13 @@ def main():
     src = open(target, encoding="utf-8", errors="replace").read()
     low = src.lower()
 
-    css_extra = local_styles(src, folder)
+    # extra local css files
+    css_extra = ""
+    for href in re.findall(r'<link[^>]+href=["\']([^"\']+\.css)["\']', src, flags=re.I):
+        if not href.startswith(("http", "//")):
+            p = os.path.join(folder, href)
+            if os.path.exists(p):
+                css_extra += open(p, errors="replace").read()
     css = " ".join(re.findall(r"<style[^>]*>(.*?)</style>", src, flags=re.S | re.I)) + css_extra
     js = " ".join(re.findall(r"<script(?![^>]*src)[^>]*>(.*?)</script>", src, flags=re.S | re.I))
     body = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", src, flags=re.S | re.I)
@@ -129,8 +78,16 @@ def main():
     text = re.sub(r"\s+", " ", text)
 
     # ---------- required reads by condition ----------
-    source_and_styles = (src + "\n" + css_extra).lower()
-    required = required_for(source_and_styles)
+    required = list(CORE)
+    if re.search(r"<img|<picture|<video|background-image|url\(", low): required.append("imagery-rules")
+    if re.search(r"@keyframes|transition\s*:|animation\s*:|gsap|scrolltrigger|animation-timeline|intersectionobserver|view-transition", low):
+        required.append("motion-rules")
+    if re.search(r"<form|<button|<input|<select|<details|addeventlistener|onclick", low):
+        required.append("interaction-bug-patterns")
+    if re.search(r"testimonial|terminal|<canvas|bento|skeleton|<table|chart|mockup", low):
+        required.append("ai-generated-component-tells")
+
+    required = required_for(low)
 
     # ---------- per-rule checklist ----------
     cp = os.path.join(folder, "DESIGN_CHECKLIST.md")
@@ -138,26 +95,20 @@ def main():
         fail("DESIGN_CHECKLIST.md is missing (run: python3 -I scripts/checklist.py <index.html>, then fill every line)")
     else:
         lines = {}
-        with open(cp, "rb") as f:
-            checklist = f.read()
-        for line in checklist.decode(errors="replace").splitlines():
-            entry = CHECKLIST_LINE.fullmatch(line)
-            if entry:
-                if entry[1] in lines:
-                    fail(f"duplicate checklist rule: {entry[1]}")
-                lines[entry[1]] = (entry[2], entry[3].upper(), entry[4].strip())
+        for l in open(cp, errors="replace"):
+            m = re.match(r"^- (\S+) ::.*?:: STATUS=([A-Za-z]*)\s*;\s*EVIDENCE=(.*)$", l.rstrip("\n"))
+            if m: lines[m.group(1)] = (m.group(2).upper(), m.group(3).strip())
         page_all = src + "\n" + css_extra
         n_total = n_pass = n_anch = n_na = n_fixed = 0
         ev_count = {}
         anchor_count = {}
         short = []
-        missing, stale, blank, weak, fake = [], [], [], [], []
+        missing, blank, weak, fake = [], [], [], []
         for name in required:
-            for iid, current in items_of(name):
+            for iid, _t in items_of(name):
                 n_total += 1
                 if iid not in lines: missing.append(iid); continue
-                rule, st, ev = lines[iid]
-                if rule != current: stale.append(iid); continue
+                st, ev = lines[iid]
                 if st not in ("PASS", "FIXED", "NA"): blank.append(iid); continue
                 if len(ev.split()) < 4: weak.append(iid); continue
                 ev_count[ev] = ev_count.get(ev, 0) + 1
@@ -177,7 +128,6 @@ def main():
                     elif not anchors and ev.lower().startswith("seen:") and not re.search(r"390|768|1280", ev):
                         weak.append(iid + " ('seen:' evidence must name a width: 390, 768 or 1280)")
         if missing: fail(f"{len(missing)} rules are missing from DESIGN_CHECKLIST.md (rerun checklist.py): " + ", ".join(missing[:6]) + (" ..." if len(missing) > 6 else ""))
-        if stale: fail("checklist rule text changed; regenerate and review: " + ", ".join(stale[:6]))
         if blank: fail(f"{len(blank)} rules have no STATUS (PASS, FIXED or NA): " + ", ".join(blank[:6]) + (" ..." if len(blank) > 6 else ""))
         if weak: fail(f"{len(weak)} rules have weak evidence (4+ words; PASS must quote a real `snippet` or start with 'seen:' and a width): " + ", ".join(weak[:5]) + (" ..." if len(weak) > 5 else ""))
         if fake: fail(f"{len(fake)} evidence snippets are not in the page (fabricated or stale): " + "; ".join(fake[:4]))
@@ -186,7 +136,7 @@ def main():
         if overused: fail(f"the same code snippet is cited as evidence for more than 4 different rules: `{overused[0][:50]}` (cite the code that actually implements each rule)")
         dup = [e for e, c in ev_count.items() if c > 6]
         if dup: fail("the same evidence text is reused more than 6 times (boilerplate): " + dup[0][:70])
-        if n_total and n_na / n_total > 0.45: warn(f"{n_na} of {n_total} rules marked NA: spot-check that each reason is specific to the brief")
+        if n_total and n_na / n_total > 0.45: fail(f"{n_na} of {n_total} rules marked NA (over 45%): most rules apply to every page; justify or fix the page")
         if n_pass and n_anch / n_pass < 0.5: fail(f"only {n_anch} of {n_pass} PASS lines quote verifiable code from the page (need at least half)")
         print(f"checklist: {n_total} rules, {n_pass} PASS ({n_anch} with verified code), {n_fixed} FIXED, {n_na} NA")
 
@@ -222,37 +172,25 @@ def main():
         for axis in ["ground", "display", "accent", "hero", "section", "device"]:
             if dt and axis not in dt:
                 fail(f"Default Test is missing the axis '{axis}'")
+        import json
         sp = os.path.join(folder, ".gate_sample.json")
         if not os.path.exists(sp):
-            fail("claim audit missing: run  python3 -I scripts/gate.py --sample <index.html> 25  after filling the checklist, check those claims and record how they were reviewed")
+            fail("claim audit missing: run  python3 -I scripts/gate.py --sample <index.html> 25  after filling the checklist, have a fresh reviewer check those claims, and record it")
         else:
-            try:
-                with open(sp) as f:
-                    sample = json.load(f)
-            except (OSError, ValueError):
-                sample = {}
-            if not isinstance(sample, dict):
-                sample = {}
-            ids = sample.get("ids", [])
-            if not isinstance(ids, list) or not all(isinstance(i, str) for i in ids):
-                ids = []
-            if not os.path.exists(cp) or sample.get("checklist") != hashlib.sha256(checklist).hexdigest():
-                fail("claim audit sample is stale or invalid; draw a new sample after checklist edits")
+            ids = json.load(open(sp)).get("ids", [])
             cm = re.search(r"## claim audit[^\n]*\n(.*?)(?=\n## |\Z)", receipt, flags=re.I | re.S)
             cbody = cm.group(1) if cm else ""
             if not cm: fail("receipt has no '## Claim audit' section")
             else:
-                if not re.search(r"^reviewer:[ \t]*(independent|self)[ \t]*$", cbody, re.I | re.M):
-                    fail("Claim audit must specify 'reviewer: independent' or 'reviewer: self'")
-                listed = set(re.findall(r"[a-z][a-z0-9-]*:[BP]\d+\b", cbody)) & set(ids)
-                if len(ids) < 20 or len(listed) < len(ids): fail(f"Claim audit lists only {len(listed)} of the {len(ids)} sampled ids")
+                listed = [i for i in ids if i in cbody]
+                if len(listed) < max(20, len(ids) - 3): fail(f"Claim audit lists only {len(listed)} of the {len(ids)} sampled ids")
                 a = re.search(r"audited:\s*(\d+)", cbody, re.I); c = re.search(r"contradicted:\s*(\d+)", cbody, re.I)
                 if not (a and c): fail("Claim audit needs the lines 'audited: N' and 'contradicted: M'")
                 else:
-                    if int(a.group(1)) != len(ids): fail("Claim audit count must match the current sample")
-                    if int(c.group(1)) > 0: fail(f"the final claim audit still has {c.group(1)} contradicted claims: fix the page (or the claim if the rule truly holds), rerun --sample for a NEW sample, check it in a fresh review pass, and record that clean result (earlier rounds can be described in prose)")
+                    if int(a.group(1)) < 20: fail("Claim audit must cover at least 20 claims")
+                    if int(c.group(1)) > 0: fail(f"the final claim audit still has {c.group(1)} contradicted claims: fix the page (or the claim if the rule truly holds), rerun --sample for a NEW sample, have a fresh reviewer check it, and record that clean result (earlier rounds can be described in prose)")
         qm = re.search(r"## quality review[^\n]*\n(.*?)(?=\n## |\Z)", receipt, flags=re.I | re.S)
-        if not qm: fail("receipt has no '## Quality review' section (see references/ambition-rules.md section 10)")
+        if not qm: fail("receipt has no '## Quality review' section (independent 'client would pay for this' scoring, see references/ambition-rules.md section 10)")
         else:
             qb = qm.group(1)
             sc = {}
@@ -262,23 +200,24 @@ def main():
                 else: sc[k] = int(m.group(1))
             if len(sc) == 5:
                 low_ = [k for k, v in sc.items() if v < 4]
-                if low_: fail("Quality review scores below 4 for: " + ", ".join(low_) + ". Improve the page, then rescore in a fresh review pass")
+                if low_: fail("Quality review scores below 4 for: " + ", ".join(low_) + ". Improve the page, then rescore with a fresh reviewer")
                 if sum(sc.values()) < 20: fail("Quality review total is under 20 of 25")
                 defects = [l for l in qb.split("\n") if re.match(r"^\s*[-*]\s+\S", l) and len(l.split()) >= 5]
-                if len(defects) < 3: fail("Quality review needs three concrete review observations (bullets of 5+ words)")
+                if len(defects) < 3: fail("Quality review must list at least 3 specific defects the reviewer found (bullets of 5+ words), even on a strong page")
                 if all(v == 5 for v in sc.values()): fail("all-5 scores are not credible; score strictly")
-            if not re.search(r"^reviewer:[ \t]*(independent|self)[ \t]*$", qb, re.I | re.M):
-                fail("Quality review must specify 'reviewer: independent' or 'reviewer: self'")
-        for heading in ("Recipes used", "Impact moments"):
-            section = re.search(
-                rf"^## {heading}[^\n]*\n(.*?)(?=^## |\Z)", receipt, re.I | re.S | re.M
-            )
-            if not section or not section.group(1).strip():
-                fail(f"receipt needs a '## {heading}' section explaining the design decisions")
-            elif heading == "Recipes used" and not re.search(
-                r"^scope:[ \t]*(editorial|task-focused)[ \t]*$", section.group(1), re.I | re.M
-            ):
-                fail("Recipes used must declare 'scope: editorial' or 'scope: task-focused'")
+            if not re.search(r"independent|fresh reviewer|subagent", qb, re.I): fail("Quality review must say it was scored by an independent reviewer (a fresh subagent), not by you")
+        rm = re.search(r"## recipes used[^\n]*\n(.*?)(?=\n## |\Z)", receipt, flags=re.I | re.S)
+        if not rm: fail("receipt has no '## Recipes used' section (name at least 4 recipes from references/recipes.md and where each is used)")
+        else:
+            nums = set(re.findall(r"recipe\s*(\d{1,2})\b", rm.group(1), re.I))
+            nums = {n for n in nums if 1 <= int(n) <= 17}
+            if len(nums) < 4: fail(f"Recipes used must name at least 4 distinct recipes by number ('recipe 3: ...'); found {len(nums)}")
+        im = re.search(r"## impact moments[^\n]*\n(.*?)(?=\n## |\Z)", receipt, flags=re.I | re.S)
+        if not im: fail("receipt has no '## Impact moments' section")
+        else:
+            ib = im.group(1).lower()
+            for k, label in (("full-bleed", "full-bleed or edge-to-edge image"), ("oversized", "oversized type moment"), ("contrast", "color-contrast section change"), ("interaction", "interaction"), ("signature", "signature detail that only fits this business")):
+                if k not in ib: fail(f"Impact moments must name the {label} (the word '{k}' is missing)")
         em = re.search(r"## exceptions[^\n]*\n(.*)", receipt, flags=re.I | re.S)
         if em:
             body_ex = em.group(1).strip()
@@ -297,36 +236,30 @@ def main():
     if "<meta" not in low or "viewport" not in low: fail("missing <meta name=viewport>")
     if not re.search(r"<html[^>]*\blang=", low): fail("missing lang attribute on <html>")
     if "<title" not in low: fail("missing <title>")
-    structure = PageStructure()
-    structure.feed(src)
-    if structure.headings == 0:
-        fail("no <h1> in the HTML")
-    elif structure.headings > 1:
-        warn(f"{structure.headings} <h1> elements in the source: verify one primary heading per visible state")
+    h1 = len(re.findall(r"<h1[\s>]", low))
+    if h1 != 1: fail(f"page must have exactly one <h1> (found {h1})")
     if "<main" not in low: warn("no <main> landmark")
 
-    for attrs in structure.images:
-        if attrs.get("alt") is None:
-            fail("an <img> has no alt attribute: " + (attrs.get("src") or "(no src)")[:80])
-        if not (attrs.get("width") or attrs.get("height")) and "aspect-ratio" not in css.lower():
-            warn("an <img> has no width/height (layout shift): " + (attrs.get("src") or "(no src)")[:80])
+    for m in re.finditer(r"<img\b[^>]*>", src, flags=re.I):
+        t = m.group(0).lower()
+        if "alt=" not in t: fail("an <img> has no alt attribute: " + t[:80])
+        if not re.search(r"\bwidth=", t) and not re.search(r"\bheight=", t) and "aspect-ratio" not in css.lower():
+            warn("an <img> has no width/height (layout shift): " + t[:80])
 
     # characters
-    if re.search(r"—|\s–\s", text):
-        warn("dash in page copy: check sentence flow and preserve exact names or quotations")
+    if re.search("[—–]", text): fail("em or en dash in visible text (use commas, periods or colons)")
     emoji = re.compile("[\U0001F300-\U0001FAFF☀-➿⭐⬆↔-↪]")
-    if emoji.search(text) or emoji.search(css):
-        warn("pictograph in page source: verify its role and use real labeled icons for controls")
+    if emoji.search(text) or emoji.search(css): fail("emoji or pictograph glyph found (draw icons as SVG)")
     if re.search(r"lorem ipsum", low): fail("lorem ipsum text")
 
     cl = css.lower()
     # visual BANs
     for m in re.finditer(r"border-(left|right)\s*:\s*(\d+(?:\.\d+)?)px\s+solid", cl):
-        if float(m.group(2)) > 1: warn(f"strong side border: border-{m.group(1)} {m.group(2)}px. Verify it signals structure or state."); break
+        if float(m.group(2)) > 1: fail(f"colored side stripe: border-{m.group(1)} {m.group(2)}px (BAN)"); break
     if re.search(r"-webkit-background-clip\s*:\s*text|background-clip\s*:\s*text", cl): fail("gradient or clipped text (BAN)")
-    if re.search(r"box-shadow\s*:\s*-?\d+px\s+-?\d+px\s+0(?:px)?\s+(?:0\s+)?[#rh(]", cl): warn("hard offset shadow detected: verify deliberate neobrutalist use and clear focus")
+    if re.search(r"box-shadow\s*:\s*-?\d+px\s+-?\d+px\s+0(?:px)?\s+(?:0\s+)?[#rh(]", cl): fail("hard offset zero-blur shadow (BAN outside a neobrutalist brief)")
     if re.search(r"backdrop-filter\s*:", cl): warn("backdrop-filter used: only as a specific justified effect")
-    if re.search(r"linear-gradient\([^)]*(purple|violet|#[0-9a-f]*8b5cf6|#7c3aed|#6366f1)", cl): warn("purple gradient detected: verify its role, contrast, and relationship to the brief")
+    if re.search(r"linear-gradient\([^)]*(purple|violet|#[0-9a-f]*8b5cf6|#7c3aed|#6366f1)", cl): fail("purple gradient (BAN)")
     if re.search(r"transition\s*:\s*all\b", cl): warn("transition: all (animate named properties only)")
     if re.search(r"outline\s*:\s*(none|0)", cl) and "focus-visible" not in cl: fail("outline removed with no :focus-visible replacement")
     if cl.count("!important") > 5: warn("many !important declarations")
@@ -334,20 +267,16 @@ def main():
     if re.search(r"(inter|roboto|open sans|arial)\b", " ".join(fonts)) and not re.search(r"fonts\.googleapis", low) :
         warn("default system or generic sans in font-family with no sourced typeface")
     sizes = [float(x) for x in re.findall(r"font-size\s*:\s*(\d+(?:\.\d+)?)px", cl)]
-    if sizes and min(sizes) < 14:
-        warn(f"font-size of {min(sizes)}px in CSS: verify legibility and zoom of rendered labels")
+    if sizes and min(sizes) < 12: fail(f"font-size {min(sizes)}px is below 12px")
+    elif sizes and min(sizes) < 14: warn(f"smallest font-size is {min(sizes)}px (keep body copy at 16px+, labels at 14px+)")
 
     # motion
-    inline_css = "\n".join("{" + style.lower() + "}" for style in structure.inline_styles)
-    motion_css = re.sub(r"/\*.*?\*/", "", cl + "\n" + inline_css, flags=re.S)
-    motion_js = re.sub(r"/\*.*?\*/|^\s*//[^\n]*", "", js.lower(), flags=re.S | re.M)
-    if has_motion_with_possible_movement(motion_css, motion_js):
-        if "prefers-reduced-motion" not in motion_css and "prefers-reduced-motion" not in motion_js:
-            fail("motion present but no prefers-reduced-motion handling")
-        else:
-            warn("motion handling found: verify the final state and reduced-motion behavior in the browser")
+    animated = re.search(r"@keyframes|animation\s*:|transition\s*:|gsap|animation-timeline", low)
+    if animated and "prefers-reduced-motion" not in low: fail("motion present but no prefers-reduced-motion handling")
     if re.search(r"animation[^;]*infinite", cl) and not re.search(r"(pause|stop)", low):
         warn("an infinite animation exists with no pause control (needed if it runs over 5 seconds)")
+    for sel in ("scroll-behavior:smooth",):
+        pass
 
     # copy tells (visible text)
     banned = ["delve", "seamless", "elevate your", "unlock the", "leverage", "game-changer", "game changer",
@@ -363,7 +292,9 @@ def main():
 
     # honesty
     if re.search(r"testimonial|\"[^\"]{20,}\"\s*[-,]\s*[A-Z][a-z]+ [A-Z]\.", text) and "placeholder" not in tl and "sample" not in tl:
-        warn("testimonial-like content found: verify attribution, permission, and whether examples are clearly labeled")
+        fail("testimonial-like content without a placeholder/sample label (never fabricate reviews)")
+    if re.search(r"<img[^>]+(ai|generated)", low) is None and re.search(r"flow_image|generated|midjourney", low) is None:
+        pass
 
     # report
     print(f"gate: {target}")
@@ -372,7 +303,7 @@ def main():
     for f in fails: print("FAIL:", f)
     if fails:
         print(f"\nGATE FAILED ({len(fails)} fail, {len(warns)} warn). Fix every FAIL, rerun, and do not hand the work back until this passes.")
-        print("Resolve automated failures. Record the review of contextual warnings and any manual exceptions in the receipt.")
+        print("If a FAIL is wrong for this brief, do not skip it quietly: record it under Exceptions in the receipt with the reason and tell the user.")
         sys.exit(1)
     print(f"\nGATE PASSED ({len(warns)} warn). Now do the visual review (squint, 3-second, grayscale) before delivery.")
     sys.exit(0)

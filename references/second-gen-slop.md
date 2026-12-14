@@ -15,10 +15,8 @@ only belong to that business.
 ## 1. The Default Test (run in the plan gate, before any code)
 
 Write down your first-instinct answer for each axis. That answer is the model default.
-For editorial pages, change at least three axes when the brief leaves that many open.
-For task-focused pages, retain familiar layouts when they make a workflow easier. Record
-a brief reason for each choice. An established brand, platform convention, or accessibility
-need can justify keeping an axis.
+Then you must change at least 3 of the 6, unless the brand's own existing assets demand
+the default (a real logo, real brand colors, a real photo set).
 
 | Axis | Common model defaults (reject unless the brand forces it) |
 |---|---|

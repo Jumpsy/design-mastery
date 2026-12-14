@@ -57,7 +57,7 @@ These rules cover what makes a page look professionally finished, beyond avoidin
 
 12. CHECK: the 60 / 30 / 10 split by area. About 60 percent ground (neutral or committed color), about 30 percent secondary surface or ink, and no more than 10 percent accent. An accent above 15 percent of the screen stops working as an accent unless the drenched strategy was chosen on purpose.
 13. CHECK: the accent appears at most 3 times per viewport (for example the primary button, one link set, one highlight). Count them.
-14. CHECK: keep working surfaces solid when they carry text or data. Use a tonal gradient for subtle light or depth. A multi-hue gradient can work as authored art or a brand field when it preserves contrast, supports the subject, and leaves labels and data on stable surfaces.
+14. BAN: gradient fills across more than one hue family. If a gradient is used, the two stops sit within 30 degrees of hue and 15 percent of lightness.
 
 ### Dark grounds
 

@@ -2,12 +2,6 @@
 
 Type is most of a web page. Choose faces from the subject and the personality, set them with numbers, then check the result. BAN: means never do it. CHECK: means verify before delivery.
 
-Before styling text, write down the first item the reader should notice and the next
-action or piece of information. If a short editorial title needs its own voice, use
-a display face and test line breaks. If users must scan labels or compare values, use
-a consistent face and scale within each role. Add emphasis through grouping, position,
-or weight where it helps the reading order. [Video research pilot](design-video-research.md#transcript-only-pilot)
-
 ## 1. Choose a display face by personality and subject
 
 Process (do it in this order):
@@ -85,7 +79,7 @@ Pairing rules:
 
 ## 3. Scale: sizes, ratios, rem values
 
-Choose a scale that makes the roles distinct. Try 1.125 or 1.2 for dense app labels and values, with grouping or weight to make those smaller steps clear. Start at 1.25 for marketing and 1.333 for editorial work. Try 1.5 or larger for a poster-like opening only if the headline still fits. A compact screen may need just a heading, body, and label size. The examples assume a 16px browser base, so 1rem equals 16px at that setting.
+Ratio by context: 1.125 or 1.2 for dense apps and dashboards, 1.25 for marketing sites (default), 1.333 for editorial and portfolios, 1.5 or more for poster-like heroes. Use 4 to 6 sizes per page. Each step must be at least 1.2x the previous one, or the levels look like mistakes. Base is 16px = 1rem.
 
 Desktop (1280-1440px wide), 1.25 scale with a display step:
 
@@ -288,7 +282,7 @@ Stacks (always end with a generic family; add the real system fonts so the swap 
 --font-sans:  "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
 --font-mono:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
---font-display-sans: "Inter Tight", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+--font-display-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
 ```
 Metric-matched fallback (stops layout shift when the web font arrives):
 ```css
@@ -340,7 +334,7 @@ Loading rules:
 
 1. CHECK: every face is chosen from a subject word and a personality word, with the reason written down.
 2. CHECK: one display face and one text face (plus at most one mono). No two similar faces.
-3. CHECK: text sizes and weights separate the roles at the target sizes and at browser zoom. Dense interfaces can use smaller ratios when grouping or weight makes the difference clear.
+3. CHECK: sizes come from one ratio (1.2, 1.25 or 1.333), with 4 to 6 sizes in use and each step at least 1.2x.
 4. CHECK: body is 16px or larger on mobile and desktop, set in rem, with a rem term in every clamp.
 5. CHECK: line height follows the table (display 0.95-1.1, headings 1.1-1.3, body 1.5-1.65) and nothing wraps at 1.0.
 6. CHECK: tracking follows size (display -0.02 to -0.05em, body 0, small +0.01em, caps +0.08 to +0.12em).

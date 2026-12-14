@@ -1,0 +1,27 @@
+# Color rules (video-derived)
+
+Format: IF condition THEN do; NEVER avoid (because). [support = independent videos]. Paraphrased; auto-caption sourced, medium confidence. Existing skill BANs and accessibility win on conflict.
+
+- IF building a website palette THEN apply 60-30-10: 60 dominant neutral, 30 brand/secondary, 10 saturated accent; use accent on the CTA; NEVER using accent as the main fill everywhere (because accent only pops when rare) [support 5]
+- IF website colour proportion THEN apply 60-30-10: 60% main colour, 30% secondary, 10% accent, with small pops allowed; NEVER equal use of many colours (because coherence and brand match) [support 4]
+- IF setting up variables THEN store palette as color variables with light/dark mode columns, and have alias layers (raw, semantic, component); NEVER raw hex in components (because a theme switch becomes one click) [support 3]
+- IF thinking in colour attributes THEN separate hue (identity), value (lightness) and saturation or chroma (intensity) when adjusting colours; NEVER adjusting all together by eye (because precision) [support 3]
+- IF applying 60-30-10 for different brand moods THEN minimal: neutral 60 / secondary 30 / primary 10 on button; bolder: invert so accent or dark theme base carries 60; NEVER one fixed split for all brands (because same ratio can express different personalities) [support 2]
+- IF AI picking colors THEN choose palette yourself; use one brand hue plus neutrals; NEVER bright multi-hue AI defaults, purple everything (because AI palettes clash and look generic) [support 2]
+- IF tinting a single brand color THEN build layers by changing opacity or tints/shades of one hue; NEVER adding new hues (because one hue family unifies) [support 2]
+- IF contrast requirements THEN aim for 4.5:1 for small text and 3:1 for large text, test field borders too, and include a check inside Figma; NEVER low contrast placeholders and input borders (because WCAG AA failure) [support 2]
+- IF palette from scratch THEN start with color harmonies (complementary, analogous, monochromatic) then add neutrals; NEVER random hues (because harmonies are proven pairings) [support 2]
+- IF warm brand palettes THEN terracotta, cream and soft sage works for warm minimal service sites; NEVER neon accents (because palette set in prompt/brief is a clear constraint) [support 2]
+- IF palette feels flat THEN overlay a bright saturated solid layer in overlay blend mode, or shift highlight/shadow hues away from base; NEVER only darkening with black (because hue shifts add life) [support 2]
+- IF choosing a color scheme THEN pick one dominant color and use others as accents (analogous 2-4 neighbors, split-complementary for contrast with variety); NEVER equal weight for every color (because one dominant color creates balance) [support 2]
+- IF drawing, illustration or UI with many colors THEN keep a consistent saturation level across colors and judge by value first; verify in grayscale; NEVER mixing neon and dull saturation randomly (because value structure and equal saturation hold a piece together) [support 2]
+- IF too many colors in one small space or screen THEN cut to one or two colors so edges stop competing; NEVER many competing shades (because color count drives clutter more than dark vs light) [support 2]
+- IF setting a palette ratio THEN use 60% dominant, 30% secondary, 10% accent; NEVER spread many colors equally (because ratio gives harmony) [support 2]
+- IF picking colour in HSL THEN adjust hue for base colour, saturation for intensity and lightness for tiering; NEVER eyeballing hex (because predictable) [support 2]
+- IF 60-30-10 in UI THEN use about 60% neutral base, 30% primary, 10% call-to-action accent, or flip to a bright base; keep the CTA colour for actions only; NEVER using the CTA colour widely (because signals what to click) [support 2]
+- IF building a UI palette THEN define colors in HSB; brand color around the top right of the picker, shade ramp dark ~90-100 saturation 20-30 brightness, light ~5-10 saturation 95-100 brightness; NEVER hex-guessing and many extra shades (because HSB lets you shift lightness and saturation predictably) [support 1]
+- IF building a UI palette THEN work in HSL or OKLCH instead of hex/RGB: pick hue 0-360, vary saturation and lightness steps to make shades; NEVER hand-picking unrelated hex values (because HSL math produces harmonious steps without guesswork) [support 1]
+- IF making neutrals THEN set saturation 0 for pure grays, or add a faint brand-hue tint at low saturation; NEVER mixing warm and cool grays randomly (because consistent neutrals keep the system cohesive) [support 1]
+- IF limited palette needed (pixel art, icons) THEN use a premade palette with at least 3 shades per material (shadow, base, highlight); shade with hue-shifted neighbors (orange base, yellow highlight, purple shadow); NEVER many near-identical shades of one color (because too many shades looks noisy) [support 1]
+- IF building a palette THEN choose saturation range first (e.g. 50 to 65%) and add colors only when needed, building ramps with hue shifts; NEVER add random colors (because constrained palette cohesive) [support 1]
+- IF button colour THEN contrast the CTA with its surroundings; a cited test saw red beat green by 21 percent in CTR; NEVER assuming a colour is universally best (because contrast with the page matters more than a fixed hue) [support 1]

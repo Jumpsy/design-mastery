@@ -1,26 +1,19 @@
 # Ambition rules
 
-These rules add visual ambition on top of the anti-generic rules. A page can pass every polish, layout, type and imagery check and still look plain. Plain is the failure this file fixes. Apply each BAN within its stated scope and follow the precedence in SKILL.md §0.3. CHECK means run it and record the result. Numbers are starting points; adjust by eye, then re-run the tests.
-
-Choose the layout scope in SKILL.md §0.5. The scale ratios, full-bleed treatments,
-color bands, overlaps, and signature effects below are editorial options. Apply their
-corresponding checks when that treatment serves the brief. For task-focused work, use
-the same quality rubric and judge hierarchy, impact, and memorability by how clearly
-the interface makes the important information and action recognizable. A precise
-comparison table can supply the signature detail in a dashboard.
+These rules add visual ambition on top of the anti-generic rules. A page can pass every polish, layout, type and imagery check and still look plain. Plain is the failure this file fixes. BAN means never ship without a written brand reason. CHECK means run it and record the result. Numbers are starting points; adjust by eye, then re-run the tests.
 
 ## 1. Why restraint turns into boring
 
 Removing flaws gets a page to neutral. Neutral is not beautiful. Pages built only from "do not" rules converge on the same look: pale ground, one grey sans, one accent button, three icon cards, a stock-looking photo. Visitors cannot tell one from another.
 
-1. Failure mode: everything is medium. Type sizes sit within 2x of each other, sections are the same height, images are the same size. CHECK: if a dramatic type contrast serves an editorial opener, verify it still fits and reads at narrow widths (section 2).
+1. Failure mode: everything is medium. Type sizes sit within 2x of each other, sections are the same height, images are the same size. CHECK: the largest type on the page is at least 6x the body size on desktop (section 2).
 2. Failure mode: one idea per page is missing. If you cannot say in one sentence what the page looks like ("a cream page with a huge red serif and tilted photos"), it looks like nothing. CHECK: write that sentence before building and again after. If the second one is generic, rework.
 3. Failure mode: all sections share one rhythm. Same padding, same grid, same background, same centered heading. CHECK: no more than 2 adjacent sections share a background, height band or layout skeleton (section 8).
 4. Failure mode: safe color. White, grey, one blue. CHECK: at least one place on the page where color covers 40 percent or more of a full viewport (section 3).
-5. Failure mode: imagery is a fill. Photos are placed in boxes at the same size with the same radius. CHECK: if an editorial image is full-bleed or tightly cropped, verify the focal point and any text stay legible (section 4).
+5. Failure mode: imagery is a fill. Photos are placed in boxes at the same size with the same radius. CHECK: at least one image is full-bleed or at least 60 percent of viewport width, and at least one is cropped tight enough that the subject is cut by the frame edge (section 4).
 6. Failure mode: no commitment. Hedged choices (a slightly bigger heading, a slightly warmer grey) are invisible. BAN: any deliberate contrast step smaller than 1.5x in size or 20 lightness points in tone when the goal is emphasis. Make it obvious or leave it equal.
 7. Failure mode: no tension. All elements are aligned, centered and evenly spaced, so nothing pulls the eye. Add one controlled asymmetry per section (offset, overlap, crop, size jump).
-8. Failure mode: no surprise. Every section is what the visitor expected. CHECK: identify a distinctive detail relevant to the task or subject (section 9).
+8. Failure mode: no surprise. Every section is what the visitor expected. CHECK: one moment per page that a visitor would describe to a friend (section 9).
 9. Failure mode: stripped content. Thin copy and removed proof make pages feel hollow and also hurt search and conversion. Reducing clutter is not reducing context. BAN: removing real details (prices, hours, process, reviews) to look cleaner. Make them beautiful instead.
 10. Failure mode: warmth removed with ornament. Texture, material, regional reference and human detail are what make a space feel lived in. Add them back in controlled doses (sections 6 and 9).
 11. Ambition is not noise. Bold choices still need hierarchy, contrast and one clear action. Big and loud everywhere is as flat as small everywhere. Pair every loud element with a quiet neighbor.
@@ -98,7 +91,7 @@ Photos carry most of the beauty on small-business sites. A cohesive set of 5 to 
 1. One art direction sentence per site (light, distance, color, mood), for example "low morning sun, close, warm, hands in frame." Every photo must match it. CHECK: lay all photos in a grid; they should look shot on one day.
 2. Crop tighter than feels safe. For hero and feature images, the subject fills 60 to 80 percent of the frame and an edge cuts something (hand, rim of a bowl, shoulder). Wide scene shots go small; detail shots go big.
 3. Scale jump. Pair one macro or detail image (texture, tool, steam) at large scale with one wide context image at small scale. Do this in every 3 to 4 sections.
-4. Full-bleed: if an editorial photo carries important context and has a safe crop, let it run edge to edge, with text placed on a quiet zone of the photo (sky, wall, blur) and a 20 to 40 percent tinted gradient behind it for contrast. BAN: text over a busy part of a photo with no scrim.
+4. Full-bleed: at least once per page an image runs edge to edge at 70 to 100 vh, with text placed on a quiet zone of the photo (sky, wall, blur) and a 20 to 40 percent tinted gradient behind it for contrast. BAN: text over a busy part of a photo with no scrim.
 5. Overlap: let an image cross a section boundary by 48 to 120px, or tuck a card over an image by 24 to 48px. Add one offset secondary image behind at 4 to 8 percent rotation or 24px shift only if the style supports it.
 6. Masks that are not fake: use shapes that belong to the subject (an arch for a doorway or a bakery, a circle for a dish or a coin, a tall pill for a bottle, a notch for a ticket). BAN: random blobs, wavy dividers and organic shapes with no link to the business.
 7. Aspect variety: use 3 ratios at most (for example 4:5, 3:2, 1:1). Tall crops (4:5, 2:3) feel editorial and are the best use of phone width. BAN: all images at 16:9.
@@ -147,7 +140,7 @@ Photos carry most of the beauty on small-business sites. A cohesive set of 5 to 
 
 ## 7. Motion that makes it feel alive
 
-Use only effects that improve comprehension or provide feedback. Prefer transform and opacity for animated transitions. For reduced motion, make the final state available immediately. A brief opacity fade is optional if it does not delay the task.
+Pick 3 or 4 of these and do them well. Everything else is still. Use transform and opacity only. Respect reduced motion by swapping to a short crossfade.
 
 1. Hero entrance (500 to 800ms): headline lines slide up 24 to 40px from a clipped mask with a 60 to 90ms stagger per line, ease-out expo. Image fades and scales from 1.04 to 1 over 900ms. Total under 1.2s. Play once.
 2. Scroll reveal for sections: elements rise 16 to 24px and fade over 500 to 600ms, 50ms stagger, cap total stagger at 400ms, trigger at 15 percent visible, fire once. BAN: reveal on every element, reveal that hides content for more than 800ms.
@@ -237,7 +230,7 @@ Run it on a desktop capture, a 390px capture and a scroll of the live page. Time
 1. Every category is 4 or higher. Total at least 20 of 25.
 2. Any 3 or lower: fix that category, then re-score only the changed categories and the one before it.
 3. Impact and memorability both at 4 or more is the ambition gate; polish at 4 or more is the craft gate. Both must pass.
-4. BAN: handing back a page with a self-scored 5 in every category and no written defects. Record at least three concrete observations. List defects where observed.
+4. BAN: handing back a page with a self-scored 5 in every category and no written defects. Always list at least 3 defects found.
 5. Run the test once more after fixes, then stop.
 
 ## 11. Ambition pre-flight checklist (15 items)
@@ -248,7 +241,7 @@ Run it on a desktop capture, a 390px capture and a scroll of the live page. Time
 4. CHECK: one very small element sits near the biggest type.
 5. CHECK: a color field or dark section covers at least 40 percent of a viewport at least once.
 6. CHECK: palette is one of the 12 or an equally complete set with ground, panel, ink, accent and spare, and a stated ratio.
-7. CHECK: for any full-bleed image, tight crop, or scale jump used, show how the treatment improves emphasis and verify its responsive behavior.
+7. CHECK: at least one full-bleed image, one tight crop and one scale jump.
 8. CHECK: all photos share one grade and a light grain or tint.
 9. CHECK: one word or number is treated as an image (huge, cropped, outline or overlapped).
 10. CHECK: 3 depth planes and 3 to 5 deliberate overlaps; shadows use the three tokens in the ink tint.
@@ -256,7 +249,7 @@ Run it on a desktop capture, a 390px capture and a scroll of the live page. Time
 12. CHECK: section rhythm alternates density, tone, scale and skeleton; the 25 percent zoom test shows a pattern.
 13. CHECK: at least one signature detail on screen one and one lower down, real to the business.
 14. CHECK: the content is not stripped; prices, hours, proof and process are present and styled.
-15. CHECK: the five-category test is scored, every category is 4 or more, and three concrete review observations are listed.
+15. CHECK: the five-category test is scored, every category is 4 or more, and 3 defects are listed.
 
 ---
 Receipt code: harbor-5521
