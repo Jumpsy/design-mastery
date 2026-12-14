@@ -1,6 +1,6 @@
 # Design Mastery showcase
 
-Browse benchmark screenshots and an interactive motion study.
+Browse [before-and-after redesigns](redesigns/README.md), benchmark screenshots, and an interactive motion study.
 
 | Example | Preview | Source |
 | --- | --- | --- |

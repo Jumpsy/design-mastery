@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HookRail | Webhook delivery</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><div class="shell"><span class="brand">HookRail</span><a href="#delivery">Delivery example</a></div></header>
+  <main class="shell">
+    <div class="hero">
+      <div>
+        <p class="mono demo-label">Fictional product study</p>
+        <h1>Know where each webhook went.</h1>
+        <p class="intro">Save outbound events alongside your application changes, then dispatch signed payloads and retry failed deliveries.</p>
+        <a class="action" href="#delivery">Trace one delivery</a>
+      </div>
+      <figure id="delivery" class="trace" aria-labelledby="trace-title">
+        <figcaption><b id="trace-title">Example delivery</b><small class="mono">invoice.paid</small></figcaption>
+        <ol>
+          <li><b>Saved to outbox</b><span class="mono">00:00</span><small>Event and application change committed together.</small></li>
+          <li><b>First attempt</b><span class="mono">00:01</span><small>The receiving endpoint returned 503.</small></li>
+          <li><b>Scheduled retry</b><span class="mono">00:31</span><small>A signed payload went to the same endpoint.</small></li>
+          <li><strong>Delivered</strong><span class="mono">00:32</span><small>The receiving endpoint returned 200.</small></li>
+        </ol>
+      </figure>
+    </div>
+    <section class="explain">
+      <h2>From commit to acknowledgment</h2>
+      <p>Saving the event in an outbox ties it to the database change that produced it. A separate worker handles delivery and retries, so a temporary endpoint failure doesn’t interrupt the original request. The sequence above uses sample data.</p>
+    </section>
+  </main>
+  <footer><div class="shell">Design Mastery showcase</div></footer>
+</body>
+</html>

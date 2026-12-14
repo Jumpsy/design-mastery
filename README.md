@@ -48,15 +48,14 @@ Start with the [skill rulebook](SKILL.md), browse the [reference library](refere
 
 ## Showcase
 
-These screenshots were rendered from the repository’s HTML benchmark outputs. Each preview links to its source directory.
+Two benchmark pages were redesigned around the questions a visitor needs answered first. The examples use fictional products and illustrative data.
 
-| Landing page | Uptime dashboard |
+| HookRail landing page | Kestrel Engine pricing |
 | --- | --- |
-| [![Landing page hero](showcase/landing-hero.png)](benchmarks/outputs_v4_validation/01-web-landing-hero/) | [![Uptime dashboard](showcase/dashboard-uptime.png)](benchmarks/outputs_v4_validation/08-dashboard-uptime/) |
-| **Pricing page** | **Pitch deck** |
-| [![Pricing page and plan comparison](showcase/pricing.png)](benchmarks/outputs_v4_validation/02-web-pricing/) | [![Pitch deck cover](showcase/presentation-pitch.png)](benchmarks/outputs_v4_validation/24-presentation-pitch/) |
+| [![HookRail redesign with an example webhook delivery trace](showcase/redesigns/hookrail-after.png)](showcase/redesigns/README.md#hookrail-landing-page) | [![Kestrel Engine redesign with aligned prices and a billing selector](showcase/redesigns/kestrel-after.png)](showcase/redesigns/README.md#kestrel-engine-pricing) |
+| [Before and after](showcase/redesigns/README.md#hookrail-landing-page) | [Before and after](showcase/redesigns/README.md#kestrel-engine-pricing) |
 
-See all eight benchmark previews and the Coca-Cola motion study in the [showcase gallery](showcase/README.md).
+For more examples, see the [showcase gallery](showcase/README.md).
 
 ## Explore the repository
 

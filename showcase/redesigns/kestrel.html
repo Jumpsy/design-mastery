@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kestrel Engine | Pricing study</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="pricing">
+  <header><div class="shell"><span class="brand">Kestrel Engine</span><a href="#plans">Compare plans</a></div></header>
+  <main class="shell">
+    <p class="mono demo-label">Fictional product study</p>
+    <div class="pricing-intro">
+      <div>
+        <h1>Pricing for your trace volume.</h1>
+        <p class="intro">Compare example plans for distributed tracing. Prices are illustrative and checkout is outside this demo.</p>
+      </div>
+      <fieldset hidden>
+        <legend>Billing cycle</legend>
+        <label><input type="radio" name="cycle" value="monthly" checked> Monthly</label>
+        <label><input type="radio" name="cycle" value="annual"> Annual</label>
+      </fieldset>
+    </div>
+    <ul class="plans" id="plans" aria-label="Example plans">
+      <li class="plan">
+        <h2>Sandbox</h2>
+        <p class="plan-type">Explore with a test project.</p>
+        <p><strong class="rate">$0</strong> per month</p>
+        <p class="billing">No subscription fee.</p>
+      </li>
+      <li class="plan">
+        <h2>Team Production</h2>
+        <p class="plan-type">Monitor a shared production service.</p>
+        <p><strong class="rate" id="team-rate">$149</strong> per month</p>
+        <p class="billing" id="team-term">Billed monthly. Includes 250M spans per month.</p>
+      </li>
+      <li class="plan">
+        <h2>Enterprise Fleet</h2>
+        <p class="plan-type">Cover multiple production services.</p>
+        <p><strong class="rate" id="fleet-rate">$849</strong> per month</p>
+        <p class="billing" id="fleet-term">Billed monthly.</p>
+      </li>
+    </ul>
+    <p class="billing" role="status" id="billing-update"></p>
+  </main>
+  <footer><div class="shell">Design Mastery showcase</div></footer>
+  <script>
+    const billing = document.querySelector('fieldset');
+    billing.hidden = false;
+    billing.addEventListener('change', (event) => {
+      const annual = event.target.value === 'annual';
+      document.querySelector('#team-rate').textContent = annual ? '$119' : '$149';
+      document.querySelector('#fleet-rate').textContent = annual ? '$679' : '$849';
+      document.querySelector('#team-term').textContent =
+        (annual ? '$1,428 billed annually.' : 'Billed monthly.') + ' Includes 250M spans per month.';
+      document.querySelector('#fleet-term').textContent = annual ? '$8,148 billed annually.' : 'Billed monthly.';
+      document.querySelector('#billing-update').textContent = annual
+        ? 'Showing monthly equivalents with annual billing.'
+        : 'Showing prices with monthly billing.';
+    });
+  </script>
+</body>
+</html>
