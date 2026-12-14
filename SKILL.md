@@ -73,6 +73,7 @@ All rules live in this skill. Load them before designing; none is optional.
 | This file, sections 2 and 2.5 | Anti-slop checklist and the purposefulness rule |
 | `references/second-gen-slop.md` | Over-corrected "editorial" defaults, the Default Test, swap / one-sentence / rhythm tests, craft floor after distinctiveness |
 | `references/craft-rules.md` | Hard bans, color and contrast, type, layout and spacing, components and states, motion, polish and verification |
+| `references/visual-directions.md` | Design styles, when to mix them, and how to keep a consistent system |
 | `references/taste-rules.md` | Reading the brief, variance / motion / density dials, banned LLM defaults, grid and rhythm, redesign rules, pre-flight checklist |
 | `references/field-rules.md` | Extra tells of generated sites found in public design criticism, with checks |
 | `references/copy-rules.md` | Every word on the page: banned words and patterns, specificity, buttons, microcopy, audit |
@@ -104,6 +105,7 @@ Before the plan gate:
    `references/polish-rules.md` and, if the page has any words on it, `references/copy-rules.md`.
    ALSO read `references/ambition-rules.md` and `references/recipes.md`. Choose the layout scope
    from §0.5 before deciding whether a recipe or impact treatment helps.
+   Read `references/visual-directions.md` when choosing or mixing a visual style.
    Read the matching `references/categories/` file. Do not work from memory of these files.
    Slop-free is not the same as good: the page must also look well made (hierarchy, spacing,
    type, color, imagery), which is what the layout, type and polish files are for.
@@ -195,7 +197,7 @@ user the work is ready, including a "first draft".
    `python3 -I scripts/gate.py <path to index.html>`
    It verifies the receipt codes, that every rule line is filled with plausible evidence, that
    quoted snippets exist in the page, and lints the page for the checkable BANs (em dashes,
-   emoji, side stripes, gradient text, hard shadows, missing alt, missing reduced-motion handling,
+   emoji, side stripes, gradient text, missing alt, missing reduced-motion handling,
    banned copy, tiny type, widths not checked, and more).
 7. If it prints any FAIL: fix the page, the checklist or the receipt, rerun, repeat. Never edit
    `scripts/gate.py`, `scripts/_items.py` or a rule file to make a check pass. Never write a
@@ -244,8 +246,8 @@ palette/type direction, what makes it distinct) and run it through three questio
    layout choice, tighter craft on one signature detail. Competent is the floor, not the bar.
 2. **Would anyone look at the result and say "this is vibe-coded"?** — Check the plan against
    §2's anti-slop checklist and the bans in `references/craft-rules.md` and `references/taste-rules.md` *before* building, not after.
-   If the plan itself contains a slop tell (generic 3-card grid, purple-blue gradient hero,
-   left-border accent strips, default Tailwind spacing with no signature move), redo the plan.
+   If a treatment could be pasted into an unrelated brief without changing meaning, show
+   what it does for this task. If it has no clear role, remove or replace it.
 
 3. **Is this the second-generation default?** Read `references/second-gen-slop.md` and run
    its Default Test: write your first-instinct answer for ground color, display type, accent,

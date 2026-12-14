@@ -62,6 +62,7 @@ See all eight benchmark previews and the Coca-Cola motion study in the [showcase
 
 | If you want to… | Start here |
 | --- | --- |
+| Choose or combine a visual style | [Visual directions guide](references/visual-directions.md) |
 | Understand the workflow | [Skill rulebook](SKILL.md) and [reference library](references/reference-library-notes.md) |
 | See what the benchmark measures | [Benchmark tasks](BENCHMARK_TASKS.md) and [validation outputs](benchmarks/outputs_v4_validation/) |
 | Research new design rules | [Design video research workflow](references/design-video-research.md) |

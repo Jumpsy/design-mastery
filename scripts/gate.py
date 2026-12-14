@@ -255,9 +255,9 @@ def main():
     for m in re.finditer(r"border-(left|right)\s*:\s*(\d+(?:\.\d+)?)px\s+solid", cl):
         if float(m.group(2)) > 1: fail(f"colored side stripe: border-{m.group(1)} {m.group(2)}px (BAN)"); break
     if re.search(r"-webkit-background-clip\s*:\s*text|background-clip\s*:\s*text", cl): fail("gradient or clipped text (BAN)")
-    if re.search(r"box-shadow\s*:\s*-?\d+px\s+-?\d+px\s+0(?:px)?\s+(?:0\s+)?[#rh(]", cl): fail("hard offset zero-blur shadow (BAN outside a neobrutalist brief)")
+    if re.search(r"box-shadow\s*:\s*-?\d+px\s+-?\d+px\s+0(?:px)?\s+(?:0\s+)?[#rh(]", cl): warn("hard offset shadow detected: verify deliberate neobrutalist use and clear focus")
     if re.search(r"backdrop-filter\s*:", cl): warn("backdrop-filter used: only as a specific justified effect")
-    if re.search(r"linear-gradient\([^)]*(purple|violet|#[0-9a-f]*8b5cf6|#7c3aed|#6366f1)", cl): fail("purple gradient (BAN)")
+    if re.search(r"linear-gradient\([^)]*(purple|violet|#[0-9a-f]*8b5cf6|#7c3aed|#6366f1)", cl): warn("purple gradient detected: verify its role, contrast, and relationship to the brief")
     if re.search(r"transition\s*:\s*all\b", cl): warn("transition: all (animate named properties only)")
     if re.search(r"outline\s*:\s*(none|0)", cl) and "focus-visible" not in cl: fail("outline removed with no :focus-visible replacement")
     if cl.count("!important") > 5: warn("many !important declarations")
