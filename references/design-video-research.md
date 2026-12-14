@@ -22,9 +22,9 @@ The first pass reviewed 11 usable transcripts out of 12 attempted. Use the same 
 
 ## Turn observations into rules
 
-Review the relevant frames as well as the words. For spacing, hierarchy, contrast,
-focus, and motion, record what happens at the cited timecode, since captions alone
-cannot show the implementation. Use this format for each proposed rule:
+For a transcript-only pass, extract verbalized rationale and label what the captions
+cannot verify. If a claim depends on a visual demonstration, leave that result
+unverified unless the frames were reviewed. Use this format for each proposed rule:
 
 | Field | Example |
 | --- | --- |
@@ -72,3 +72,22 @@ The two observations below were checked against their caption passages.
   the background before applying a glow. Check the exported asset at its intended
   size on the actual page ground. If the product already separates naturally,
   keep its existing lighting. [Blender product lighting tutorial, 2:04–2:46 and 6:04–6:14](https://www.youtube.com/watch?v=ZYk3OOf-gBk&t=124s)
+
+### Mobile and accessibility decisions
+
+- Reserve persistent tabs for sibling destinations. Put commands such as Add in
+  the relevant toolbar. Check that each label predicts its destination. Use list
+  rows when long names and compact metadata drive recognition; use a grid when
+  imagery is how people recognize items. Test the longest localized labels at
+  accessibility text sizes. [Apple WWDC25, 5:10–6:26 and 10:07–10:35](https://www.youtube.com/watch?v=dGcqqA3Sl-o&t=310s)
+- Use a swipe as a shortcut when it fits the platform. Keep an equivalent visible
+  action for people who cannot swipe or never discover the gesture. Test the same
+  outcome with a tap and assistive navigation. [Kole Jain, 1:46–2:05 and 4:48–5:02](https://www.youtube.com/watch?v=14h1VnkQvIc&t=106s)
+- A visible label still needs a programmatic association. Check that clicking it
+  focuses or toggles the intended control and that its accessible name matches.
+  For repeated substantial navigation, test a skip link with Tab and Enter, then
+  check the next Tab reaches meaningful content. [Web Dev Simplified, 1:23–2:35 and 23:51–24:40](https://www.youtube.com/watch?v=2oiBKSjOOFE&t=83s)
+- Reuse the intent and state across Apple platforms where appropriate. Use the
+  native input and presentation on each target. Verify each flow with its own
+  navigation and controls instead of enforcing screenshot parity.
+  [Apple WWDC24 SwiftUI Essentials, 17:59–19:45](https://www.youtube.com/watch?v=HyQgpxX__-A&t=1079s)

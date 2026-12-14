@@ -27,6 +27,7 @@ say, in 8 or more words, what you did on THIS page because of that file.
 - imagery-rules: <code> | applied: ...   (if the page has any image, illustration or icon art)
 - motion-rules: <code> | applied: ...    (if anything moves; paste the motion brief below)
 - interaction-bug-patterns: <code> | applied: ...   (if there is any form, menu, toggle or control)
+- app-ux-and-motion-rules: <code> | applied: ...   (if app controls or interactive behavior are present)
 - ai-generated-component-tells: <code> | applied: ...   (if testimonial, chart, table, mockup, canvas)
 
 ## Default Test
