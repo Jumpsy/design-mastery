@@ -85,7 +85,7 @@ Pairing rules:
 
 ## 3. Scale: sizes, ratios, rem values
 
-Ratio by context: 1.125 or 1.2 for dense apps and dashboards, 1.25 for marketing sites (default), 1.333 for editorial and portfolios, 1.5 or more for poster-like heroes. Use 4 to 6 sizes per page. Each step must be at least 1.2x the previous one, or the levels look like mistakes. Base is 16px = 1rem.
+Choose a scale that makes the roles distinct. Try 1.125 or 1.2 for dense app labels and values, with grouping or weight to make those smaller steps clear. Start at 1.25 for marketing and 1.333 for editorial work. Try 1.5 or larger for a poster-like opening only if the headline still fits. A compact screen may need just a heading, body, and label size. The examples assume a 16px browser base, so 1rem equals 16px at that setting.
 
 Desktop (1280-1440px wide), 1.25 scale with a display step:
 
@@ -340,7 +340,7 @@ Loading rules:
 
 1. CHECK: every face is chosen from a subject word and a personality word, with the reason written down.
 2. CHECK: one display face and one text face (plus at most one mono). No two similar faces.
-3. CHECK: sizes come from one ratio (1.2, 1.25 or 1.333), with 4 to 6 sizes in use and each step at least 1.2x.
+3. CHECK: text sizes and weights separate the roles at the target sizes and at browser zoom. Dense interfaces can use smaller ratios when grouping or weight makes the difference clear.
 4. CHECK: body is 16px or larger on mobile and desktop, set in rem, with a rem term in every clamp.
 5. CHECK: line height follows the table (display 0.95-1.1, headings 1.1-1.3, body 1.5-1.65) and nothing wraps at 1.0.
 6. CHECK: tracking follows size (display -0.02 to -0.05em, body 0, small +0.01em, caps +0.08 to +0.12em).

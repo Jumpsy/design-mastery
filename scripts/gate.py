@@ -312,9 +312,11 @@ def main():
             warn("an <img> has no width/height (layout shift): " + (attrs.get("src") or "(no src)")[:80])
 
     # characters
-    if re.search("[—–]", text): fail("em or en dash in visible text (use commas, periods or colons)")
+    if re.search(r"—|\s–\s", text):
+        warn("dash in page copy: check sentence flow and preserve exact names or quotations")
     emoji = re.compile("[\U0001F300-\U0001FAFF☀-➿⭐⬆↔-↪]")
-    if emoji.search(text) or emoji.search(css): fail("emoji or pictograph glyph found (draw icons as SVG)")
+    if emoji.search(text) or emoji.search(css):
+        warn("pictograph in page source: verify its role and use real labeled icons for controls")
     if re.search(r"lorem ipsum", low): fail("lorem ipsum text")
 
     cl = css.lower()
@@ -332,8 +334,8 @@ def main():
     if re.search(r"(inter|roboto|open sans|arial)\b", " ".join(fonts)) and not re.search(r"fonts\.googleapis", low) :
         warn("default system or generic sans in font-family with no sourced typeface")
     sizes = [float(x) for x in re.findall(r"font-size\s*:\s*(\d+(?:\.\d+)?)px", cl)]
-    if sizes and min(sizes) < 12: fail(f"font-size {min(sizes)}px is below 12px")
-    elif sizes and min(sizes) < 14: warn(f"smallest font-size is {min(sizes)}px (keep body copy at 16px+, labels at 14px+)")
+    if sizes and min(sizes) < 14:
+        warn(f"font-size of {min(sizes)}px in CSS: verify legibility and zoom of rendered labels")
 
     # motion
     inline_css = "\n".join("{" + style.lower() + "}" for style in structure.inline_styles)

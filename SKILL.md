@@ -188,8 +188,8 @@ user the work is ready, including a "first draft".
 6. Before delivery run, from this skill's folder:
    `python3 -I scripts/gate.py <path to index.html>`
    It verifies the receipt codes, that every rule line is filled with plausible evidence, that
-   quoted snippets exist in the page, and lints the page for the checkable BANs (em dashes,
-   emoji, gradient text, missing alt, missing reduced-motion handling,
+   quoted snippets exist in the page, and lints the page for checkable issues (gradient text,
+   missing alt, missing reduced-motion handling,
    banned copy, tiny type, widths not checked, and more).
 7. If it prints any FAIL: fix the page, the checklist or the receipt, rerun, repeat. Never edit
    `scripts/gate.py`, `scripts/_items.py` or a rule file to make a check pass. Never write a

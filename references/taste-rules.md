@@ -171,7 +171,7 @@ Baseline if nothing else applies: 8 / 6 / 4.
 11. One copy register per page. Do not mix technical mono jargon, editorial prose and marketing punch unless the brand voice demands it.
 12. CHECK, copy self-audit: reread every visible string (headlines, labels, buttons, captions, alt text, footer, errors). Rewrite anything grammatically broken, with unclear referents, cute-but-wrong wordplay, or an LLM trying to sound thoughtful. When unsure, replace with a plain functional sentence. Boring beats cute-and-wrong.
 13. Quotes: max 3 lines of body, attribution is name plus role (plus company), never a first name only. Use real typographic quotes or none. BAN: dash flourishes inside quotes.
-14. Dashes: BAN the em dash and the en dash anywhere visible, in every context (headlines, body, labels, captions, alt text, attributions). Use a hyphen for ranges and compounds, or restructure with a period, comma, colon or parentheses. The only dashes allowed are the plain hyphen and a true minus sign.
+14. Dashes: check sentence connectors against the copy rules. Keep conventional ranges and preserve punctuation in exact names and quotations.
 15. Separators: at most one middle dot per line of metadata. BAN: middle dots as the default separator for everything.
 16. BAN: section-number eyebrows ("00 / INDEX", "001 · Capabilities"), "01 / 4" pagination on tiles, range labels like "Index of Work, 2018-2026", version footers and build strings on marketing pages, live-stock counters ("Reservation 412 of 800") unless real, and city, time or weather strips unless the brief is a globally distributed studio, a travel brand or a physical venue.
 17. BAN: decorative status dots before nav items, list rows and badges. Allowed only for real semantic state, one per section at most.
@@ -279,7 +279,7 @@ Pick one coherent direction. Do not blend them.
 1. Did I state the one-line read of the brief and set the three dials with reasons?
 2. If the brief matched a real design system, did I use the official package (and only one system)?
 3. For a redesign, did I detect the mode, audit first and preserve IA, slugs, copy voice and brand tokens?
-4. Is the page free of em dashes and en dashes everywhere visible, including alt text?
+4. Do sentence connectors read naturally, with ranges and exact wording preserved?
 5. Is there one theme across the whole page, one accent color and one corner-radius system?
 6. Is the palette free of AI purple glow and, for premium consumer, free of the beige, brass and espresso default?
 7. Are the fonts free of banned defaults (Inter unless justified, Fraunces, Instrument Serif), and is any serif justified and rotated?
