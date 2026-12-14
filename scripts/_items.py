@@ -32,7 +32,12 @@ def required_for(low):
     """low = lower-cased page source. Returns the rule files this page must satisfy."""
     req = list(CORE)
     if re.search(r"<img|<picture|<video|background-image|url\(", low): req.append("imagery-rules")
-    if re.search(r"@keyframes|transition\s*:|animation\s*:|gsap|scrolltrigger|animation-timeline|intersectionobserver|view-transition", low):
+    if re.search(
+        r"@keyframes|transition(?:-property)?\s*:|animation(?:-name)?\s*:|"
+        r"scroll-behavior\s*:\s*smooth|behavior\s*:\s*['\"]smooth['\"]|"
+        r"gsap|scrolltrigger|animation-timeline|intersectionobserver|view-?transition|\.animate\s*\(",
+        low,
+    ):
         req.append("motion-rules")
     if re.search(r"<(?:form|button|input|select|details|textarea)\b|role=[\"'](?:button|switch|slider|tab)[\"']|addeventlistener|onclick", low):
         req.extend(("interaction-bug-patterns", "app-ux-and-motion-rules"))

@@ -87,7 +87,7 @@ platform guideline says otherwise, the platform wins.
 
 30. CHECK: UI transitions run under 300 ms (a 180 ms select feels faster than a 400 ms one). Longer is
     for rare moments only (reward, launch) and is skippable.
-31. BAN: ease-in on entrances and exits (use ease-out); moves on screen use ease-in-out; never linear.
+31. CHECK: use the native curve for system transitions. For custom travel, ease out on entry, ease in or use a faster ease-out on exit, and ease in and out between positions. Use linear timing when brief color or opacity feedback, scrubbing, or constant speed calls for it.
 32. BAN: an entrance that starts at scale 0 or from nowhere. Start near full size (0.95) with opacity 0.
 33. CHECK: press feedback is immediate. A subtle scale can suit a touch control when motion is enabled.
     For keyboard input or reduced motion, use a visible fill, border, or other static state change.

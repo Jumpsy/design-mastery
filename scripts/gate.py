@@ -23,12 +23,64 @@ class PageStructure(HTMLParser):
         super().__init__()
         self.headings = 0
         self.images = []
+        self.inline_styles = []
 
     def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if attrs.get("style"):
+            self.inline_styles.append(attrs["style"])
         if tag == "h1":
             self.headings += 1
         if tag == "img":
-            self.images.append(dict(attrs))
+            self.images.append(attrs)
+
+
+STATIONARY_PROPERTIES = {
+    "none", "opacity", "color", "background-color", "border-color",
+    "border-top-color", "border-right-color", "border-bottom-color", "border-left-color",
+    "outline-color", "text-decoration-color", "fill", "stroke",
+}
+
+
+def stationary_transition(value):
+    """Recognize a transition explicitly limited to paint properties or opacity."""
+    value = re.sub(r"!important\s*$", "", value)
+    value = re.sub(r"(?:cubic-bezier|steps|linear)\([^()]*\)", "linear", value)
+    for entry in value.split(","):
+        properties = [
+            token for token in entry.split()
+            if not re.fullmatch(
+                r"-?(?:\d+(?:\.\d+)?|\.\d+)m?s|"
+                r"ease(?:-in|-out|-in-out)?|linear|step-start|step-end|normal|allow-discrete",
+                token,
+            )
+        ]
+        if len(properties) != 1 or properties[0] not in STATIONARY_PROPERTIES:
+            return False
+    return True
+
+
+def has_motion_with_possible_movement(css, js):
+    if re.search(r"scroll-behavior\s*:\s*smooth\b", css):
+        return True
+    if re.search(
+        r"\bbehavior\s*:\s*['\"]smooth['\"]|\b(?:gsap|scrolltrigger)\s*\.|"
+        r"\.animate\s*\(|\bstartviewtransition\s*\(",
+        js,
+    ):
+        return True
+    declarations = re.findall(
+        r"(?:^|[;{])\s*(?:-webkit-)?(transition(?:-property)?|"
+        r"animation(?:-name|-timeline)?)\s*:\s*([^;}]+)",
+        css,
+    )
+    for property_name, value in declarations:
+        if property_name.startswith("transition"):
+            if not stationary_transition(value):
+                return True
+        elif not re.fullmatch(r"(?:none|auto)\s*(?:!important)?\s*", value):
+            return True
+    return False
 
 
 def sample_mode(target, n):
@@ -284,8 +336,14 @@ def main():
     elif sizes and min(sizes) < 14: warn(f"smallest font-size is {min(sizes)}px (keep body copy at 16px+, labels at 14px+)")
 
     # motion
-    animated = re.search(r"@keyframes|animation\s*:|transition\s*:|gsap|animation-timeline", source_and_styles)
-    if animated and "prefers-reduced-motion" not in source_and_styles: fail("motion present but no prefers-reduced-motion handling")
+    inline_css = "\n".join("{" + style.lower() + "}" for style in structure.inline_styles)
+    motion_css = re.sub(r"/\*.*?\*/", "", cl + "\n" + inline_css, flags=re.S)
+    motion_js = re.sub(r"/\*.*?\*/|^\s*//[^\n]*", "", js.lower(), flags=re.S | re.M)
+    if has_motion_with_possible_movement(motion_css, motion_js):
+        if "prefers-reduced-motion" not in motion_css and "prefers-reduced-motion" not in motion_js:
+            fail("motion present but no prefers-reduced-motion handling")
+        else:
+            warn("motion handling found: verify the final state and reduced-motion behavior in the browser")
     if re.search(r"animation[^;]*infinite", cl) and not re.search(r"(pause|stop)", low):
         warn("an infinite animation exists with no pause control (needed if it runs over 5 seconds)")
 

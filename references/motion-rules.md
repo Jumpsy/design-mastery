@@ -125,13 +125,13 @@ Scale duration with distance and with rarity: small and frequent is short; big a
 | accelerate (ease-in) | 0.3, 0, 1, 0.3 | leaves quickly | exits only |
 | ease-in-expo | 0.7, 0, 0.84, 0 | gathers then goes | rare dramatic exits |
 | back-out | 0.34, 1.56, 0.64, 1 | tiny overshoot, playful | one playful element, not a system |
-| linear | none | mechanical | marquee, progress, spinners, scrubbed tweens |
+| linear | none | constant rate | marquee, progress, spinners, scrubbed tweens, brief color or opacity feedback |
 
 
 
 GSAP equivalents: power3.out near cubic-out, power4.out near quart-out, expo.out near ease-out-expo, expo.inOut for dramatic travel, "none" for linear. Prefer `autoAlpha` to `opacity` so hidden items stop catching clicks, and timelines with labels over chained `delay`.
 - BAN: browser-default `ease` or `ease-in-out` left in place on everything; ease-in on entering UI (it delays the exact moment the user watches); scale from 0 (start at 0.92 to 0.97 with opacity 0).
-- Direction: ease-out for entering and responding, ease-in for leaving, ease-in-out for moving between two on-screen positions, linear only for constant-rate motion.
+- Direction: ease-out for entering and responding, ease-in for leaving, ease-in-out for moving between two on-screen positions, linear for constant-rate motion or brief color and opacity feedback. Preserve the platform's native curve for system transitions.
 - Use no more than 2 to 3 distinct curves per project. One easing character for the whole product: snappy (150 to 250 ms, expo-out), smooth (300 to 500 ms, cubic or quart out), or springy.
 ### Springs versus curves
 - Curves have a fixed duration and are predictable; use them for most UI, reveals, and anything a designer must hand over as tokens.
@@ -307,7 +307,7 @@ Always pass `scope`; run GSAP only on the client (never during SSR); without the
 - CHECK: No layout shift from animation (CLS under 0.1); animations never delay LCP; hero image is not hidden behind an entrance.
 
 ## 6. Accessibility
-- CHECK: Every animation has a reduced-motion path. Reduced means gentler, not nothing: remove travel, scale, parallax, scrub and loops; keep opacity, color, and state feedback; keep progress and loading indicators.
+- CHECK: Provide a reduced-motion path for travel, scale, smooth scrolling, parallax, scroll-linked effects, and loops. Show the final state immediately. A brief color or opacity transition can stay if the state is available immediately and the transition neither moves content nor delays interaction. Keep progress and loading information available.
 - Pattern A (CSS, system level): apply motion in the default stylesheet and override inside `@media (prefers-reduced-motion: reduce)`, or put tokens in variables and set durations to near zero there.
 ```css
 @media (prefers-reduced-motion: reduce) {
@@ -322,7 +322,7 @@ Always pass `scope`; run GSAP only on the client (never during SSR); without the
 - CHECK: Pause, stop or hide control for anything that moves automatically for more than 5 seconds and sits beside other content (marquee, carousel, background video, ticker). Auto-rotating content also stops on focus, on hover, offscreen, and when the tab is hidden.
 - CHECK: Nothing flashes more than 3 times per second, and no large high-contrast flashing area.
 - CHECK: No motion is required to understand the content or complete a task. Final states are in the DOM, text is real text, and failure of a script leaves everything visible.
-- BAN: scroll-jacking, parallax and magnetic effects for reduced-motion users. BAN: animation on keyboard-initiated actions.
+- BAN: scroll-jacking, parallax and magnetic effects for reduced-motion users. Use immediate state and focus feedback for keyboard-initiated actions. Avoid movement that shifts the keyboard focus target.
 - Split text keeps an accessible label (SplitText `aria: 'auto'` does this). Counters keep the final number in an accessible label. Marquee duplicates are `aria-hidden`.
 
 ## 7. Motion for video and decks
@@ -392,16 +392,16 @@ Test: replace the brand name and the idea should stop making sense. If it would 
 ## 9. Motion pre-flight checklist (20)
 1. CHECK: Every animation has a named job (feedback, orientation, continuity, emphasis, delight).
 2. CHECK: Passes the delete test, or is delight at a rare moment.
-3. CHECK: Frequency decided: no motion for keyboard-driven or hundreds-a-day actions.
+3. CHECK: Frequency decided: use immediate state feedback for keyboard-driven or repeated actions.
 4. CHECK: One signature idea, repeated consistently; no more than 2 to 3 curves in the project.
 5. CHECK: Durations come from the table; exits are 60 to 70 percent of enters; product UI stays at 150 to 250 ms.
-6. CHECK: Entering uses ease-out, leaving ease-in or faster ease-out, linear only for constant-rate motion; no default `ease` left behind.
+6. CHECK: Keep native system curves. For custom travel, use ease-out on entry and ease-in or faster ease-out on exit. Use linear for constant-rate motion or brief color and opacity feedback.
 7. CHECK: Stagger is 30 to 80 ms, total under about 500 ms, and only for list-like groups.
 8. CHECK: One lead element per moment; arrival order follows hierarchy.
 9. CHECK: Only transform and opacity (plus small bounded filter, clip-path, mask effects); no layout properties animated.
 10. CHECK: will-change used only on elements about to animate; no layout thrash; no per-frame state in React.
 11. CHECK: Content is visible with no JS and with motion off; hidden start states are applied by script.
-12. CHECK: prefers-reduced-motion handled for every effect (travel, parallax, scrub, loops, video removed; opacity and state kept).
+12. CHECK: Check the page with reduced motion enabled. Travel, smooth scrolling, parallax, scrub, loops, and decorative video stop. The final state stays usable.
 13. CHECK: Anything auto-moving over 5 seconds has a pause control and stops offscreen, on focus and on hidden tabs.
 14. CHECK: Nothing flashes more than 3 times per second.
 15. CHECK: Scroll effects use scroll-driven CSS, an observer or ScrollTrigger; no window scroll listeners; at most 1 or 2 pins; refresh after layout changes.
