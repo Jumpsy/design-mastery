@@ -5,6 +5,10 @@ import os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REF = os.path.join(ROOT, "references")
 
+CHECKLIST_LINE = re.compile(
+    r"^- (\S+) :: (.*?) :: STATUS=([A-Za-z]*)\s*;\s*EVIDENCE=(.*)$"
+)
+
 CORE = ["second-gen-slop", "craft-rules", "taste-rules", "field-rules", "layout-rules",
         "type-rules", "polish-rules", "copy-rules", "color-and-ui-physiology", "ambition-rules", "recipes"]
 

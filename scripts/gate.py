@@ -9,29 +9,33 @@ read, lints the page for every mechanically checkable BAN, and exits 1 on any FA
 Exit 0 means the gate passed. A pass does not mean the design is good; it means the
 checkable rules hold and the receipt is complete. Visual review is still required.
 """
-import os, re, sys, html
+import os, re, sys, html, hashlib, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _items import code_of, required_for, items_of
+from _items import CHECKLIST_LINE, code_of, required_for, items_of
 
 fails, warns = [], []
 def fail(m): fails.append(m)
 def warn(m): warns.append(m)
 
 def sample_mode(target, n):
-    import random, json
+    import random
     if os.path.isdir(target): target = os.path.join(target, "index.html")
     folder = os.path.dirname(os.path.abspath(target))
     cp = os.path.join(folder, "DESIGN_CHECKLIST.md")
     if not os.path.exists(cp):
         print("no DESIGN_CHECKLIST.md next to the page; fill it first"); sys.exit(1)
-    rows = []
-    for l in open(cp, errors="replace"):
-        m = re.match(r"^- (\S+) :: (.*?) :: STATUS=(PASS|FIXED)\s*;\s*EVIDENCE=(.*)$", l.rstrip("\n"))
-        if m: rows.append(m.groups())
+    with open(cp, "rb") as f:
+        checklist = f.read()
+    rows = {}
+    for line in checklist.decode(errors="replace").splitlines():
+        entry = CHECKLIST_LINE.fullmatch(line)
+        if entry and entry[3] in ("PASS", "FIXED"):
+            rows[entry[1]] = entry.groups()
     if len(rows) < n:
         print(f"only {len(rows)} filled PASS/FIXED lines; fill the checklist before sampling"); sys.exit(1)
-    pick = random.sample(rows, n)
-    json.dump({"ids": [r[0] for r in pick]}, open(os.path.join(folder, ".gate_sample.json"), "w"))
+    pick = random.sample(list(rows.values()), n)
+    with open(os.path.join(folder, ".gate_sample.json"), "w") as f:
+        json.dump({"ids": [r[0] for r in pick], "checklist": hashlib.sha256(checklist).hexdigest()}, f)
     print(f"CLAIM AUDIT SAMPLE ({n} claims). Review each line against the page, independently if available. Record what confirms or contradicts each claim.\n")
     for iid, rule, st, ev in pick:
         print(f"- {iid} :: {rule[:150]} :: {st} ; {ev[:220]}")
@@ -73,20 +77,26 @@ def main():
         fail("DESIGN_CHECKLIST.md is missing (run: python3 -I scripts/checklist.py <index.html>, then fill every line)")
     else:
         lines = {}
-        for l in open(cp, errors="replace"):
-            m = re.match(r"^- (\S+) ::.*?:: STATUS=([A-Za-z]*)\s*;\s*EVIDENCE=(.*)$", l.rstrip("\n"))
-            if m: lines[m.group(1)] = (m.group(2).upper(), m.group(3).strip())
+        with open(cp, "rb") as f:
+            checklist = f.read()
+        for line in checklist.decode(errors="replace").splitlines():
+            entry = CHECKLIST_LINE.fullmatch(line)
+            if entry:
+                if entry[1] in lines:
+                    fail(f"duplicate checklist rule: {entry[1]}")
+                lines[entry[1]] = (entry[2], entry[3].upper(), entry[4].strip())
         page_all = src + "\n" + css_extra
         n_total = n_pass = n_anch = n_na = n_fixed = 0
         ev_count = {}
         anchor_count = {}
         short = []
-        missing, blank, weak, fake = [], [], [], []
+        missing, stale, blank, weak, fake = [], [], [], [], []
         for name in required:
-            for iid, _t in items_of(name):
+            for iid, current in items_of(name):
                 n_total += 1
                 if iid not in lines: missing.append(iid); continue
-                st, ev = lines[iid]
+                rule, st, ev = lines[iid]
+                if rule != current: stale.append(iid); continue
                 if st not in ("PASS", "FIXED", "NA"): blank.append(iid); continue
                 if len(ev.split()) < 4: weak.append(iid); continue
                 ev_count[ev] = ev_count.get(ev, 0) + 1
@@ -106,6 +116,7 @@ def main():
                     elif not anchors and ev.lower().startswith("seen:") and not re.search(r"390|768|1280", ev):
                         weak.append(iid + " ('seen:' evidence must name a width: 390, 768 or 1280)")
         if missing: fail(f"{len(missing)} rules are missing from DESIGN_CHECKLIST.md (rerun checklist.py): " + ", ".join(missing[:6]) + (" ..." if len(missing) > 6 else ""))
+        if stale: fail("checklist rule text changed; regenerate and review: " + ", ".join(stale[:6]))
         if blank: fail(f"{len(blank)} rules have no STATUS (PASS, FIXED or NA): " + ", ".join(blank[:6]) + (" ..." if len(blank) > 6 else ""))
         if weak: fail(f"{len(weak)} rules have weak evidence (4+ words; PASS must quote a real `snippet` or start with 'seen:' and a width): " + ", ".join(weak[:5]) + (" ..." if len(weak) > 5 else ""))
         if fake: fail(f"{len(fake)} evidence snippets are not in the page (fabricated or stale): " + "; ".join(fake[:4]))
@@ -150,12 +161,22 @@ def main():
         for axis in ["ground", "display", "accent", "hero", "section", "device"]:
             if dt and axis not in dt:
                 fail(f"Default Test is missing the axis '{axis}'")
-        import json
         sp = os.path.join(folder, ".gate_sample.json")
         if not os.path.exists(sp):
             fail("claim audit missing: run  python3 -I scripts/gate.py --sample <index.html> 25  after filling the checklist, check those claims and record how they were reviewed")
         else:
-            ids = json.load(open(sp)).get("ids", [])
+            try:
+                with open(sp) as f:
+                    sample = json.load(f)
+            except (OSError, ValueError):
+                sample = {}
+            if not isinstance(sample, dict):
+                sample = {}
+            ids = sample.get("ids", [])
+            if not isinstance(ids, list) or not all(isinstance(i, str) for i in ids):
+                ids = []
+            if not os.path.exists(cp) or sample.get("checklist") != hashlib.sha256(checklist).hexdigest():
+                fail("claim audit sample is stale or invalid; draw a new sample after checklist edits")
             cm = re.search(r"## claim audit[^\n]*\n(.*?)(?=\n## |\Z)", receipt, flags=re.I | re.S)
             cbody = cm.group(1) if cm else ""
             if not cm: fail("receipt has no '## Claim audit' section")
