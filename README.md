@@ -1,100 +1,52 @@
 # Design Mastery
 
-A Claude Code skill for producing genuinely considered design output — brand, UI,
-motion, typography, illustration, and front-end craft — with zero AI-slop tells. It
-loads a dense, researched ruleset (`SKILL.md`) plus a large reference library: an
-anti-slop checklist, a category-specific pattern library, 86 real brand design-token
-teardowns, an AI-generated-imagery guide, and Remotion guidance for programmatic video.
+**A design rulebook and review workflow for Claude Code.** Use it to plan a visual direction, build an interface, and check the result against explicit rules for layout, typography, accessibility, and motion.
 
-Install by dropping this repo's contents into `~/.claude/skills/design-mastery/`.
+[Install](#install) · [See the work](#showcase) · [Read the rules](SKILL.md) · [Contribute](#contribute)
 
-**Getting the repo:** on GitHub, use the green **Code** button → **Download ZIP** (no git
-needed), or `git clone` the repo URL. Unzip/move it so its contents land directly inside
-`~/.claude/skills/design-mastery/` (i.e. `SKILL.md` and `companion-skills/` should be
-directly inside that folder, not nested one level deeper).
+[![E-commerce dashboard with revenue trends, order totals, and recent activity](showcase/dashboard-ecommerce.png)](benchmarks/outputs_v4_validation/07-dashboard-ecommerce/)
 
-It bundles the Apache-2.0 companion skills `frontend-design`, `canvas-design`,
-`theme-factory`, `web-artifacts-builder`, `webapp-testing` and `algorithmic-art`; other
-useful skills are listed in `COMPANIONS.md`. Nothing else is required.
+## Install
 
-## It gets smarter the more people use it
+With Git, Python 3, and Claude Code available, clone the skill into your Claude Code skills directory.
 
-After a design task, Claude can submit one short, general lesson back to this repo as a
-pull request **from your own GitHub account**. This is strictly opt-in: Claude asks once; after that every
-design task contributes automatically, and you see the exact text, and you can turn it off with `bash scripts/contribute.sh --deny`.
-Submissions are validated by an Action and quarantined in `learnings/inbox/`; a
-workflow auto-promotes any lesson that 3+ different users independently submit into `learnings/curated.md`, which every install pulls
-automatically (`scripts/update.sh`). See `learnings/CONTRIBUTING.md`. Install with
-`git clone` (not ZIP) for automatic updates.
+```sh
+mkdir -p ~/.claude/skills
+git clone https://github.com/Jumpsy/design-mastery.git ~/.claude/skills/design-mastery
+```
 
-## Legal
+Start a new Claude Code session and try this with a screenshot or an existing project.
 
-MIT licensed (see `LICENSE`); third-party material in `THIRD_PARTY_NOTICES.md`. Provided
-"as is", without warranty. Not affiliated with any brand mentioned. Submissions are CC0.
+> Use design-mastery to review this dashboard. Check keyboard navigation, empty states, and visual hierarchy. Show me the issues and propose a design direction before editing.
 
-## What it's for
-
-Point Claude at a screenshot, a URL, or a blank page and ask for a landing page,
-product UI, dashboard, mobile screen, brand identity, poster, package, or deck — this
-skill makes it check its own plan and output against a hard anti-slop checklist before
-calling anything done, instead of defaulting to the generic gradient-hero,
-three-icon-feature-grid, purple-and-black output every LLM converges on without it.
-
-## Output samples
-
-Rendered directly from the benchmark corpus in `benchmarks/outputs_v4_validation/`
-via Playwright — real HTML/CSS built by this skill, not mockups.
-
-### Web landing page
-
-![Web landing hero](showcase/landing-hero.png)
-
-### Pricing page
-
-![Pricing page](showcase/pricing.png)
-
-### Dashboard (e-commerce)
-
-![Dashboard e-commerce](showcase/dashboard-ecommerce.png)
-
-### Dashboard (uptime monitoring)
-
-![Dashboard uptime](showcase/dashboard-uptime.png)
-
-### Mobile onboarding
-
-<img src="showcase/mobile-onboarding.png" alt="Mobile onboarding" width="360">
-
-### Brand identity (kids edtech)
-
-![Branding kids edtech](showcase/branding-coffee.png)
-
-### Poster (concert)
-
-<img src="showcase/poster-concert.png" alt="Poster concert" width="500">
-
-### Presentation deck
-
-![Presentation pitch](showcase/presentation-pitch.png)
+You can also download the ZIP from GitHub and unpack it so `SKILL.md` sits directly inside `~/.claude/skills/design-mastery/`. For Git installs, update with `git -C ~/.claude/skills/design-mastery pull --ff-only`. To expose the bundled companions as standalone Claude Code skills, see the [companion guide](COMPANIONS.md).
 
 ## How it works
 
-1. **`SKILL.md`** — the main ruleset: a plan gate that has to pass before any code gets
-   written, an anti-slop checklist, motion/imagery direction (including when to
-   proactively suggest AI-generated imagery to a client instead of stock photography,
-   and when to reach for Remotion for actual rendered video), a reference pattern
-   library pointer, and an 8-category convergence-loop rubric for self-grading output
-   against real accessibility/interaction/consistency defects before calling it done.
-2. **`references/`** — the depth layer: per-category design principles (web, product
-   UI, mobile, dashboards, branding, logos, posters, packaging, decks), 86 real brand
-   `DESIGN.md` teardowns (Stripe, Linear, Apple, Notion, and more), a catalog of
-   AI-generated-component "tells" (fake terminals, fabricated testimonials, generic
-   bento grids), and process notes on how real design orgs actually critique and ship.
-3. **`benchmarks/`** — validation corpus: 24 task categories run through the skill,
-   self-critiqued, and graded against a material-defect rubric (WCAG contrast/target
-   size, broken keyboard interaction, fake/dishonest UI state, dead CSS tokens,
-   hardcoded values duplicating design tokens, internal inconsistency) across iterative
-   convergence rounds.
+| Stage | What the skill does |
+| --- | --- |
+| Plan | Chooses a visual direction, checks it for generic patterns, and selects rules for the task. |
+| Build | Applies those rules to the layout, type, color, imagery, accessibility, and interaction. |
+| Review | Requires a rule checklist and evidence receipt for web builds. The Python delivery gate checks the submitted evidence and runs automated page checks. A screenshot review covers visual judgment. |
 
-See `SKILL.md` for the full ruleset and `references/reference-library-notes.md` for the
-reference library index.
+Start with the [skill rulebook](SKILL.md), browse the [reference library](references/reference-library-notes.md), or read the [app UX and motion rules](references/app-ux-and-motion-rules.md). The reference library includes 86 brand design-token teardowns.
+
+## Showcase
+
+These screenshots were rendered from the repository’s HTML benchmark outputs. Each preview links to its source directory.
+
+| Landing page | Uptime dashboard |
+| --- | --- |
+| [![Landing page hero](showcase/landing-hero.png)](benchmarks/outputs_v4_validation/01-web-landing-hero/) | [![Uptime dashboard](showcase/dashboard-uptime.png)](benchmarks/outputs_v4_validation/08-dashboard-uptime/) |
+| **Pricing page** | **Pitch deck** |
+| [![Pricing page and plan comparison](showcase/pricing.png)](benchmarks/outputs_v4_validation/02-web-pricing/) | [![Pitch deck cover](showcase/presentation-pitch.png)](benchmarks/outputs_v4_validation/24-presentation-pitch/) |
+
+See the [full gallery](showcase/), [benchmark tasks](BENCHMARK_TASKS.md), and [validation outputs](benchmarks/outputs_v4_validation/).
+
+## Contribute
+
+If a rule misses a real defect or a check flags good output, [open an issue](https://github.com/Jumpsy/design-mastery/issues/new) with the rule or surface involved, a minimal example, and what you expected.
+
+The skill also supports opt-in community lessons. After consent, it can prepare and submit a general design lesson as a public PR from your GitHub account. Submissions go through local privacy checks and GitHub validation. Opt out with `bash scripts/contribute.sh --deny`. See [how lessons are handled](learnings/CONTRIBUTING.md).
+
+[MIT License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Security policy](SECURITY.md)
