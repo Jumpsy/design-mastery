@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cool checkbox / checkmark (input, by PriyanshuGupta28)</title>
+<!-- slopless-component id=uv-priyanshugupta28-b401a category=inputs license=MIT source=Uiverse (galaxy) url=https://github.com/uiverse-io/galaxy/blob/main/Checkboxes/PriyanshuGupta28_silent-rabbit-98.html copyright="Copyright (c) 2023 Uiverse.io; element authors per item" author=PriyanshuGupta28 -->
+<link rel="stylesheet" href="../slopless-ui.css">
+<script>if(location.hash==="#dark")document.documentElement.classList.add("dark")</script>
+<style>
+@scope (.uv) {
+.input[type="checkbox"] {
+  display: none;
+}
+
+
+  
+.custom-checkbox {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #333;
+  border-radius: 4px;
+  position: relative;
+  cursor: pointer;
+}
+
+  
+.custom-checkbox::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  background-color: #333;
+  border-radius: 2px;
+  opacity: 0;
+}
+
+  
+.input[type="checkbox"]:checked + .custom-checkbox::after {
+  opacity: 1;
+}
+}
+</style>
+</head>
+<body class="grid min-h-screen place-items-center p-8">
+<div class="uv">
+<label>
+    <input type="checkbox" class="input">
+    <span class="custom-checkbox"></span>
+  </label>
+</div>
+</body>
+</html>

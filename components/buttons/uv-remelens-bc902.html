@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Light / windows11 (button, by Remelens)</title>
+<!-- slopless-component id=uv-remelens-bc902 category=buttons license=MIT source=Uiverse (galaxy) url=https://github.com/uiverse-io/galaxy/blob/main/Buttons/Remelens_tasty-bobcat-17.html copyright="Copyright (c) 2023 Uiverse.io; element authors per item" author=Remelens -->
+<link rel="stylesheet" href="../slopless-ui.css">
+<script>if(location.hash==="#dark")document.documentElement.classList.add("dark")</script>
+<style>
+@scope (.uv) {
+.button {
+  display: inline-block;
+  text-align: center;
+  border: 0.9px solid #aaa;
+  border-radius: 2.5px;
+  background: #fff;
+  cursor: pointer;
+  color: #000;
+  min-width: 80px;
+  padding: 4px 0;
+  margin: 0 5px;
+  line-height: 20px;
+  transition: all 0.2s;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  font-family: Menlo, Monaco, Consolas, "Lucida Console", "Ubuntu Mono",
+    "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", "SimHei";
+}
+.button:hover {
+  border-color: #0078d4;
+  background: #e0eef9;
+  transition: all 0.2s;
+}
+.button:active {
+  border-color: #005499;
+  background: #cce4f7;
+  transition: all 0.2s;
+}
+}
+</style>
+</head>
+<body class="grid min-h-screen place-items-center p-8">
+<div class="uv">
+<button class="button">Button</button>
+</div>
+</body>
+</html>

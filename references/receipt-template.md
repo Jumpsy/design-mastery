@@ -13,6 +13,8 @@ proves each rule file was read; the checklist proves each individual rule was ap
 One line per required file. The code is the last line of that file. The "applied" text must
 say, in 8 or more words, what you did on THIS page because of that file.
 
+- skill-md: <code> | read this whole SKILL.md to its last line, every time (code is at the very end)
+- restraint-and-defect-sweep: <code> | applied: <what you changed or avoided because of it>
 - second-gen-slop: <code> | applied: <what you changed or avoided because of it>
 - craft-rules: <code> | applied: ...
 - taste-rules: <code> | applied: ...

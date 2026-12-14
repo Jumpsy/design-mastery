@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Input (input, by alexruix)</title>
+<!-- slopless-component id=uv-alexruix-ae4dc category=inputs license=MIT source=Uiverse (galaxy) url=https://github.com/uiverse-io/galaxy/blob/main/Inputs/alexruix_fat-vampirebat-55.html copyright="Copyright (c) 2023 Uiverse.io; element authors per item" author=alexruix -->
+<link rel="stylesheet" href="../slopless-ui.css">
+<script>if(location.hash==="#dark")document.documentElement.classList.add("dark")</script>
+<style>
+@scope (.uv) {
+.input {
+ line-height: 28px;
+ border: 2px solid transparent;
+ border-bottom-color: #777;
+ padding: .2rem 0;
+ outline: none;
+ background-color: transparent;
+ color: #0d0c22;
+ transition: .3s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.input:focus, input:hover {
+ outline: none;
+ padding: .2rem 1rem;
+ border-radius: 1rem;
+ border-color: #7a9cc6;
+}
+
+.input::placeholder {
+ color: #777;
+}
+
+.input:focus::placeholder {
+ opacity: 0;
+ transition: opacity .3s;
+}
+}
+</style>
+</head>
+<body class="grid min-h-screen place-items-center p-8">
+<div class="uv">
+<input placeholder="Username" type="text" class="input" required="" aria-label="Username">
+</div>
+</body>
+</html>

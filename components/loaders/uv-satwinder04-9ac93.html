@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loader (loader, by Satwinder04)</title>
+<!-- slopless-component id=uv-satwinder04-9ac93 category=loaders license=MIT source=Uiverse (galaxy) url=https://github.com/uiverse-io/galaxy/blob/main/loaders/Satwinder04_afraid-treefrog-79.html copyright="Copyright (c) 2023 Uiverse.io; element authors per item" author=Satwinder04 -->
+<link rel="stylesheet" href="../slopless-ui.css">
+<script>if(location.hash==="#dark")document.documentElement.classList.add("dark")</script>
+<style>
+@scope (.uv) {
+.loader {
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.loader-text {
+  font-size: 24px;
+  color: rgb(0, 0, 0);
+  margin-bottom: 20px;
+  align-self: center;
+}
+
+.loader-bar {
+  width: 30%;
+  height: 10px;
+  border-radius: 5px;
+  background-color: rgb(0, 0, 0);
+  animation: uv9ac93-loader-bar-animation 2s ease-in-out infinite;
+}
+
+@keyframes uv9ac93-loader-bar-animation {
+  0% {
+    
+    transform: translateX(-100%);
+  }
+
+  50% {
+    
+    transform: translateX(100%);
+  }
+
+  100% {
+    
+    transform: translateX(-100%);
+  }
+}
+}
+</style>
+</head>
+<body class="grid min-h-screen place-items-center p-8">
+<div class="uv">
+<div class="loader">
+  <div class="loader-text">Loading...</div>
+  <div class="loader-bar"></div>
+</div>
+</div>
+</body>
+</html>

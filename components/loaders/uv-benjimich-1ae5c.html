@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Color (loader, by benjimich)</title>
+<!-- slopless-component id=uv-benjimich-1ae5c category=loaders license=MIT source=Uiverse (galaxy) url=https://github.com/uiverse-io/galaxy/blob/main/loaders/benjimich_shy-newt-25.html copyright="Copyright (c) 2023 Uiverse.io; element authors per item" author=benjimich -->
+<link rel="stylesheet" href="../slopless-ui.css">
+<script>if(location.hash==="#dark")document.documentElement.classList.add("dark")</script>
+<style>
+@scope (.uv) {
+.loader {
+  width: 200px;
+  height: 10px;
+  background: #004643;
+  border-radius: 50px;
+  overflow: hidden;
+}
+
+.inner_loader {
+  width: 60%;
+  height: 100%;
+  background: #f9bc60;
+  border-radius: 50px;
+  animation: uv1ae5c-moveLeftRight 3s ease-in-out infinite;
+}
+
+@keyframes uv1ae5c-moveLeftRight {
+  0% {
+    transform: translateX(calc(-100% + 10px));
+  }
+
+  50% {
+    transform: translateX(calc(200px - 10px));
+  }
+
+  100% {
+    transform: translateX(calc(-100% + 10px));
+  }
+}
+}
+</style>
+</head>
+<body class="grid min-h-screen place-items-center p-8">
+<div class="uv">
+<div class="loader">
+  <div class="inner_loader"></div>
+</div>
+</div>
+</body>
+</html>

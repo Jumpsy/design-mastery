@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simple / form / hover (input, by bedirhan-arslan)</title>
+<!-- slopless-component id=uv-bedirhan-arslan-f4983 category=inputs license=MIT source=Uiverse (galaxy) url=https://github.com/uiverse-io/galaxy/blob/main/Inputs/bedirhan-arslan_stale-fly-98.html copyright="Copyright (c) 2023 Uiverse.io; element authors per item" author=bedirhan-arslan -->
+<link rel="stylesheet" href="../slopless-ui.css">
+<script>if(location.hash==="#dark")document.documentElement.classList.add("dark")</script>
+<style>
+@scope (.uv) {
+.formField {
+  margin: 10px;
+  position: relative;
+}
+
+.formField input {
+  padding: 10px 15px;
+  outline: none;
+  border: none;
+  border-radius: 5px;
+  background-color: #f1f1f1;
+  color: #333;
+  font-size: 16px;
+  font-weight: 550;
+  transition: 0.3s ease-in-out;
+  box-shadow: 0 0 0 5px transparent;
+}
+
+.formField input:hover,
+.formField input:focus {
+  box-shadow: 0 0 0 2px #333;
+}
+
+.formField span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 8px 15px;
+  color: #333;
+  font-size: 16px;
+  font-weight: 600;
+  transition: 0.3s ease-in-out;
+  pointer-events: none;
+}
+
+.formField input:focus + span,
+.formField input:valid + span {
+  transform: translateY(-32px) translateX(-5px) scale(0.95);
+  transition: 0.3s ease-in-out;
+}
+}
+</style>
+</head>
+<body class="grid min-h-screen place-items-center p-8">
+<div class="uv">
+<form class="formField">
+  <input required="" type="text" aria-label="Stale Fly 98">
+  <span>Placeholder</span>
+</form>
+</div>
+</body>
+</html>

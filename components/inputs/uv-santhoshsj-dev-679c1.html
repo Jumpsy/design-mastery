@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simple / material design / animated (input, by SanthoshSJ-Dev)</title>
+<!-- slopless-component id=uv-santhoshsj-dev-679c1 category=inputs license=MIT source=Uiverse (galaxy) url=https://github.com/uiverse-io/galaxy/blob/main/Inputs/SanthoshSJ-Dev_mean-wolverine-8.html copyright="Copyright (c) 2023 Uiverse.io; element authors per item" author=SanthoshSJ-Dev -->
+<link rel="stylesheet" href="../slopless-ui.css">
+<script>if(location.hash==="#dark")document.documentElement.classList.add("dark")</script>
+<style>
+@scope (.uv) {
+.input-wrapper {
+  position: relative;
+  width: 200px;
+  margin: 50px auto;
+}
+
+.input-box {
+  font-size: 16px;
+  padding: 10px 0;
+  border: none;
+  border-bottom: 2px solid #ccc;
+  color: #08AEEA;
+  width: 100%;
+  background-color: transparent;
+  transition: border-color 0.3s ease-in-out;
+}
+
+.underline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #08AEEA;
+  transform: scaleX(0);
+  transition: transform 0.3s ease-in-out;
+}
+
+.input-box:focus {
+  border-color: #08AEEA;
+  outline: none;
+}
+
+.input-box:focus + .underline {
+  transform: scaleX(1);
+}
+}
+</style>
+</head>
+<body class="grid min-h-screen place-items-center p-8">
+<div class="uv">
+<div class="input-wrapper">
+  <input class="input-box" type="text" placeholder="Enter your text" aria-label="Enter your text">
+  <span class="underline"></span>
+</div>
+</div>
+</body>
+</html>

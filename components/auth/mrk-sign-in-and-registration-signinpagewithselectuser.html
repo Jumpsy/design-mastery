@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign In Page With Select User</title>
+<!-- slopless-component id=mrk-sign-in-and-registration-signinpagewithselectuser category=auth license=MIT source=Meraki UI url=https://github.com/merakiui/merakiui/tree/main/components/sign-in-and-registration copyright="Copyright (c) 2021 Khatab Wedaa" -->
+<link rel="stylesheet" href="../slopless-ui.css">
+<script>if(location.hash==="#dark")document.documentElement.classList.add("dark")</script>
+</head>
+<body>
+<section class="bg-white dark:bg-gray-900">
+    <div class="container flex flex-col items-center justify-center min-h-screen px-6 mx-auto">
+        <div class="flex justify-center mx-auto">
+            <img class="w-auto h-7 sm:h-8" src="../placeholder.svg" alt="">
+        </div>
+
+        <h1 class="mt-4 text-2xl font-semibold tracking-wide text-center text-gray-800 capitalize md:text-3xl dark:text-white">
+            welcome Back
+        </h1>
+
+        <div class="flex items-center mt-6">
+            <p class="text-gray-500 dark:text-gray-400">continue as</p>
+
+            <div class="flex items-center mx-2">
+                <img class="object-cover w-8 h-8 mx-1 rounded-full" src="../placeholder.svg" alt="">
+                <span class="mx-1 text-gray-800 dark:text-white">Ana Williams...</span>
+            </div>
+
+            <button class="text-blue-500 dark:text-blue-400 focus:outline-hidden hover:underline">change</button>
+        </div>
+
+        <div class="w-full max-w-md mx-auto mt-6">
+            <form>
+                <div>
+                    <label class="block mb-2 text-sm text-gray-600 dark:text-gray-200">Password</label>
+                    <input type="password" placeholder="Enter your password" class="block w-full px-5 py-3 mt-2 text-gray-700 placeholder:text-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder:text-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400/40 focus:outline-hidden focus:ring-3" />
+                </div>
+
+                <a href="#" class="inline-block mt-4 text-blue-500 capitalize hover:underline dark:text-blue-400">
+                    reset password?
+                </a>
+
+                <button class="w-full px-6 py-3 mt-4 text-sm font-medium tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-hidden focus:ring-3 focus:ring-blue-300/50">
+                    “Continue”
+                </button>
+
+                <div class="mt-6 text-center">
+                    <a href="#" class="text-sm text-blue-500 hover:underline dark:text-blue-400">
+                        Don’t have an account yet? Sign up
+                    </a>
+                </div>
+
+                <p class="mt-6 text-gray-500 dark:text-gray-400">
+                    By clicking “Continue” above, you acknowledge that you have read and
+                    understood, and agree to Our <a href="#" class="text-gray-700 dark:text-white">Term & Conditions</a>
+                    and<a href="#" class="text-gray-700 dark:text-white"> Privacy Policy.</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</section>
+</body>
+</html>

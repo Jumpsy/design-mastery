@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loader (loader, by coding-masala)</title>
+<!-- slopless-component id=uv-coding-masala-9a76d category=loaders license=MIT source=Uiverse (galaxy) url=https://github.com/uiverse-io/galaxy/blob/main/loaders/coding-masala_shaggy-vampirebat-38.html copyright="Copyright (c) 2023 Uiverse.io; element authors per item" author=coding-masala -->
+<link rel="stylesheet" href="../slopless-ui.css">
+<script>if(location.hash==="#dark")document.documentElement.classList.add("dark")</script>
+<style>
+@scope (.uv) {
+.loader {
+  display: flex;
+  justify-content: center;
+}
+
+.loader-bar {
+  width: 4px;
+  height: 18px;
+  margin: 0 8px;
+  border-radius: 4px;
+  animation: uv9a76d-loading_3194 1s ease-in-out infinite;
+  background-color: #333;
+}
+
+@keyframes uv9a76d-loading_3194 {
+  0% {
+    transform: scale(1);
+  }
+
+  20% {
+    transform: scaleY(3);
+  }
+
+  40% {
+    transform: scale(1);
+  }
+}
+}
+</style>
+</head>
+<body class="grid min-h-screen place-items-center p-8">
+<div class="uv">
+<div class="loader">
+  <div class="loader-bar"></div>
+  <div class="loader-bar"></div>
+  <div class="loader-bar"></div>
+  <div class="loader-bar"></div>
+</div>
+</div>
+</body>
+</html>

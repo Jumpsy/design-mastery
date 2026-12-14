@@ -38,7 +38,7 @@ python3 scripts/build_taste_quiz.py          # writes ~/.slopless/taste-quiz.htm
   `references/taste-quiz.html` (kept unchanged).
 
 ## When to run it
-- Before the first design task, if `~/.slopless/taste.md` does not exist.
+- Every time, before the first design task of a session: ask "new quiz / use my saved taste / skip" and never start it silently.
 - Again when the user says "retake the quiz", "my taste changed", or "redo my taste".
 - Never block urgent work: if the user says "skip the quiz", use the defaults and say so.
 

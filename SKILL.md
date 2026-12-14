@@ -5,8 +5,10 @@ description: Design director for ANY design task (websites, apps, decks, brand, 
 
 # Slopless
 
-> **HARD STOP, read before anything else.** For any page or screen you build, you may NOT reply "done"
-> until you have: read every required rule file (section 0.3, including `references/ambition-rules.md`
+> **HARD STOP, read before anything else.** Read this ENTIRE file, top to the last line, every single time
+> before you design anything (never from memory, never skim, never rely on a previous session). Its last line
+> holds a receipt code you must copy into the receipt (`skill-md: <code>`). For any page or screen you build,
+> you may NOT reply "done" until you have: read every required rule file (section 0.3, including `references/ambition-rules.md`
 > and `references/recipes.md`), built from 5 to 7 recipes, run `scripts/checklist.py` and filled every
 > line, written `DESIGN_RECEIPT.md`, had a fresh reviewer score it 4+ on all five axes, and made
 > `python3 -I scripts/gate.py <index.html>` print GATE PASSED. Details are in section 0.4. If you skip
@@ -24,8 +26,12 @@ For motion-design and presentation/deck-craft principles, also see
 
 ## 0.0 Taste quiz — know the user before you design
 
-If `~/.slopless/taste.md` does not exist (or the user says "retake my taste"), run the rating
-session **before the first design task**:
+**Every time, before the first design task of a session, ask** (never start the quiz silently):
+"Want to take the taste quiz? (new quiz / use my saved taste / skip)". If `~/.slopless/taste.md` does not
+exist, drop "use my saved taste". "Skip" = design normally with the defaults and don't ask again that
+session; they can say "take the taste quiz" any time. "Use my saved taste" = read `taste.md` and design
+from it. "New quiz" (or the user says "retake my taste") = run the rating session **before the first
+design task**:
 1. Ask: "How many things can I give you to rate: 10, 20, 100 or 200?" (about 2 / 4 / 15 / 30 min; 200 is
    recommended and the default; they can stop early and add "+50 more" batches).
 2. Start `python3 scripts/serve_taste_quiz.py --count N` in the background (localhost page of real site
@@ -37,7 +43,7 @@ session **before the first design task**:
    `~/.slopless/taste.md`.
 4. Fallback with no Chrome: private artifact of the static page, user pastes the profile back, save it verbatim.
 
-If `taste.md` exists, read it and design from it: use its `## Design tokens` (palette, type scale, radii,
+When using a saved `taste.md`, design from it: use its `## Design tokens` (palette, type scale, radii,
 spacing, borders/shadows, motion) for every open choice and obey its `avoid` line; apply the axis
 profile for the rest. Full steps, timings and limits: `references/taste-quiz.md`. The profile never
 overrides accessibility, the anti-slop rules, or the delivery gate.
@@ -578,6 +584,14 @@ found by scanning `node_modules`, not the earlier stray 42-repo GitHub clone-lis
 which was never actually installed anywhere). Check it before introducing a new UI
 library into one of this machine's existing React projects.
 
+## 3.9 Bundled components (1,000+ MIT snippets, zero install)
+
+When a task needs a standard block (navbar, hero, pricing, form, table, modal, tabs, toast, footer, auth, settings, chart shell...), search `components/` before hand-writing it:
+`python3 scripts/find_component.py <keywords> --taste` (ranks by `~/.slopless/taste.md`; `--show ID` prints the snippet; `components/PREVIEW.html` is a visual gallery).
+Copy the `<body>` markup, link `components/slopless-ui.css`, and re-theme with `find_component.py --theme --taste` (CSS variables, dark via `class="dark"`). A component is a starting point:
+never ship one unmodified if it conflicts with the plan gate, the taste profile or the anti-slop checklist (replace lorem copy and placeholder images, cut the generic parts), and still run `scripts/gate.py`.
+Details, counts and limits: `components/README.md`; licenses: `THIRD_PARTY_NOTICES.md`.
+
 `references/github-design-corpus-analysis.md` documents a real, verified analysis of
 41,031 individually open-source (MIT/Apache/ISC/CC0), permissively-licensed icon assets
 shallow-cloned directly from GitHub (Phosphor, Tabler, Material Design, Simple Icons,
@@ -887,3 +901,7 @@ that section wasn't followed and the task isn't done yet.
   not just a first draft. Treat "the user didn't explicitly say run the convergence
   loop" as insufficient reason to skip it if the task's stakes call for it; when in
   doubt, ask rather than silently defaulting to a single unchecked pass.
+
+---
+Receipt code: slopless-5271
+(Copy this exact code into DESIGN_RECEIPT.md on a line starting with `skill-md:`. It proves you read this whole file to the end, every time, before designing.)

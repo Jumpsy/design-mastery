@@ -100,3 +100,43 @@ via Playwright — real HTML/CSS built by this skill, not mockups.
 
 See `SKILL.md` for the full ruleset and `references/reference-library-notes.md` for the
 reference library index.
+
+
+---
+
+## Bundled UI components (`components/`)
+
+All components are MIT licensed (verified against each repository's LICENSE file and the GitHub license API on 2026-12-14),
+or original work by Slopless contributors (MIT, see `LICENSE`). Each component file carries its source, license, URL and
+copyright in a `slopless-component` HTML comment and in `components/index.json`.
+
+| Source | License | Copyright | URL | Items |
+|---|---|---|---|---|
+| HyperUI | MIT | Copyright (c) Mark Mead | https://github.com/markmead/hyperui | 319 |
+| Meraki UI | MIT | Copyright (c) 2021 Khatab Wedaa | https://github.com/merakiui/merakiui | 201 |
+| Flowbite (open-source docs examples only) | MIT | Copyright (c) 2023 Bergside Inc. | https://github.com/themesberg/flowbite | 420 |
+| Uiverse Galaxy (elements by individual authors; author named in each file) | MIT | Copyright (c) 2023 Uiverse.io | https://github.com/uiverse-io/galaxy | 106 |
+| Slopless originals | MIT | Slopless contributors | this repository | 20 |
+
+Also used while building: Tailwind CSS v4 and `@tailwindcss/forms` (MIT, Tailwind Labs) to compile the shared stylesheet;
+Flowbite's default theme tokens (MIT) are folded into `components/slopless-ui.css`; the inline icons inside HyperUI, Meraki UI and Flowbite
+snippets are Heroicons / Flowbite Icons (both MIT).
+
+Changes made to third-party snippets: markup copied from the upstream preview pages / docs; `<script>` CDN tags, external image and link URLs removed
+(images point to `components/placeholder.svg`); HyperUI dark variants used where they exist (superset of the light markup); Meraki UI Tailwind v3 class names
+converted to v4 names; Flowbite examples that need its JS bundle were kept only when `slopless-ui.js` (original) can drive them; Uiverse CSS was scoped
+with `@scope (.uv)`, keyframes renamed, bare form controls given an `aria-label`. Items with emoji, purple/pink gradients, neon glow, or external
+dependencies were dropped.
+
+Deliberately NOT included: Tailwind UI / Tailwind Plus, Flowbite Blocks / Pro, Preline (its LICENSE is a dual "MIT + Preline UI Fair Use License", unclear for
+redistribution), anything scraped from sites without a license file.
+
+### MIT License text (applies to each source above, with its own copyright line)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"),
+to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

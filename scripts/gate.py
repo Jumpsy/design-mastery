@@ -148,6 +148,14 @@ def main():
     else:
         receipt = open(rp, errors="replace").read()
     rl = receipt.lower()
+    # ---------- whole-skill read proof (SKILL.md + restraint sweep) ----------
+    for label, path in (("skill-md", os.path.join(ROOT, "SKILL.md")),
+                        ("restraint-and-defect-sweep", os.path.join(REF, "restraint-and-defect-sweep.md"))):
+        if not os.path.exists(path): continue
+        cm_ = re.findall(r"Receipt code:\s*([a-z0-9]+-\d{4})", open(path, errors="replace").read())
+        if not cm_: continue
+        if not re.search(re.escape(label) + r"[^\n]*" + re.escape(cm_[-1]), receipt, flags=re.I):
+            fail(f"receipt does not show you read the whole of {label} (missing line '{label}: {cm_[-1]}'); read it to the end every time")
     for name in required:
         c = code_of(name)
         if not c:

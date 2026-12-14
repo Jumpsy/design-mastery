@@ -36,3 +36,6 @@ Run after the last edit and BEFORE the final screenshot is accepted. Screenshot 
 8. Type: at most 2 families, no clashing pairings, no condensed fallback, headings not cramped (line-height >= 1.05, no touching lines).
 9. Both viewports show the same content hierarchy; mobile is composed, not just squeezed.
 Optional quick script check (Playwright): for each element, flag `el.scrollWidth > el.clientWidth` with overflow visible/hidden, and any element whose bounding box right edge exceeds the viewport width.
+
+Receipt code: sweep-3946
+(Copy this exact code into DESIGN_RECEIPT.md next to this file's name. It proves the file was read to the end.)

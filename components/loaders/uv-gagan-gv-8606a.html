@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animation / progress / smooth (loader, by gagan-gv)</title>
+<!-- slopless-component id=uv-gagan-gv-8606a category=loaders license=MIT source=Uiverse (galaxy) url=https://github.com/uiverse-io/galaxy/blob/main/loaders/gagan-gv_yellow-panther-46.html copyright="Copyright (c) 2023 Uiverse.io; element authors per item" author=gagan-gv -->
+<link rel="stylesheet" href="../slopless-ui.css">
+<script>if(location.hash==="#dark")document.documentElement.classList.add("dark")</script>
+<style>
+@scope (.uv) {
+.loader {
+  width: 12em;
+  height: 1em;
+  border-radius: 8px;
+  background-color: #47a7ff44;
+}
+
+.loader div {
+  height: 100%;
+  width: 100%;
+  border-radius: 8px;
+  background-color: #47a7ff;
+  animation: uv8606a-width7435 5s linear infinite;
+  transition: all;
+}
+
+@keyframes uv8606a-width7435 {
+  from {
+    
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+}
+</style>
+</head>
+<body class="grid min-h-screen place-items-center p-8">
+<div class="uv">
+<div class="loader">
+    <div></div>
+</div>
+</div>
+</body>
+</html>

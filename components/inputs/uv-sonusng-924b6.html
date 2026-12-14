@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Input (input, by sonusng)</title>
+<!-- slopless-component id=uv-sonusng-924b6 category=inputs license=MIT source=Uiverse (galaxy) url=https://github.com/uiverse-io/galaxy/blob/main/Inputs/sonusng_lovely-bulldog-50.html copyright="Copyright (c) 2023 Uiverse.io; element authors per item" author=sonusng -->
+<link rel="stylesheet" href="../slopless-ui.css">
+<script>if(location.hash==="#dark")document.documentElement.classList.add("dark")</script>
+<style>
+@scope (.uv) {
+input {
+  width: 210px;
+  height: 50px;
+  padding: 0 16px;
+  background: transparent;
+  border-radius: 4px;
+  border: 1px solid #fe4567;
+  color: #f9f9f9;
+  animation: uv924b6-shake_541 0.14s 3;
+}
+
+input:valid {
+  border-color: #45feaf;
+  animation: none;
+}
+
+@keyframes uv924b6-shake_541 {
+  0%, 100% {
+    translate: 0;
+  }
+
+  25% {
+    translate: 8px 0;
+  }
+
+  75% {
+    translate: -8px 0;
+  }
+}
+}
+</style>
+</head>
+<body class="grid min-h-screen place-items-center p-8">
+<div class="uv">
+<input required="" type="text" placeholder="Your Name" aria-label="Your Name">
+</div>
+</body>
+</html>

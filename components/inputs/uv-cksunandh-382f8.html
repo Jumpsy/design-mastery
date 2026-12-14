@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Switch (input, by Cksunandh)</title>
+<!-- slopless-component id=uv-cksunandh-382f8 category=inputs license=MIT source=Uiverse (galaxy) url=https://github.com/uiverse-io/galaxy/blob/main/Toggle-switches/Cksunandh_slimy-treefrog-92.html copyright="Copyright (c) 2023 Uiverse.io; element authors per item" author=Cksunandh -->
+<link rel="stylesheet" href="../slopless-ui.css">
+<script>if(location.hash==="#dark")document.documentElement.classList.add("dark")</script>
+<style>
+@scope (.uv) {
+.toggle-switch {
+  position: relative;
+  width: 60px;
+  height: 30px;
+  border-radius: 15px;
+  background-color: #ffffff;
+  box-shadow:
+    inset 5px 5px 10px #c1c1c1,
+    inset -5px -5px 10px #ffffff;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-switch .slider {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  box-shadow:
+    2px 2px 5px #c1c1c1,
+    -2px -2px 5px #ffffff;
+  transition: transform 0.3s ease;
+}
+
+.toggle-switch input:checked + .slider {
+  transform: translateX(30px);
+}
+
+.toggle-switch input:checked {
+  background-color: #ffffff;
+}
+}
+</style>
+</head>
+<body class="grid min-h-screen place-items-center p-8">
+<div class="uv">
+<label class="toggle-switch">
+  <input type="checkbox" />
+  <span class="slider"></span>
+</label>
+</div>
+</body>
+</html>
