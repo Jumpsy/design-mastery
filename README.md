@@ -41,7 +41,17 @@ These screenshots were rendered from the repository’s HTML benchmark outputs. 
 | **Pricing page** | **Pitch deck** |
 | [![Pricing page and plan comparison](showcase/pricing.png)](benchmarks/outputs_v4_validation/02-web-pricing/) | [![Pitch deck cover](showcase/presentation-pitch.png)](benchmarks/outputs_v4_validation/24-presentation-pitch/) |
 
-See the [full gallery](showcase/), [benchmark tasks](BENCHMARK_TASKS.md), and [validation outputs](benchmarks/outputs_v4_validation/).
+See all eight benchmark previews and the Coca-Cola motion study in the [showcase gallery](showcase/README.md).
+
+## Explore the repository
+
+| If you want to… | Start here |
+| --- | --- |
+| Understand the workflow | [Skill rulebook](SKILL.md) and [reference library](references/reference-library-notes.md) |
+| See what the benchmark measures | [Benchmark tasks](BENCHMARK_TASKS.md) and [validation outputs](benchmarks/outputs_v4_validation/) |
+| Browse the bundled skills | [Companion guide](COMPANIONS.md) |
+| Run the review checks | [Delivery gate instructions in §0.4](SKILL.md) |
+| Learn how community lessons work | [Submission guide](learnings/CONTRIBUTING.md) |
 
 ## Contribute
 
