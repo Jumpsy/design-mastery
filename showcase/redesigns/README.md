@@ -24,4 +24,4 @@ The redesign puts plan prices next to the billing choice, shows yearly totals wh
 
 ## Checks performed
 
-Ran both redesigns in Chrome at widths of 320, 390, 768, and 1280 pixels with no horizontal overflow or page errors. Used the keyboard to activate the HookRail example link and change Kestrel’s billing cycle in both directions. Inspected the desktop screenshots. Full screen-reader testing and the complete Design Mastery gate are pending.
+Ran both redesigns in Chrome at widths of 320, 390, 768, and 1280 pixels with no horizontal overflow or page errors. Used the keyboard to activate the HookRail example link and change Kestrel’s billing cycle in both directions. Inspected the desktop screenshots. An axe-core scan at 390 pixels reported zero violations among the checks tagged WCAG 2.0 or 2.1 A and AA for both redesigns. Full screen-reader testing and the complete Design Mastery gate are pending.
