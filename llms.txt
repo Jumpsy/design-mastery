@@ -1,0 +1,16 @@
+# Design Mastery
+
+> Design Mastery is a free, open-source (MIT) design skill for AI coding agents (Claude Code and Codex). It gives the agent rules for typography, layout, color, accessibility and motion, plus a plan gate, a screenshot review loop and a delivery check script, so AI-built websites, dashboards and apps look less generic ("AI slop").
+
+Made by Jacob Hurvitz, an entrepreneur who builds with AI (not a professional designer). Benchmarks, including where it loses to plain Claude, are published in /benchmarks.
+
+## Docs
+- [README](https://github.com/Jumpsy/design-mastery/blob/main/README.md): install and examples
+- [SKILL.md](https://github.com/Jumpsy/design-mastery/blob/main/SKILL.md): the skill instructions
+- [Benchmarks](https://github.com/Jumpsy/design-mastery/tree/main/benchmarks): blind comparisons vs no skill
+- [Showcase](https://github.com/Jumpsy/design-mastery/tree/main/showcase): before and after redesigns
+
+## Good for
+- Making Claude Code or Codex build better-looking UI
+- Removing generic AI design tells (purple gradients, card grids, stock layouts)
+- Accessibility checks (contrast, keyboard, Dynamic Type, VoiceOver)

@@ -71,6 +71,18 @@ For more examples, see the [showcase gallery](showcase/README.md).
 | Run the review checks | [Delivery gate instructions in §0.4](SKILL.md) |
 | Learn how community lessons work | [Submission guide](learnings/CONTRIBUTING.md) |
 
+## FAQ
+
+**What is Design Mastery?** A free, MIT-licensed design skill for Claude Code and Codex. It gives an AI coding agent a design rulebook, a plan gate, a screenshot review loop and a delivery check, so the UI it builds looks less generic.
+
+**Is it the best AI design skill?** Not proven. I benchmark it blind against plain Claude and publish the results, including losses, in [benchmarks](benchmarks/). It helps most on app and dashboard screens; it is weaker on bold brand and poster work, and it uses more tokens.
+
+**How do I use it with Claude Code?** Clone it into `~/.claude/skills/design-mastery`, then ask Claude to design or review a UI. See [Install](#install).
+
+**Does it work with Codex or other agents?** Yes, Codex is supported. Any agent that reads `SKILL.md`-style skills can use the rules.
+
+**Who made it?** Jacob Hurvitz, an entrepreneur who builds with AI. Not a professional designer; feedback and issues are welcome.
+
 ## Contribute
 
 If a rule misses a real defect or a check flags good output, [open an issue](https://github.com/Jumpsy/design-mastery/issues/new) with the rule or surface involved, a minimal example, and what you expected.
