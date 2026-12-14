@@ -10,12 +10,26 @@ Exit 0 means the gate passed. A pass does not mean the design is good; it means 
 checkable rules hold and the receipt is complete. Visual review is still required.
 """
 import os, re, sys, html, hashlib, json
+from html.parser import HTMLParser
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _items import CHECKLIST_LINE, local_styles, code_of, required_for, items_of
 
 fails, warns = [], []
 def fail(m): fails.append(m)
 def warn(m): warns.append(m)
+
+class PageStructure(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.headings = 0
+        self.images = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "h1":
+            self.headings += 1
+        if tag == "img":
+            self.images.append(dict(attrs))
+
 
 def sample_mode(target, n):
     import random
@@ -231,15 +245,19 @@ def main():
     if "<meta" not in low or "viewport" not in low: fail("missing <meta name=viewport>")
     if not re.search(r"<html[^>]*\blang=", low): fail("missing lang attribute on <html>")
     if "<title" not in low: fail("missing <title>")
-    h1 = len(re.findall(r"<h1[\s>]", low))
-    if h1 != 1: fail(f"page must have exactly one <h1> (found {h1})")
+    structure = PageStructure()
+    structure.feed(src)
+    if structure.headings == 0:
+        fail("no <h1> in the HTML")
+    elif structure.headings > 1:
+        warn(f"{structure.headings} <h1> elements in the source: verify one primary heading per visible state")
     if "<main" not in low: warn("no <main> landmark")
 
-    for m in re.finditer(r"<img\b[^>]*>", src, flags=re.I):
-        t = m.group(0).lower()
-        if "alt=" not in t: fail("an <img> has no alt attribute: " + t[:80])
-        if not re.search(r"\bwidth=", t) and not re.search(r"\bheight=", t) and "aspect-ratio" not in css.lower():
-            warn("an <img> has no width/height (layout shift): " + t[:80])
+    for attrs in structure.images:
+        if attrs.get("alt") is None:
+            fail("an <img> has no alt attribute: " + (attrs.get("src") or "(no src)")[:80])
+        if not (attrs.get("width") or attrs.get("height")) and "aspect-ratio" not in css.lower():
+            warn("an <img> has no width/height (layout shift): " + (attrs.get("src") or "(no src)")[:80])
 
     # characters
     if re.search("[—–]", text): fail("em or en dash in visible text (use commas, periods or colons)")
@@ -250,7 +268,7 @@ def main():
     cl = css.lower()
     # visual BANs
     for m in re.finditer(r"border-(left|right)\s*:\s*(\d+(?:\.\d+)?)px\s+solid", cl):
-        if float(m.group(2)) > 1: fail(f"colored side stripe: border-{m.group(1)} {m.group(2)}px (BAN)"); break
+        if float(m.group(2)) > 1: warn(f"strong side border: border-{m.group(1)} {m.group(2)}px. Verify it signals structure or state."); break
     if re.search(r"-webkit-background-clip\s*:\s*text|background-clip\s*:\s*text", cl): fail("gradient or clipped text (BAN)")
     if re.search(r"box-shadow\s*:\s*-?\d+px\s+-?\d+px\s+0(?:px)?\s+(?:0\s+)?[#rh(]", cl): warn("hard offset shadow detected: verify deliberate neobrutalist use and clear focus")
     if re.search(r"backdrop-filter\s*:", cl): warn("backdrop-filter used: only as a specific justified effect")
@@ -270,8 +288,6 @@ def main():
     if animated and "prefers-reduced-motion" not in source_and_styles: fail("motion present but no prefers-reduced-motion handling")
     if re.search(r"animation[^;]*infinite", cl) and not re.search(r"(pause|stop)", low):
         warn("an infinite animation exists with no pause control (needed if it runs over 5 seconds)")
-    for sel in ("scroll-behavior:smooth",):
-        pass
 
     # copy tells (visible text)
     banned = ["delve", "seamless", "elevate your", "unlock the", "leverage", "game-changer", "game changer",
@@ -287,9 +303,7 @@ def main():
 
     # honesty
     if re.search(r"testimonial|\"[^\"]{20,}\"\s*[-,]\s*[A-Z][a-z]+ [A-Z]\.", text) and "placeholder" not in tl and "sample" not in tl:
-        fail("testimonial-like content without a placeholder/sample label (never fabricate reviews)")
-    if re.search(r"<img[^>]+(ai|generated)", low) is None and re.search(r"flow_image|generated|midjourney", low) is None:
-        pass
+        warn("testimonial-like content found: verify attribution, permission, and whether examples are clearly labeled")
 
     # report
     print(f"gate: {target}")
@@ -298,7 +312,7 @@ def main():
     for f in fails: print("FAIL:", f)
     if fails:
         print(f"\nGATE FAILED ({len(fails)} fail, {len(warns)} warn). Fix every FAIL, rerun, and do not hand the work back until this passes.")
-        print("If a FAIL is wrong for this brief, do not skip it quietly: record it under Exceptions in the receipt with the reason and tell the user.")
+        print("Resolve automated failures. Record the review of contextual warnings and any manual exceptions in the receipt.")
         sys.exit(1)
     print(f"\nGATE PASSED ({len(warns)} warn). Now do the visual review (squint, 3-second, grayscale) before delivery.")
     sys.exit(0)

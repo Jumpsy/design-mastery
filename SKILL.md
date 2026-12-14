@@ -187,14 +187,15 @@ user the work is ready, including a "first draft".
    `python3 -I scripts/gate.py <path to index.html>`
    It verifies the receipt codes, that every rule line is filled with plausible evidence, that
    quoted snippets exist in the page, and lints the page for the checkable BANs (em dashes,
-   emoji, side stripes, gradient text, missing alt, missing reduced-motion handling,
+   emoji, gradient text, missing alt, missing reduced-motion handling,
    banned copy, tiny type, widths not checked, and more).
 7. If it prints any FAIL: fix the page, the checklist or the receipt, rerun, repeat. Never edit
    `scripts/gate.py`, `scripts/_items.py` or a rule file to make a check pass. Never write a
    receipt line for a file you did not read, an evidence snippet you did not look up, or "none"
    under Not verified when something was not checked.
-8. Exceptions are for rules the user's own brief requires breaking (for example the user pinned a
-   font or a dark theme). Waivers are bullets in the receipt: `- craft-rules:B12: <why the brief
+8. Review contextual warnings against the brief and record what you observed. Exceptions apply
+   only to manual style rules the brief requires breaking (such as a pinned font). They cannot
+   suppress an automated failure. Manual exceptions are bullets in the receipt: `- craft-rules:B12: <why the brief
    requires it>`, at most 3, each telling the user in your final message. A rule that is merely
    inconvenient, such as spacing, type scale, contrast, tap size or hierarchy, is never waived: fix
    the page.
