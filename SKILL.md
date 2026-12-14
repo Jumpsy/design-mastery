@@ -97,8 +97,8 @@ Before the plan gate:
 1. Read `references/second-gen-slop.md`, `references/craft-rules.md`, `references/taste-rules.md`,
    `references/field-rules.md`, `references/layout-rules.md`, `references/type-rules.md`,
    `references/polish-rules.md` and, if the page has any words on it, `references/copy-rules.md`.
-   ALSO read `references/ambition-rules.md` and `references/recipes.md`: pick 5 to 7 recipes, build the page from them, and
-   make every impact moment real. Avoiding slop is the floor; the page must also look excellent, like paid human work.
+   ALSO read `references/ambition-rules.md` and `references/recipes.md`. Choose the layout scope
+   from §0.5 before deciding whether a recipe or impact treatment helps.
    Read the matching `references/categories/` file. Do not work from memory of these files.
    Slop-free is not the same as good: the page must also look well made (hierarchy, spacing,
    type, color, imagery), which is what the layout, type and polish files are for.
@@ -118,8 +118,14 @@ Before the plan gate:
      alignment, motion timing and ethics for minors; apply it together with motion-rules)
    - a slide deck or presentation: `references/categories/presentation.md`
    In the final message, list which conditional files applied and that you read them.
-3. Where rules conflict: the user's explicit request wins, then hard bans (BAN), then
-   required checks (CHECK), then everything else.
+3. Resolve conflicts in this order:
+   - Preserve accessibility, truthful content, and the task's essential behavior. If a requested
+     treatment compromises any of these, offer an accessible or truthful implementation of the intent.
+   - Honor the explicit brief and established product or brand constraints within that floor.
+   - Apply each relevant BAN and CHECK within its stated scope. A category can narrow a general
+     taste rule when its conditions are met. An example or recipe never overrides a BAN or CHECK.
+   - Choose among remaining options by audience, task frequency, content, platform, and user
+     preferences. Use the Examples in §0.5 to resolve design defaults.
 4. In your final message, state which rule files you applied, the gate result from section 0.4 and
    the result of the section 6 walk, including which listed tells remain. Do not claim a result is
    free of slop.
@@ -164,7 +170,7 @@ user the work is ready, including a "first draft".
    It scores hierarchy, impact, polish, memorability and appropriateness 1 to 5 and lists at least 3
    defects. Every score must be 4 or higher. If any is lower, improve the page (more scale, a real
    full-bleed image, a bolder color field, a signature detail), rebuild and rescore with a new reviewer.
-   Record it in `## Quality review`, plus `## Recipes used` (4+ recipes by number) and `## Impact moments`.
+   Record it in `## Quality review`, plus `## Recipes used` (record the layout scope and justify the choices) and `## Impact moments`.
 5b. Claim audit (required). Once the checklist is filled, run
    `python3 -I scripts/gate.py --sample <path to index.html> 25`. It draws 25 random filled
    claims. Give a fresh reviewer (a separate subagent, never you) the page and exactly those
@@ -197,6 +203,28 @@ user the work is ready, including a "first draft".
 
 ## 0.5 Plan gate — pass before writing any code
 
+Choose the layout scope from the visitor's job:
+
+- **Editorial:** use this for a multi-section story or campaign with enough distinct content.
+  Consider 5 to 7 recipes when each supports a real section. Use edge-to-edge imagery if its
+  subject is relevant and has a usable crop. Use oversized type if one short message deserves
+  emphasis and still wraps cleanly on mobile. A repair shop with good bench photography might
+  use one large process photo and a wide service list. If photos are missing, feature a truthful
+  service diagram or the practical service information.
+- **Task-focused:** use this for settings, dashboards, forms, documentation, and single-purpose
+  pages. Use a recipe only if it improves the task. A dashboard should keep comparable rows
+  aligned and color stable. A password reset should make the label, field, submit action, and
+  error easy to find at common widths.
+- **Motion:** add motion when it explains state or spatial relationships. Use it for a sheet that
+  opens from its trigger, with an immediate equivalent when reduced motion is requested. Keep
+  a dense table steady while users compare rows. A static link or clearly labeled action
+  suffices when animation contributes no information.
+- **Brand and platform:** keep established type, color, and native interaction conventions when
+  they improve recognition or predictability. Pair the brand color with accessible foregrounds.
+  When no brand direction exists, derive the type and palette from the real subject and task.
+
+Examples are starting points. Record what you used or skipped and why in the receipt.
+
 Before generating a single line of UI, state a short plan (layout, one signature motif,
 palette/type direction, what makes it distinct) and run it through three questions honestly:
 
@@ -210,13 +238,14 @@ palette/type direction, what makes it distinct) and run it through three questio
 
 3. **Is this the second-generation default?** Read `references/second-gen-slop.md` and run
    its Default Test: write your first-instinct answer for ground color, display type, accent,
-   hero layout, section skeleton, and signature device, then change at least 3 of the 6
+   hero layout, section skeleton, and signature device. For editorial pages, change at least 3 of the 6 when
+   the brief leaves that many choices open. For task-focused pages, keep familiar patterns when
+   they improve use. Name why you kept or changed each axis
    (cream + serif + italic accent word + hairline rules + mono labels is now the most common
    "anti-slop" default, not an escape from it). Name the business-specific structural idea
    and the real material (owner photos, products, prices, process) the page is built on.
 
-Only proceed to build once the plan clears all three checks. This is a real gate, not a
-formality — if any answer is "no" or "maybe," revise the plan first.
+Proceed when the plan has a clear reason to exist, avoids generic shortcuts, and clears the Default Test. Revise if any check is unresolved.
 
 ## 1. Screenshot → analyze → rebuild pipeline
 

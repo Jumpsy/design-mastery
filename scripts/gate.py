@@ -206,18 +206,16 @@ def main():
                 if len(defects) < 3: fail("Quality review must list at least 3 specific defects the reviewer found (bullets of 5+ words), even on a strong page")
                 if all(v == 5 for v in sc.values()): fail("all-5 scores are not credible; score strictly")
             if not re.search(r"independent|fresh reviewer|subagent", qb, re.I): fail("Quality review must say it was scored by an independent reviewer (a fresh subagent), not by you")
-        rm = re.search(r"## recipes used[^\n]*\n(.*?)(?=\n## |\Z)", receipt, flags=re.I | re.S)
-        if not rm: fail("receipt has no '## Recipes used' section (name at least 4 recipes from references/recipes.md and where each is used)")
-        else:
-            nums = set(re.findall(r"recipe\s*(\d{1,2})\b", rm.group(1), re.I))
-            nums = {n for n in nums if 1 <= int(n) <= 17}
-            if len(nums) < 4: fail(f"Recipes used must name at least 4 distinct recipes by number ('recipe 3: ...'); found {len(nums)}")
-        im = re.search(r"## impact moments[^\n]*\n(.*?)(?=\n## |\Z)", receipt, flags=re.I | re.S)
-        if not im: fail("receipt has no '## Impact moments' section")
-        else:
-            ib = im.group(1).lower()
-            for k, label in (("full-bleed", "full-bleed or edge-to-edge image"), ("oversized", "oversized type moment"), ("contrast", "color-contrast section change"), ("interaction", "interaction"), ("signature", "signature detail that only fits this business")):
-                if k not in ib: fail(f"Impact moments must name the {label} (the word '{k}' is missing)")
+        for heading in ("Recipes used", "Impact moments"):
+            section = re.search(
+                rf"^## {heading}[^\n]*\n(.*?)(?=^## |\Z)", receipt, re.I | re.S | re.M
+            )
+            if not section or not section.group(1).strip():
+                fail(f"receipt needs a '## {heading}' section explaining the design decisions")
+            elif heading == "Recipes used" and not re.search(
+                r"^scope:[ \t]*(editorial|task-focused)[ \t]*$", section.group(1), re.I | re.M
+            ):
+                fail("Recipes used must declare 'scope: editorial' or 'scope: task-focused'")
         em = re.search(r"## exceptions[^\n]*\n(.*)", receipt, flags=re.I | re.S)
         if em:
             body_ex = em.group(1).strip()

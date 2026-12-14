@@ -72,15 +72,14 @@ and that you re-screenshotted once after fixing.
 
 ## Recipes used
 
-At least 4 distinct recipes from `references/recipes.md`, by number, with where each is used:
-
-- recipe 1: <where on the page and how you adapted it, 6+ words>
-- recipe 4: ...
+State `scope: editorial` or `scope: task-focused`. List any adapted recipes by number
+and where each helps. If none apply, explain the layout choice and the user task.
 
 ## Impact moments
 
-Name each: the full-bleed or edge-to-edge image, the oversized type moment, the color-contrast
-section change, the interaction, and the signature detail that only fits this business.
+Name the treatments you chose and how they support the page. For example, record how
+a real hero image explains the product, or why a compact form keeps the focus on the
+label, field, and action.
 
 ## Quality review
 
