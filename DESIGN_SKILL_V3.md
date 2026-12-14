@@ -1,9 +1,9 @@
 ---
-name: design-mastery-v3
-description: Compact expert-judgment successor to design-mastery V2 (this repo's DESIGN_SKILL_V2.md). Same trigger surface as V1/V2 — invoke for any design task or screenshot-to-rebuild request. Keeps V2's dense PRINCIPLE/TRIGGER/EXCEPTION/CHECK conflict-resolution format and typography/hierarchy gains, and restores the category-specific supporting-content and adversarial-constraint depth that V2's compression cut too far (measured regression on logos, packaging, posters-editorial, marketing-creative, info-preservation, non-web-medium, accessibility-constraint, card-soup-temptation — see `benchmarks/BENCHMARK_REPORT_DESIGN_SKILL_V3.md`).
+name: slopless-v3
+description: Compact expert-judgment successor to slopless V2 (this repo's DESIGN_SKILL_V2.md). Same trigger surface as V1/V2 — invoke for any design task or screenshot-to-rebuild request. Keeps V2's dense PRINCIPLE/TRIGGER/EXCEPTION/CHECK conflict-resolution format and typography/hierarchy gains, and restores the category-specific supporting-content and adversarial-constraint depth that V2's compression cut too far (measured regression on logos, packaging, posters-editorial, marketing-creative, info-preservation, non-web-medium, accessibility-constraint, card-soup-temptation — see `benchmarks/BENCHMARK_REPORT_DESIGN_SKILL_V3.md`).
 ---
 
-# Design Mastery V3
+# Slopless V3
 
 One designer agent, denser judgment, with the low-text/high-constraint categories no
 longer under-designed. This file is the entire runtime instruction set.

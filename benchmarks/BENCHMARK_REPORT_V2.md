@@ -1,4 +1,4 @@
-# Design Mastery V1 — Benchmark Report V2 (hardened harness)
+# Slopless V1 — Benchmark Report V2 (hardened harness)
 
 Skill frozen at `52e9be3`, unmodified in this pass. This is a rescoring of
 the **same artifacts** from the V1 benchmark run, using a corrected

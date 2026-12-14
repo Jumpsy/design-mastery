@@ -7,7 +7,7 @@ license: MIT
 # Motion Graphics
 
 Motion explains change, directs attention and gives the product a physical character. If an
-animation does none of those, delete it. Pair with `design-mastery`'s anti-slop checklist
+animation does none of those, delete it. Pair with `slopless`'s anti-slop checklist
 and the `vendored/gsap-skills` pack for GSAP specifics. Follow `dm-grounding`: check the
 installed library version's docs before using an API; never guess method names.
 

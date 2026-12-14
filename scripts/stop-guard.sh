@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Optional Claude Code Stop hook: blocks stopping while a recently built page fails the delivery gate.
 # Not installed by default. To enable, add to your Claude Code settings.json:
-#   "hooks": {"Stop": [{"hooks": [{"type": "command", "command": "bash ~/.claude/skills/design-mastery/scripts/stop-guard.sh"}]}]}
+#   "hooks": {"Stop": [{"hooks": [{"type": "command", "command": "bash ~/.claude/skills/slopless/scripts/stop-guard.sh"}]}]}
 # It only acts when a DESIGN_RECEIPT.md or DESIGN_CHECKLIST.md was touched in the last 6 hours under the
 # current directory, so ordinary sessions are never blocked. Exit code 2 sends the message back to Claude.
 cd "${CLAUDE_PROJECT_DIR:-$PWD}" 2>/dev/null || exit 0

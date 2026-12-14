@@ -1,9 +1,9 @@
 ---
-name: design-mastery-v2
-description: Compact expert-judgment successor to design-mastery V1 (frozen at 52e9be3). Same trigger surface as V1 — invoke for any design task or screenshot-to-rebuild request. Distills V1's sprawling reference corpus into dense PRINCIPLE/TRIGGER/EXCEPTION/CHECK rules with explicit conflict resolution, so one agent gets stronger judgment per token instead of a longer prompt or a reviewer swarm.
+name: slopless-v2
+description: Compact expert-judgment successor to slopless V1 (frozen at 52e9be3). Same trigger surface as V1 — invoke for any design task or screenshot-to-rebuild request. Distills V1's sprawling reference corpus into dense PRINCIPLE/TRIGGER/EXCEPTION/CHECK rules with explicit conflict resolution, so one agent gets stronger judgment per token instead of a longer prompt or a reviewer swarm.
 ---
 
-# Design Mastery V2
+# Slopless V2
 
 One designer agent, denser judgment. This file is the entire runtime instruction set.
 Raw research (`references/design-md/`, `references/plugin87-data/`,

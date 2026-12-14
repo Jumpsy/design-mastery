@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Print the reviewed lessons file after a best-effort refresh.
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
-STATE="${DESIGN_MASTERY_HOME:-$HOME/.design-mastery}"
+STATE="${SLOPLESS_HOME:-$HOME/.slopless}"
 CACHE="$STATE/curated.md"
-URL="https://raw.githubusercontent.com/Jumpsy/design-mastery/main/learnings/curated.md"
+URL="https://raw.githubusercontent.com/Jumpsy/slopless/main/learnings/curated.md"
 
 if command -v curl >/dev/null 2>&1 && mkdir -p "$STATE" 2>/dev/null; then
   if pending="$(mktemp "$STATE/curated.XXXXXXXX" 2>/dev/null)"; then

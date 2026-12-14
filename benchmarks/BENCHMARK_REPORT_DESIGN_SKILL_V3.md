@@ -1,4 +1,4 @@
-# Design Mastery: V2 vs V3 skill benchmark report
+# Slopless: V2 vs V3 skill benchmark report
 
 Compares `DESIGN_SKILL_V2.md` against `DESIGN_SKILL_V3.md` (this goal's fix for the
 regressions `benchmarks/aggregate_v3.json` measured in V1→V2), using the exact,
@@ -128,7 +128,7 @@ scoring higher on both suite averages — the net trade this goal was optimizing
 
 ## Files
 
-- `DESIGN_SKILL_V3.md` — the new skill (repo root of `skills/design-mastery/`).
+- `DESIGN_SKILL_V3.md` — the new skill (repo root of `skills/slopless/`).
 - `benchmarks/generate_skillv3.py` — generates + scores V3 artifacts; reuses
   `generate_skillv2.py`'s templates for every untouched category, adds new templates
   only for the 4 main + 4 adversarial categories this report's root-cause section names,

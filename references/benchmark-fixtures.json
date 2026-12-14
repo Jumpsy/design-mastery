@@ -1,6 +1,6 @@
 {
-  "$schema": "design-mastery benchmark fixture list v1",
-  "description": "Machine-rerunnable list of the demonstrated design-mastery tasks for the next evaluation goal. Each fixture names a category, the reference file that should govern it, the built artifact, and concrete pass criteria a future run can re-check.",
+  "$schema": "slopless benchmark fixture list v1",
+  "description": "Machine-rerunnable list of the demonstrated slopless tasks for the next evaluation goal. Each fixture names a category, the reference file that should govern it, the built artifact, and concrete pass criteria a future run can re-check.",
   "generated": "2026-09-16",
   "fixtures": [
     {
@@ -133,7 +133,7 @@
     }
   ],
   "rerun_instructions": [
-    "Serve references/ locally: python3 -m http.server <port> from the design-mastery/references directory.",
+    "Serve references/ locally: python3 -m http.server <port> from the slopless/references directory.",
     "For each fixture with an .html artifact, navigate to http://localhost:<port>/<artifact-relative-path> and take a screenshot; confirm against pass_criteria.",
     "For .svg artifacts, open directly in a browser tab or serve the same way.",
     "For .png artifacts, read the file directly and visually inspect against pass_criteria.",

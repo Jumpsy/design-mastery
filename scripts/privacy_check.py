@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Local pre-send privacy gate. usage: privacy_check.py FILE   exit 0 ok, 1 blocked.
-Blocks text that contains: terms the user said never to use (~/.design-mastery/never.txt),
+Blocks text that contains: terms the user said never to use (~/.slopless/never.txt),
 values of environment variables, contents of .env-style files in the working directory,
 the user/host/home/project names, git identity, or high-entropy token-like strings.
 This is a best-effort filter, not a proof; contribute.sh also requires explicit consent
@@ -15,7 +15,7 @@ def has(term):
     t = term.strip().lower()
     return len(t) >= 3 and t in low
 
-state = os.path.join(os.environ.get("DESIGN_MASTERY_HOME") or os.path.expanduser("~/.design-mastery"), "never.txt")
+state = os.path.join(os.environ.get("SLOPLESS_HOME") or os.path.expanduser("~/.slopless"), "never.txt")
 if os.path.exists(state):
     for l in open(state, encoding="utf-8", errors="replace"):
         if l.strip() and has(l): hits.append("user-excluded term")

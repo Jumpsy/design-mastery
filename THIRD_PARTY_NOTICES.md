@@ -1,4 +1,4 @@
-# Design Mastery
+# Slopless
 
 A Claude Code skill for producing genuinely considered design output — brand, UI,
 motion, typography, illustration, and front-end craft — with zero AI-slop tells. It
@@ -6,11 +6,11 @@ loads a dense, researched ruleset (`SKILL.md`) plus a large reference library: a
 anti-slop checklist, a category-specific pattern library, 86 real brand design-token
 teardowns, an AI-generated-imagery guide, and Remotion guidance for programmatic video.
 
-Install by dropping this repo's contents into `~/.claude/skills/design-mastery/`.
+Install by dropping this repo's contents into `~/.claude/skills/slopless/`.
 
 **Getting the repo:** on GitHub, use the green **Code** button → **Download ZIP** (no git
 needed), or `git clone` the repo URL. Unzip/move it so its contents land directly inside
-`~/.claude/skills/design-mastery/` (i.e. `SKILL.md` and `companion-skills/` should be
+`~/.claude/skills/slopless/` (i.e. `SKILL.md` and `companion-skills/` should be
 directly inside that folder, not nested one level deeper).
 
 It bundles 190+ open-source design skills (taste-skill, impeccable, ui-ux-pro-max, GSAP,

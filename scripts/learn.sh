@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Local feedback and contribution previews.
-#   learn.sh pref "short note"   private: save a personal like/dislike to ~/.design-mastery/preferences.md (never uploaded)
+#   learn.sh pref "short note"   private: save a personal like/dislike to ~/.slopless/preferences.md (never uploaded)
 #   learn.sh never "term"        private: never send anything containing this term/name/value anywhere
 #   learn.sh lesson FILE         public:  preview one lesson locally for approval
 set -u
-HERE="$(cd "$(dirname "$0")" && pwd)"; STATE="${DESIGN_MASTERY_HOME:-$HOME/.design-mastery}"; mkdir -p "$STATE"
+HERE="$(cd "$(dirname "$0")" && pwd)"; STATE="${SLOPLESS_HOME:-$HOME/.slopless}"; mkdir -p "$STATE"
 cmd="${1:-}"; shift || true
 case "$cmd" in
   pref)

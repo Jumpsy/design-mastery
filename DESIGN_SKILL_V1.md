@@ -1,6 +1,6 @@
-# Design Mastery — V1
+# Slopless — V1
 
-A finite, verifiable milestone for the `design-mastery` skill. This document describes
+A finite, verifiable milestone for the `slopless` skill. This document describes
 what V1 actually is: its architecture, sources, principles, and — explicitly — what it
 cannot do. It supersedes earlier open-ended "greatest designer" framing from this skill's
 development history; V1 makes no claim to infinite research, equivalent-designer-hours,

@@ -1,4 +1,4 @@
-# Design Mastery V1 — Benchmark Report
+# Slopless V1 — Benchmark Report
 
 Skill frozen at commit `52e9be3`. This report measures V1; **it does not modify V1**.
 
@@ -164,7 +164,7 @@ against real markup, not scored subjectively.
    Chrome screenshot pass was run on all 50 (25×2) or 30 (15×2) artifacts. Overflow/
    clipping, actual 200% zoom reflow, real touch-target hit-box size, and console/runtime
    errors are reported as **not tested**, not as passing.
-3. **CONTROL is not a realistic "no design-mastery" sample.** A real ungoverned baseline
+3. **CONTROL is not a realistic "no slopless" sample.** A real ungoverned baseline
    would vary across attempts (sometimes better, sometimes worse, sometimes different
    failure modes). This CONTROL is one fixed worst-case-by-construction template, which
    inflates the apparent delta and removes any chance of CONTROL "winning" a given

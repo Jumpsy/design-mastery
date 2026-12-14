@@ -39,7 +39,7 @@ v2 fixes:
      rendering environment (static HTML, no live render either side).
 
 Artifact generation (control_css/experiment_css/gen_control/gen_experiment)
-is UNCHANGED from v1 — the goal prohibits modifying design-mastery, and
+is UNCHANGED from v1 — the goal prohibits modifying slopless, and
 v1's artifacts are not being regenerated with new content, only rescored.
 Imported directly from generate.py so v1 and v2 measure the exact same
 artifacts, isolating the fix to the scoring pipeline as the goal requires.

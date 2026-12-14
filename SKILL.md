@@ -1,9 +1,9 @@
 ---
-name: design-mastery
+name: slopless
 description: Design director for ANY design task (websites, apps, decks, brand, motion, illustration) and ALWAYS when the user uploads/pastes a screenshot or reference image to analyze, rebuild, or match. One self-contained rulebook: anti-AI-slop rules for visuals, layout, type, color, motion, components and copy, a plan gate with a Default Test, a screenshot-to-rebuild pipeline, reference-brand pattern knowledge (Stripe, OpenAI, Claude.ai, Linear, Vercel and others), and anti-hallucination grounding. Use the review checks for the artifact’s medium. Built web pages use the HTML delivery gate and evidence receipt.
 ---
 
-# Design Mastery
+# Slopless
 
 > **Start here.** Identify the artifact and its medium, then read the required rules in
 > §0.3. Choose the layout scope in §0.5. For built web pages, complete the checklist,
@@ -12,7 +12,7 @@ description: Design director for ANY design task (websites, apps, decks, brand, 
 > category and §6. For a planning or critique request, check the plan or existing
 > artifact and clearly state which implementation checks are still pending.
 
-Design Mastery covers brand, UI, motion, typography, illustration, and front-end craft.
+Slopless covers brand, UI, motion, typography, illustration, and front-end craft.
 The current instructions are in this file and the linked references. Earlier versions
 and benchmark reports document how the skill evolved.
 
@@ -36,7 +36,7 @@ submission technically possible. Only an answer to the specific offer authorizes
 1. Write one general lesson using `learnings/CONTRIBUTING.md`. Exclude names, project
    details, user messages, feedback quotes, screenshots, code, URLs, and secrets.
 2. Run `bash scripts/contribute.sh --preview <file>`. If validation succeeds, show the
-   exact lesson. Ask: “Would you like to help improve Design Mastery by sharing this
+   exact lesson. Ask: “Would you like to help improve Slopless by sharing this
    lesson? Your feedback and project stay private. This text would be published as a
    public pull request from your signed-in GitHub account, so your username is visible.”
 3. After an explicit yes to that preview, run

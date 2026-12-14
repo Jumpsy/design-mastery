@@ -143,7 +143,7 @@ Source: DesignCourse (verified channel, `youtube.com/@DesignCourse`), video "5 s
 UI/UX design myths" (`youtube.com/watch?v=CYWbpPzB6YU`, 59s). Extracted via
 `Video_Watcher` (local download + transcription), not guessed or summarized from a title.
 
-Actual points made (process/workflow guidance, useful for how design-mastery itself should
+Actual points made (process/workflow guidance, useful for how slopless itself should
 operate when asked to produce deliverables, not just visual output):
 
 1. **"Pixel perfect" is a front-end job, not a prototyping job.** Prototypes need to be
@@ -265,7 +265,7 @@ at 16px favicon size, must work in one flat color, no reliance on typography at 
   (a circle containing a bold sans-serif "D") as a generic tech-startup default, revised
   to the single-stroke asymmetric mark before producing final SVG.
 
-Proves the design-mastery skill's core patterns (restraint, one accent color, a single
+Proves the slopless skill's core patterns (restraint, one accent color, a single
 considered gesture over decoration) generalize to brand-identity work, not just page
 layout — a fourth medium, directly answering the Stop hook's request to broaden beyond
 three contexts.

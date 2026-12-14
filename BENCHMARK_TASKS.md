@@ -1,6 +1,6 @@
 # Benchmark Tasks — for the next goal
 
-25 frozen test prompts for evaluating `design-mastery` after V1. **These are not to be run
+25 frozen test prompts for evaluating `slopless` after V1. **These are not to be run
 or optimized against during V1.** They exist so the next goal has a fixed, non-cherry-picked
 evaluation set that was written before any attempt was scored against it.
 

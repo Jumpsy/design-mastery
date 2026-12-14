@@ -9,7 +9,7 @@ if [ "${1:-}" = "--uninstall" ]; then
   for l in "$DEST"/dm-*; do [ -L "$l" ] && case "$(readlink "$l")" in "$HERE"/*) rm "$l";; esac; done
   echo "removed dm-* links"; exit 0
 fi
-[ -e "$DEST/design-mastery" ] || ln -s "$HERE" "$DEST/design-mastery"
+[ -e "$DEST/slopless" ] || ln -s "$HERE" "$DEST/slopless"
 n=0
 while IFS= read -r f; do
   d="$(dirname "$f")"; rel="${d#$HERE/companion-skills/}"
@@ -18,4 +18,4 @@ while IFS= read -r f; do
   [ -e "$DEST/$name" ] || { ln -s "$d" "$DEST/$name"; n=$((n+1)); }
 done < <(find "$HERE/companion-skills" -name SKILL.md -not -path "*/node_modules/*" | sort)
 python3 -I "$HERE/scripts/build_index.py" >/dev/null 2>&1 || true
-echo "Installed design-mastery + $n standalone skills into $DEST"
+echo "Installed slopless + $n standalone skills into $DEST"

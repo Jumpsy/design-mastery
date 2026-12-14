@@ -1,4 +1,4 @@
-# Design Mastery showcase
+# Slopless showcase
 
 Browse [before-and-after redesigns](redesigns/README.md), benchmark screenshots, and an interactive motion study.
 
@@ -21,4 +21,4 @@ An unofficial concept with a scroll-driven bottle sequence, a historical timelin
 
 [Watch the recorded walkthrough](coca-cola/motion.gif) · [View the HTML source](coca-cola/index.html) · [Browse the stills](coca-cola/)
 
-[Back to Design Mastery](../README.md)
+[Back to Slopless](../README.md)

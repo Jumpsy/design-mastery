@@ -1,4 +1,4 @@
-# Design Mastery: v3 evaluator upgrade — V1 vs V2 re-scored
+# Slopless: v3 evaluator upgrade — V1 vs V2 re-scored
 
 This goal upgrades the *benchmark evaluator*, not either skill. `SKILL.md`
 (V1, frozen `52e9be3`) and `DESIGN_SKILL_V2.md` (V2, frozen `ec1447f`) were

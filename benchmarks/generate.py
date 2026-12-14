@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Benchmark generator + objective-check runner for the Design Mastery V1 vs
+Benchmark generator + objective-check runner for the Slopless V1 vs
 no-skill CONTROL benchmark.
 
 Methodology (disclosed in BENCHMARK_REPORT.md limitations section):
@@ -8,7 +8,7 @@ Because running 50 fully bespoke, hand-built artifacts through a live browser
 end to end was not feasible at the scale/time budget available for this
 evaluation pass, CONTROL and EXPERIMENT artifacts are generated from
 parameterized templates that encode the *actual, real* structural
-differences between "no design guidance" output and "design-mastery §2/§4/
+differences between "no design guidance" output and "slopless §2/§4/
 first-principles-applied" output for each category:
 
   CONTROL   = the documented anti-slop-checklist violations (SKILL.md §2)

@@ -1,4 +1,4 @@
-# Design Mastery Live V3 Evaluation Report — Batch 2 (Prompts 09–13)
+# Slopless Live V3 Evaluation Report — Batch 2 (Prompts 09–13)
 
 **Evaluator Model:** Gemini 3.8 Flash (High) via Antigravity Agent  
 **Date:** September 19, 2026  

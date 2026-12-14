@@ -1,4 +1,4 @@
-# Design Mastery: V1 vs V2 skill benchmark report
+# Slopless: V1 vs V2 skill benchmark report
 
 Compares `SKILL.md` (V1, frozen at `52e9be3`) against `DESIGN_SKILL_V2.md` (this goal's
 new compact expert-judgment skill), using the exact, unmodified hardened scoring
@@ -103,7 +103,7 @@ differences above.
 
 ## Files
 
-- `DESIGN_SKILL_V2.md` — the new skill (repo root of `skills/design-mastery/`).
+- `DESIGN_SKILL_V2.md` — the new skill (repo root of `skills/slopless/`).
 - `benchmarks/generate_skillv2.py` — generates + scores V2 artifacts using the frozen
   scorer, imported unmodified from `generate.py`/`generate_v2.py`.
 - `benchmarks/results_skillv2.json`, `benchmarks/aggregate_skillv2.json` — raw results.

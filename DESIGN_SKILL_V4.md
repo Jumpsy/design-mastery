@@ -1,9 +1,9 @@
 ---
-name: design-mastery-v4
-description: Compact expert-judgment successor to design-mastery V3 (this repo's DESIGN_SKILL_V3.md). Same trigger surface as V1/V2/V3 — invoke for any design task or screenshot-to-rebuild request. Keeps V3's dense PRINCIPLE/TRIGGER/EXCEPTION/CHECK conflict-resolution format and category-specific depth, and adds interaction-depth minimums, multi-touchpoint branding minimums, and an adversarial self-check pass, based on live-LLM benchmark evidence (see `benchmarks/BENCHMARK_REPORT_LIVE_V3.md`).
+name: slopless-v4
+description: Compact expert-judgment successor to slopless V3 (this repo's DESIGN_SKILL_V3.md). Same trigger surface as V1/V2/V3 — invoke for any design task or screenshot-to-rebuild request. Keeps V3's dense PRINCIPLE/TRIGGER/EXCEPTION/CHECK conflict-resolution format and category-specific depth, and adds interaction-depth minimums, multi-touchpoint branding minimums, and an adversarial self-check pass, based on live-LLM benchmark evidence (see `benchmarks/BENCHMARK_REPORT_LIVE_V3.md`).
 ---
 
-# Design Mastery V4
+# Slopless V4
 
 One designer agent, denser judgment, with interaction-depth minimums, multi-touchpoint
 brand systems, and adversarial self-critique calibrated against live-LLM benchmarks.

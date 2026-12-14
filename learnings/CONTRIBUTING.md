@@ -31,4 +31,4 @@ permanent. Opt out any time: `bash scripts/contribute.sh --deny`.
 To remove a submission, open an issue; see SECURITY.md.
 
 ## Privacy gates (all must pass before anything is sent)
-1. Opt-in consent. 2. `validate_learning.py` strict format. 3. `privacy_check.py`: your `never.txt` terms, environment variable values, `.env` values, your username/host/project/git identity, high-entropy strings. 4. The same validator again in CI. Personal preferences never leave your machine (`~/.design-mastery/preferences.md`).
+1. Opt-in consent. 2. `validate_learning.py` strict format. 3. `privacy_check.py`: your `never.txt` terms, environment variable values, `.env` values, your username/host/project/git identity, high-entropy strings. 4. The same validator again in CI. Personal preferences never leave your machine (`~/.slopless/preferences.md`).

@@ -16,25 +16,25 @@ Install with Git. The web delivery checks use Python 3.
 
 ```sh
 mkdir -p ~/.agents/skills
-git clone https://github.com/Jumpsy/slopless.git ~/.agents/skills/design-mastery
+git clone https://github.com/Jumpsy/slopless.git ~/.agents/skills/slopless
 ```
 
-Start a new Codex session and ask: “Use `$design-mastery` to review this dashboard. Check keyboard navigation, empty states, and visual hierarchy. Show me the issues before editing.”
+Start a new Codex session and ask: “Use `$slopless` to review this dashboard. Check keyboard navigation, empty states, and visual hierarchy. Show me the issues before editing.”
 
 **Claude Code**
 
 ```sh
 mkdir -p ~/.claude/skills
-git clone https://github.com/Jumpsy/slopless.git ~/.claude/skills/design-mastery
+git clone https://github.com/Jumpsy/slopless.git ~/.claude/skills/slopless
 ```
 
-Start a new Claude Code session and ask: “Use `/design-mastery` to plan an iOS settings screen. Check the Apple platform guidance, Dynamic Type, and VoiceOver before proposing the layout.”
+Start a new Claude Code session and ask: “Use `/slopless` to plan an iOS settings screen. Check the Apple platform guidance, Dynamic Type, and VoiceOver before proposing the layout.”
 
 **Other assistants**
 
 Clone the repository or download its ZIP. Point an assistant with file access at [SKILL.md](SKILL.md) and ask it to read the reference files that match your task. In a chat with file uploads, attach the rulebook and the relevant category files. Run the local review scripts yourself if the assistant cannot execute tools. Results depend on the assistant's file access, tools, and ability to follow the workflow.
 
-For a Git install, run `git -C /path/to/design-mastery pull --ff-only` to update. See the [companion guide](COMPANIONS.md) for standalone Claude Code skills.
+For a Git install, run `git -C /path/to/slopless pull --ff-only` to update. See the [companion guide](COMPANIONS.md) for standalone Claude Code skills.
 
 ## How it works
 
@@ -77,7 +77,7 @@ For more examples, see the [showcase gallery](showcase/README.md).
 
 **Is it the best AI design skill?** Not proven. I benchmark it blind against plain Claude and publish the results, including losses, in [benchmarks](benchmarks/). It helps most on app and dashboard screens; it is weaker on bold brand and poster work, and it uses more tokens.
 
-**How do I use it with Claude Code?** Clone it into `~/.claude/skills/design-mastery`, then ask Claude to design or review a UI. See [Install](#install).
+**How do I use it with Claude Code?** Clone it into `~/.claude/skills/slopless`, then ask Claude to design or review a UI. See [Install](#install).
 
 **Does it work with Codex or other agents?** Yes, Codex is supported. Any agent that reads `SKILL.md`-style skills can use the rules.
 

@@ -5,8 +5,8 @@
 #   contribute.sh --deny               disable contribution prompts and uploads
 #   contribute.sh --enable-prompts     allow prompts; each upload still needs approval
 set -u
-UPSTREAM="Jumpsy/design-mastery"
-STATE="${DESIGN_MASTERY_HOME:-$HOME/.design-mastery}"
+UPSTREAM="Jumpsy/slopless"
+STATE="${SLOPLESS_HOME:-$HOME/.slopless}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 
 case "${1:-}" in
@@ -103,7 +103,7 @@ fi
 url="$(gh pr create --repo "$UPSTREAM" --head "$head" --base "$upstream_base" \
   --title "Community learning $hash" \
   --body "Automated community learning submission. One CC0 text file under learnings/inbox/. Opted in by the submitter.")" || exit 1
-if [[ ! "$url" =~ ^https://github\.com/Jumpsy/design-mastery/pull/[0-9]+$ ]]; then
+if [[ ! "$url" =~ ^https://github\.com/Jumpsy/slopless/pull/[0-9]+$ ]]; then
   echo "GitHub returned no confirmed pull request URL." >&2
   exit 1
 fi
