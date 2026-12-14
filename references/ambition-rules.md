@@ -237,7 +237,7 @@ Run it on a desktop capture, a 390px capture and a scroll of the live page. Time
 1. Every category is 4 or higher. Total at least 20 of 25.
 2. Any 3 or lower: fix that category, then re-score only the changed categories and the one before it.
 3. Impact and memorability both at 4 or more is the ambition gate; polish at 4 or more is the craft gate. Both must pass.
-4. BAN: handing back a page with a self-scored 5 in every category and no written defects. Always list at least 3 defects found.
+4. BAN: handing back a page with a self-scored 5 in every category and no written defects. Record at least three concrete observations. List defects where observed.
 5. Run the test once more after fixes, then stop.
 
 ## 11. Ambition pre-flight checklist (15 items)
@@ -256,7 +256,7 @@ Run it on a desktop capture, a 390px capture and a scroll of the live page. Time
 12. CHECK: section rhythm alternates density, tone, scale and skeleton; the 25 percent zoom test shows a pattern.
 13. CHECK: at least one signature detail on screen one and one lower down, real to the business.
 14. CHECK: the content is not stripped; prices, hours, proof and process are present and styled.
-15. CHECK: the five-category test is scored, every category is 4 or more, and 3 defects are listed.
+15. CHECK: the five-category test is scored, every category is 4 or more, and three concrete review observations are listed.
 
 ---
 Receipt code: harbor-5521

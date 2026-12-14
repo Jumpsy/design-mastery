@@ -65,7 +65,7 @@ State the real widths you loaded and what you looked at: 390, 768 and 1280, with
 
 ## Visual review
 
-Include the independent reviewer's named defects (or why none could be started) and what you fixed.
+State whether the reviewer was independent or a separate self-review pass. Include the defects found and what you fixed.
 
 Squint test, 3-second test and grayscale test results from the polish rules, what you fixed,
 and that you re-screenshotted once after fixing.
@@ -83,8 +83,8 @@ label, field, and action.
 
 ## Quality review
 
-Scored by an independent reviewer (a fresh subagent that saw only screenshots at 1280 and 390),
-using the anchors in `references/ambition-rules.md` section 10. Every score must be 4 or 5.
+Record `reviewer: independent` or `reviewer: self`. Use screenshots at 1280 and 390
+and the anchors in `references/ambition-rules.md` section 10.
 
 hierarchy: N
 impact: N
@@ -92,15 +92,16 @@ polish: N
 memorability: N
 appropriateness: N
 
-Defects the reviewer found (at least 3, even if the page is strong, and what you fixed):
+Record concrete defects and what you fixed. If the review found fewer than three,
+list the remaining checks and their observations instead of inventing defects:
 - <defect, 5+ words>
 - <defect>
 - <defect>
 
 ## Claim audit
 
-List every id from `python3 -I scripts/gate.py --sample <index.html> 25` (a fresh reviewer checked each
-against the real page), then:
+List every id from `python3 -I scripts/gate.py --sample <index.html> 25` after checking each against the real page. Record `reviewer: independent`
+or `reviewer: self`, then:
 
 audited: 25
 contradicted: 0

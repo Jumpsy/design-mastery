@@ -32,7 +32,7 @@ def sample_mode(target, n):
         print(f"only {len(rows)} filled PASS/FIXED lines; fill the checklist before sampling"); sys.exit(1)
     pick = random.sample(rows, n)
     json.dump({"ids": [r[0] for r in pick]}, open(os.path.join(folder, ".gate_sample.json"), "w"))
-    print(f"CLAIM AUDIT SAMPLE ({n} claims). Give a fresh reviewer the page and exactly these lines. For each, it must say CONFIRMED or CONTRADICTED with what it saw.\n")
+    print(f"CLAIM AUDIT SAMPLE ({n} claims). Review each line against the page, independently if available. Record what confirms or contradicts each claim.\n")
     for iid, rule, st, ev in pick:
         print(f"- {iid} :: {rule[:150]} :: {st} ; {ev[:220]}")
     print("\nThen add '## Claim audit' to DESIGN_RECEIPT.md listing every id above, with the lines: audited: <n>, contradicted: <m>, fixed: <k>.")
@@ -153,22 +153,24 @@ def main():
         import json
         sp = os.path.join(folder, ".gate_sample.json")
         if not os.path.exists(sp):
-            fail("claim audit missing: run  python3 -I scripts/gate.py --sample <index.html> 25  after filling the checklist, have a fresh reviewer check those claims, and record it")
+            fail("claim audit missing: run  python3 -I scripts/gate.py --sample <index.html> 25  after filling the checklist, check those claims and record how they were reviewed")
         else:
             ids = json.load(open(sp)).get("ids", [])
             cm = re.search(r"## claim audit[^\n]*\n(.*?)(?=\n## |\Z)", receipt, flags=re.I | re.S)
             cbody = cm.group(1) if cm else ""
             if not cm: fail("receipt has no '## Claim audit' section")
             else:
-                listed = [i for i in ids if i in cbody]
-                if len(listed) < max(20, len(ids) - 3): fail(f"Claim audit lists only {len(listed)} of the {len(ids)} sampled ids")
+                if not re.search(r"^reviewer:[ \t]*(independent|self)[ \t]*$", cbody, re.I | re.M):
+                    fail("Claim audit must specify 'reviewer: independent' or 'reviewer: self'")
+                listed = set(re.findall(r"[a-z][a-z0-9-]*:[BP]\d+\b", cbody)) & set(ids)
+                if len(ids) < 20 or len(listed) < len(ids): fail(f"Claim audit lists only {len(listed)} of the {len(ids)} sampled ids")
                 a = re.search(r"audited:\s*(\d+)", cbody, re.I); c = re.search(r"contradicted:\s*(\d+)", cbody, re.I)
                 if not (a and c): fail("Claim audit needs the lines 'audited: N' and 'contradicted: M'")
                 else:
-                    if int(a.group(1)) < 20: fail("Claim audit must cover at least 20 claims")
-                    if int(c.group(1)) > 0: fail(f"the final claim audit still has {c.group(1)} contradicted claims: fix the page (or the claim if the rule truly holds), rerun --sample for a NEW sample, have a fresh reviewer check it, and record that clean result (earlier rounds can be described in prose)")
+                    if int(a.group(1)) != len(ids): fail("Claim audit count must match the current sample")
+                    if int(c.group(1)) > 0: fail(f"the final claim audit still has {c.group(1)} contradicted claims: fix the page (or the claim if the rule truly holds), rerun --sample for a NEW sample, check it in a fresh review pass, and record that clean result (earlier rounds can be described in prose)")
         qm = re.search(r"## quality review[^\n]*\n(.*?)(?=\n## |\Z)", receipt, flags=re.I | re.S)
-        if not qm: fail("receipt has no '## Quality review' section (independent 'client would pay for this' scoring, see references/ambition-rules.md section 10)")
+        if not qm: fail("receipt has no '## Quality review' section (see references/ambition-rules.md section 10)")
         else:
             qb = qm.group(1)
             sc = {}
@@ -178,12 +180,13 @@ def main():
                 else: sc[k] = int(m.group(1))
             if len(sc) == 5:
                 low_ = [k for k, v in sc.items() if v < 4]
-                if low_: fail("Quality review scores below 4 for: " + ", ".join(low_) + ". Improve the page, then rescore with a fresh reviewer")
+                if low_: fail("Quality review scores below 4 for: " + ", ".join(low_) + ". Improve the page, then rescore in a fresh review pass")
                 if sum(sc.values()) < 20: fail("Quality review total is under 20 of 25")
                 defects = [l for l in qb.split("\n") if re.match(r"^\s*[-*]\s+\S", l) and len(l.split()) >= 5]
-                if len(defects) < 3: fail("Quality review must list at least 3 specific defects the reviewer found (bullets of 5+ words), even on a strong page")
+                if len(defects) < 3: fail("Quality review needs three concrete review observations (bullets of 5+ words)")
                 if all(v == 5 for v in sc.values()): fail("all-5 scores are not credible; score strictly")
-            if not re.search(r"independent|fresh reviewer|subagent", qb, re.I): fail("Quality review must say it was scored by an independent reviewer (a fresh subagent), not by you")
+            if not re.search(r"^reviewer:[ \t]*(independent|self)[ \t]*$", qb, re.I | re.M):
+                fail("Quality review must specify 'reviewer: independent' or 'reviewer: self'")
         for heading in ("Recipes used", "Impact moments"):
             section = re.search(
                 rf"^## {heading}[^\n]*\n(.*?)(?=^## |\Z)", receipt, re.I | re.S | re.M

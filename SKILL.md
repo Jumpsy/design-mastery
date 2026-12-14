@@ -8,7 +8,7 @@ description: Design director for ANY design task (websites, apps, decks, brand, 
 > **HARD STOP, read before anything else.** For any page or screen you build, you may NOT reply "done"
 > until you have: read every required rule file (section 0.3, including `references/ambition-rules.md`
 > and `references/recipes.md`), built from 5 to 7 recipes, run `scripts/checklist.py` and filled every
-> line, written `DESIGN_RECEIPT.md`, had a fresh reviewer score it 4+ on all five axes, and made
+> line, written `DESIGN_RECEIPT.md`, completed and recorded the five-axis quality review, and made
 > `python3 -I scripts/gate.py <index.html>` print GATE PASSED. Details are in section 0.4. If you skip
 > this, say so plainly in your reply; the work is then not delivered.
 
@@ -168,32 +168,24 @@ user the work is ready, including a "first draft".
    required rule file gets a line with the receipt code printed on the last line of that file
    (you only have it if you read the file to the end) and an "applied:" sentence saying what you
    did on this page because of it.
-4. Independent review (required whenever you can start a separate reviewer, such as a subagent):
-   take screenshots at 1280 and 390, give a fresh reviewer only the screenshots, the page path
-   and the files `references/second-gen-slop.md`, `references/polish-rules.md` and
-   `references/layout-rules.md`. Do not show it your checklist or receipt. Ask it for named
-   defects ranked by severity. Fix every material defect, rescreenshot, and record the review and
-   what you fixed in the receipt under Visual review. If you cannot start a reviewer, say so there.
-4b. The checklist is long (500 to 650 lines). Do not fill it alone in one pass. Build and screenshot the page
-   first, then split DESIGN_CHECKLIST.md by rule file into 3 to 5 parallel helper subagents. Each fills
-   only its own sections, checking the real page and screenshots, and replaces lines in place. A page
-   built without this step is not delivered. Giving up on the checklist because it is long is a failure,
-   not an honest exception.
-5. Quality review (required, beauty bar). After the visual review, spawn a fresh subagent that sees ONLY
-   screenshots at 1280 and 390 and the scoring anchors in `references/ambition-rules.md` section 10.
-   It scores hierarchy, impact, polish, memorability and appropriateness 1 to 5 and lists at least 3
-   defects. Every score must be 4 or higher. If any is lower, improve the page (more scale, a real
-   full-bleed image, a bolder color field, a signature detail), rebuild and rescore with a new reviewer.
-   Record it in `## Quality review`, plus `## Recipes used` (record the layout scope and justify the choices) and `## Impact moments`.
-5b. Claim audit (required). Once the checklist is filled, run
-   `python3 -I scripts/gate.py --sample <path to index.html> 25`. It draws 25 random filled
-   claims. Give a fresh reviewer (a separate subagent, never you) the page and exactly those
-   lines, and ask it to mark each CONFIRMED or CONTRADICTED after looking at the real page or
-   screenshots. For every contradicted claim, check whether the rule truly holds: if the page
-   breaks it, fix the page; if only the evidence was wrong, correct the line. Either way, draw a NEW
-   sample and have a fresh reviewer check it, and repeat until a sample comes back with zero
-   contradictions. Record the final clean round in the receipt under `## Claim audit`: list every
-   sampled id and the lines `audited: N` and `contradicted: 0` (earlier rounds may be noted in prose). This is what stops a bulk-filled checklist.
+4. Capture screenshots at 1280 and 390. When the host allows a separate reviewer,
+   give them only the screenshots, page path, and the visual review rules. Fix named
+   material defects before rescreenshoting. If a separate reviewer is unavailable, do
+   a separate self-review pass and record it as such. For long checklists, review by
+   rule-file section. Delegate sections only when the host supports it.
+5. Score hierarchy, impact, polish, memorability, and appropriateness using the anchors
+   in `references/ambition-rules.md`. Use an independent reviewer when available, or a
+   documented self-review otherwise. Record `reviewer: independent` or
+   `reviewer: self`, the scores and any concrete defects under `## Quality review`.
+   Aim for at least 4 in each category. Improve and rescore if a category falls short.
+   Record the layout scope and choices under `## Recipes used` and `## Impact moments`.
+5b. Once the checklist is filled, run
+   `python3 -I scripts/gate.py --sample <path to index.html> 25`. Ask an independent
+   reviewer if available, or recheck the selected lines yourself in a separate pass.
+   Inspect the page for each line and correct contradicted claims. After an edit, draw
+   a new sample and repeat until the sample is clean. In `## Claim audit` record the
+   full sampled IDs, `reviewer: independent` or `reviewer: self`, `audited: N` and
+   `contradicted: 0`.
 6. Before delivery run, from this skill's folder:
    `python3 -I scripts/gate.py <path to index.html>`
    It verifies the receipt codes, that every rule line is filled with plausible evidence, that
