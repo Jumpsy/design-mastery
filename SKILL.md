@@ -112,6 +112,10 @@ Before the plan gate:
    - anything moves, transitions or scrolls (including hover and scroll effects), or a video:
      `references/motion-rules.md`, section 3 and `references/motion-and-presentation-notes.md`;
      write the motion brief from `references/motion-rules.md` before building
+   - a mobile or web app screen, form, onboarding, sheet, loader, button, slider, dashboard or any
+     interactive UI, or app motion: `references/app-ux-and-motion-rules.md` (46 BAN and CHECK rules on
+     buttons, forms, loading and unavailable states, scrolling, sliders, dark mode, corners, optical
+     alignment, motion timing and ethics for minors; apply it together with motion-rules)
    - a slide deck or presentation: `references/categories/presentation.md`
    In the final message, list which conditional files applied and that you read them.
 3. Where rules conflict: the user's explicit request wins, then hard bans (BAN), then
