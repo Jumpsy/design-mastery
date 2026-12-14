@@ -1,10 +1,12 @@
 # Design Mastery
 
-**A design rulebook and review workflow for Codex, Claude Code, and other coding agents.** Use it to plan a visual direction, build an interface, and check the result against explicit rules for layout, typography, accessibility, and motion.
+**An open-source UI design skill for Codex and Claude Code.** Use it to plan, build, and review websites, dashboards, and native apps with rules for typography, interaction, accessibility, and motion.
 
-[Install](#install) · [See the work](#showcase) · [Read the rules](SKILL.md) · [Contribute](#contribute)
+For web builds, the skill pairs a screenshot review with a Python delivery gate. Native iOS projects get Apple-specific guidance on navigation, Dynamic Type, and VoiceOver. The bundled local 3D renderer creates product illustrations and transparent PNGs.
 
-[![E-commerce dashboard with revenue trends, order totals, and recent activity](showcase/dashboard-ecommerce.png)](benchmarks/outputs_v4_validation/07-dashboard-ecommerce/)
+[Install](#install) · [Before and after](#showcase) · [Skill instructions](SKILL.md) · [Contribute](#contribute)
+
+[![HookRail landing-page redesign showing how a webhook is saved, retried, and delivered](showcase/redesigns/hookrail-after.png)](showcase/redesigns/README.md#hookrail-landing-page)
 
 ## Install
 
@@ -42,7 +44,7 @@ For a Git install, run `git -C /path/to/design-mastery pull --ff-only` to update
 | Build | Applies those rules to the layout, type, color, imagery, accessibility, and interaction. |
 | Review | Requires a rule checklist and evidence receipt for web builds. The Python delivery gate checks the submitted evidence and runs automated page checks. A screenshot review covers visual judgment. |
 
-For native iOS and iPadOS projects, the skill routes to [Apple platform guidance](references/categories/apple-platforms.md) for navigation, system controls, Dynamic Type, and accessibility. For custom product imagery and 3D illustrations, use the bundled [path-traced renderer](render3d/README.md) to produce local PNGs with transparent backgrounds, materials, and studio lighting.
+See the [Apple platform guide](references/categories/apple-platforms.md), [web delivery checklist](SKILL.md#04-delivery-gate-hard-stop-no-exceptions-without-telling-the-user), and [3D rendering setup](render3d/README.md).
 
 Start with the [skill rulebook](SKILL.md), browse the [reference library](references/reference-library-notes.md), or read the [app UX and motion rules](references/app-ux-and-motion-rules.md). The reference library includes 86 brand design-token teardowns.
 
